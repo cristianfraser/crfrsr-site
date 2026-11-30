@@ -14,7 +14,7 @@ A single static page (`index.html`), no build step, no dependencies.
 ## Notes
 
 - The nw-tracker card links to the hosted demo on Render
-  (`nw-tracker-demo.onrender.com`) — see the
+  (`nw-demo.crfrsr.io`) — see the
   [nw-tracker](https://github.com/cristianfraser/nw-tracker) repo.
 - The demo's visit analytics recognize `?src=` tags on inbound links
   (`?src=homepage` / `linkedin` / `cv`).
