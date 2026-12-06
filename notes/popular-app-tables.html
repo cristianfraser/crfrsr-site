@@ -87,7 +87,7 @@
       .frame {
         position: relative;
         width: 34rem;
-        max-width: 100%;
+        max-width: min(var(--app-w, 100%), calc(100vw - 2.5rem)); /* a drag can go as wide as Full */
         min-width: 15rem;
         resize: horizontal;
         overflow: auto;
@@ -1416,6 +1416,7 @@
           b.addEventListener("click", () => {
             frame.style.width = width;
             frame.classList.toggle("full", width === "");
+            frame.style.marginLeft = "";
             for (const o of sizes) o.setAttribute("aria-pressed", String(o === b));
           });
           sizes.push(b);
@@ -1428,6 +1429,13 @@
         const px = (w) => w.endsWith("rem") ? parseFloat(w) * parseFloat(getComputedStyle(document.documentElement).fontSize) : null;
         new ResizeObserver(() => {
           if (frame.style.width.endsWith("px")) frame.classList.remove("full"); // a drag sets px
+          if (!frame.classList.contains("full")) {
+            // Dragged wider than the column: grow to the right while there's room, then
+            // to the left, up to the app's width (max-width), never past the window.
+            const col = frame.parentElement.getBoundingClientRect();
+            const room = innerWidth - 20 - col.right;
+            frame.style.marginLeft = `${Math.min(0, col.width + room - frame.offsetWidth)}px`;
+          }
           const w = frame.offsetWidth;
           const fullW = Math.min(appW, innerWidth - 40);
           const match = (b, i) => i === 0

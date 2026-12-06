@@ -115,7 +115,7 @@ four issues as rows. Use the buttons, or drag the frame's corner.
 
 ## Examples
 
-Five real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs.
+Four real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs.
 
 <div class="examples">
 
@@ -471,46 +471,6 @@ The columns didn't disappear. They merged into the row:
 - actions and the note editor moved behind a `⋯` that opens a panel under the row;
 - statement close was dropped. It's on the statement, not the line.
 
-</section>
-
-<section class="example" id="ex-pl" data-tab="P/L per account">
-
-### P/L per account: a table while it fits
-
-This was a plain four-column table: account, this month, year to date, cumulative.
-It's still a table when there's room. Under 34rem each row puts the account and the
-number that matters most on line 1, and the other two figures, now labelled, on line 2.
-
-<figure class="demo" data-app="1440">
-  <div class="demo-bar"><strong>Before: a plain table</strong><span class="demo-widths"></span></div>
-  <div class="demo-frame">
-    <table class="classic plain-nums">
-      <thead><tr><th>Account</th><th>This month's P/L</th><th>YTD</th><th>Cumulative</th></tr></thead>
-      <tbody>
-        <tr><td>Index fund (global equities)</td><td>+$212.300</td><td>+$1.904.100</td><td>+$4.380.900</td></tr>
-        <tr><td>Pension fund</td><td>−$48.700</td><td>+$736.500</td><td>+$2.115.000</td></tr>
-        <tr><td>Savings account</td><td>+$9.800</td><td>+$101.200</td><td>+$290.400</td></tr>
-        <tr><th>Total</th><th>+$173.400</th><th>+$2.741.800</th><th>+$6.786.300</th></tr>
-      </tbody>
-    </table>
-  </div>
-  <figcaption>Three figures of equal weight, left-aligned, and an account name that wraps into a tall row as soon as the table is squeezed.</figcaption>
-</figure>
-
-<figure class="demo" data-app="1440">
-  <div class="demo-bar"><strong>After: P/L per account</strong><span class="demo-widths"></span></div>
-  <div class="demo-frame">
-    <ul class="pl">
-      <li class="head" aria-hidden="true"><span>Account</span><span>This month</span><span>YTD</span><span>Cumulative</span></li>
-      <li><span class="name">Index fund (global equities)</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="pos">+$212.300</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$1.904.100</span></span></span><span class="cum num pos">+$4.380.900</span></li>
-      <li><span class="name">Pension fund</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="neg">−$48.700</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$736.500</span></span></span><span class="cum num pos">+$2.115.000</span></li>
-      <li><span class="name">Savings account</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="pos">+$9.800</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$101.200</span></span></span><span class="cum num pos">+$290.400</span></li>
-      <li class="total"><span class="name">Total</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="pos">+$173.400</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$2.741.800</span></span></span><span class="cum num pos">+$6.786.300</span></li>
-    </ul>
-  </div>
-  <figcaption>Wide: aligned columns under a header. Narrow: account and cumulative on line 1; month and YTD, labelled, on line 2.</figcaption>
-</figure>
-
 Other tables in nw-tracker went the same way:
 
 - **Monthly performance** had nine columns (month, closing balance, contributions,
@@ -702,6 +662,7 @@ A few go further:
     const set = (width) => {
       frame.style.width = width;
       frame.classList.toggle("full", width === "");
+      frame.style.marginLeft = "";
     };
     set(start);
     const buttons = presets.map(([label, width]) => {
@@ -720,6 +681,13 @@ A few go further:
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
     new ResizeObserver(() => {
       if (frame.style.width.endsWith("px")) frame.classList.remove("full"); // a drag sets px
+      if (!frame.classList.contains("full")) {
+        // Dragged wider than the column: grow to the right while there's room, then
+        // to the left, up to the app's width (max-width), never past the window.
+        const col = frame.parentElement.getBoundingClientRect();
+        const room = innerWidth - 20 - col.right;
+        frame.style.marginLeft = `${Math.min(0, col.width + room - frame.offsetWidth)}px`;
+      }
       const w = frame.offsetWidth;
       const targets = [Math.min(appW, innerWidth - 40), 34 * rem(), 22 * rem()];
       let pressed = frame.classList.contains("full") ? 0 : -1;
