@@ -750,9 +750,9 @@
       .shopify tr > th:nth-child(-n + 2) { background: #f7f7f7; }
       .shopify tr > :first-child { left: 0; width: 20px; }
       .shopify tr > :nth-child(2) { left: 40px; box-shadow: inset -1px 0 0 #ebebeb; }
-      /* On a phone-width frame pinned columns would take most of the width and leave
-         a sliver to scroll (not what the apps do on a phone); there nothing is pinned. */
-      @container (max-width: 30rem) {
+      /* On a phone pinned columns would take most of the screen and leave a sliver
+         to scroll; there nothing is pinned, at any frame width. */
+      @media (max-width: 30rem) {
         .jira .pin,
         .shopify tr > :nth-child(-n + 2) { position: static; }
       }

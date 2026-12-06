@@ -726,9 +726,9 @@ html.demo-dragging * {
   z-index: 1;
   background: #fff;
 }
-/* On a phone-width frame the pinned Work column would take most of the width
-   and leave a sliver to scroll; there everything scrolls together. */
-@container demo (max-width: 30rem) {
+/* On a phone the pinned Work column would take most of the screen and leave a
+   sliver to scroll; there everything scrolls together, at any frame width. */
+@media (max-width: 30rem) {
   .jb .pin {
     position: static;
   }
