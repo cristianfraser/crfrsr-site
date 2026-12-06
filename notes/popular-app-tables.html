@@ -68,6 +68,7 @@
       }
       .widths {
         display: flex;
+        flex-wrap: wrap;
         gap: 0.3rem;
       }
       .widths button {
@@ -556,7 +557,9 @@
          and wrap mid-word when the window gets narrow. */
       .frame:has(> .sf) { container-type: inline-size; }
       .frame > .sf { width: auto; }
-      .sf table { width: 100%; table-layout: fixed; }
+      .sf table { width: 100%; table-layout: fixed; min-width: calc(9 * 50px); }
+      /* Lightning's datatable gives each column at least 50px, then scrolls. */
+      section.all .sf table { min-width: calc(39 * 50px); }
       .sf th { max-width: none; }
       .sf th.no { width: 1.6rem; }
       .sf th.no:last-child { width: 2.2rem; }
@@ -692,6 +695,12 @@
         .shopify table, .shopify .tabs { display: none; }
         .shopify .olist { display: block; }
       }
+
+      /* "Default" shows what a new account sees; "All columns" turns on every
+         column the app's column picker offers (class="x" cells). */
+      section:not(.all) .x { display: none !important; }
+      .widths .sep { display: inline-block; width: 0.75rem; }
+      .widths button { white-space: nowrap; }
 
       /* ---- Group headings ---- */
       .group {
@@ -1007,25 +1016,26 @@
       The column layouts of well-known app tables, one column per field, to pick candidates
       for the responsive-tables post. Each is a recreation with invented data that
       approximates the app's look (density, headers, badges, colours) with system fonts and
-      no logos. Frames start at tablet width (34rem); use the buttons or drag the corner. Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
+      no logos. Frames start at tablet width (34rem); use the buttons or drag the corner. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
     </p>
 
-    <section>
-      <div class="head"><h2>Jira issues (and the Jira macro in Confluence)<span class="tag">11 columns · squeezes or scrolls</span></h2><span class="widths"></span></div>
+    <section data-all="46">
+      <div class="head"><h2>Jira issues (and the Jira macro in Confluence)<span class="tag">11 of 46 columns · squeezes or scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="jira">
           <table>
-            <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked Issues</th></tr>
-            <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td></td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
-            <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td style="color:#2684ff">⌄</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
-            <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td></td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td></tr>
-            <tr><td><a href="#">WEB-128</a></td><td><a href="#">Audit log misses bulk edits</a></td><td><span class="type bug">B</span></td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>Tomás Vidal</td><td></td><td>Lucía Paz</td><td style="color:#e5493a">⌃</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td></td></tr>
+            <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked Issues</th><th class="x">Affects versions</th><th class="x">Components</th><th class="x">Creator</th><th class="x">Description</th><th class="x">Due date</th><th class="x">Environment</th><th class="x">Fix versions</th><th class="x">Images</th><th class="x">Labels</th><th class="x">Last Viewed</th><th class="x">Original estimate</th><th class="x">Parent</th><th class="x">Progress</th><th class="x">Project</th><th class="x">Remaining Estimate</th><th class="x">Resolved</th><th class="x">Security Level</th><th class="x">Status category</th><th class="x">Status category changed</th><th class="x">Sub-tasks</th><th class="x">Time Spent</th><th class="x">Votes</th><th class="x">Watchers</th><th class="x">Work Ratio</th><th class="x">Σ Original Estimate</th><th class="x">Σ Progress</th><th class="x">Σ Remaining Estimate</th><th class="x">Σ Time Spent</th><th class="x">Agent Sessions</th><th class="x">Development</th><th class="x">Flagged</th><th class="x">Issue color</th><th class="x">Rank</th><th class="x">Start date</th><th class="x">Team</th></tr>
+            <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td><td class="x">2.4</td><td class="x">Web</td><td class="x">Tomás Vidal</td><td class="x">Users in several workspaces…</td><td class="x">Dec 12, 2026</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">workspaces</td><td class="x">Today 9:14</td><td class="x">3d</td><td class="x">WEB-100</td><td class="x">40%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">In progress</td><td class="x">Dec 01, 2026</td><td class="x">WEB-143, WEB-144</td><td class="x">1d</td><td class="x">4</td><td class="x">3</td><td class="x">33%</td><td class="x">5d</td><td class="x">30%</td><td class="x">3d 4h</td><td class="x">1d 4h</td><td class="x">—</td><td class="x">2 branches</td><td class="x">—</td><td class="x">purple</td><td class="x">0|i0001b:</td><td class="x">Nov 20, 2026</td><td class="x">Web core</td></tr>
+            <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td style="color:#2684ff">⌄</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td><td class="x">—</td><td class="x">Search</td><td class="x">Ana Rojas</td><td class="x">Flag files no page links to…</td><td class="x">—</td><td class="x">—</td><td class="x">2.6</td><td class="x">—</td><td class="x">storage</td><td class="x">Yesterday</td><td class="x">2d</td><td class="x">—</td><td class="x">0%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Nov 09, 2026</td><td class="x">—</td><td class="x">0m</td><td class="x">1</td><td class="x">1</td><td class="x">0%</td><td class="x">2d</td><td class="x">0%</td><td class="x">2d</td><td class="x">0m</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001c:</td><td class="x">—</td><td class="x">Platform</td></tr>
+            <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td><td class="x">2.3</td><td class="x">Reports</td><td class="x">Lucía Paz</td><td class="x">CSV export stops at 10 MB…</td><td class="x">Dec 08, 2026</td><td class="x">Chrome 141, macOS</td><td class="x">2.4.1</td><td class="x">1</td><td class="x">export, p1</td><td class="x">Today 8:02</td><td class="x">1d</td><td class="x">—</td><td class="x">100%</td><td class="x">Web</td><td class="x">0m</td><td class="x">Dec 04, 2026</td><td class="x">Internal</td><td class="x">Done</td><td class="x">Dec 04, 2026</td><td class="x">—</td><td class="x">1d</td><td class="x">9</td><td class="x">6</td><td class="x">100%</td><td class="x">1d</td><td class="x">100%</td><td class="x">0m</td><td class="x">1d</td><td class="x">—</td><td class="x">1 PR merged</td><td class="x">Impediment</td><td class="x">—</td><td class="x">0|i0001a:</td><td class="x">Nov 28, 2026</td><td class="x">Web core</td></tr>
+            <tr><td><a href="#">WEB-128</a></td><td><a href="#">Audit log misses bulk edits</a></td><td><span class="type bug">B</span></td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>Tomás Vidal</td><td>Lucía Paz</td><td style="color:#e5493a">⌃</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td></td><td class="x">—</td><td class="x">Admin</td><td class="x">Ana Rojas</td><td class="x">Bulk edits skip the audit…</td><td class="x">—</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">audit</td><td class="x">Dec 01</td><td class="x">4h</td><td class="x">WEB-90</td><td class="x">10%</td><td class="x">Web</td><td class="x">3h</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Oct 20, 2026</td><td class="x">—</td><td class="x">1h</td><td class="x">0</td><td class="x">2</td><td class="x">25%</td><td class="x">4h</td><td class="x">10%</td><td class="x">3h</td><td class="x">1h</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001d:</td><td class="x">—</td><td class="x">Platform</td></tr>
           </table>
           <div class="foot">4 issues <a href="#">⟳ Refresh</a></div>
         </div>
       </div>
       <p class="recreation">Recreation in the style of Atlassian's issue tables, checked against a screenshot of the Jira issues macro.</p>
       <ul class="notes">
+        <li><b>Columns, tested in a free Jira Cloud site:</b> the list view starts with 12 (checkbox, Work, Assignee, Reporter, Priority, Status, Resolution, Created, Updated, Due date, ⋯ and a Configure columns button). Configure columns offers 46 fields on a brand-new site (39 system fields, 7 custom), and real sites add their own custom fields on top. Every header sorts. "All columns" adds the 35 the recreation doesn't show.</li>
         <li><b>Narrow:</b> squeezes every column; user fields with a minimum width force a sideways scroll instead. Atlassian has open reports of both.</li>
         <li><b>Status:</b> already refactored in the post.</li>
         <li class="phone"><b>On a phone:</b> Jira's phone app has its own issue search, a list whose layout isn't documented. In Confluence's phone app the Jira macro is cut to three columns (Key, Summary, Status) with a "View all issues" link, ignoring the page's column setup. <a class="src" href="https://community.atlassian.com/forums/Confluence-articles/Jira-Macro-Support-on-Confluence-Mobile/ba-p/2249235">source</a> Phone browsers are supported; how the issue table renders there isn't documented.</li>
@@ -1033,17 +1043,17 @@
       </ul>
     </section>
 
-        <section>
-      <div class="head"><h2>Stripe payments<span class="tag">14 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
+        <section data-all="23 (+ checkbox, currency, ⋯)">
+      <div class="head"><h2>Stripe payments<span class="tag">14 of 26 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="stripe">
           <table>
-            <tr><th><span class="cb"></span></th><th>Amount</th><th></th><th></th><th>Payment method</th><th>Wallet</th><th>Date</th><th>Description</th><th>Customer name</th><th>Customer email</th><th>Billing name</th><th>Billing email</th><th>ID</th><th></th></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$120.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 5, 4:12 PM</td><td>Team plan, annual</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td class="faint">pi_3QxK8sLk2Yb1A9Zc0fR2nT7e</td><td class="dots">⋯</td></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$42.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card mc"></span>•••• 4444</td><td class="faint">—</td><td class="faint">Dec 5, 10:03 AM</td><td>Pro plan, monthly</td><td>Ana Rojas</td><td>ana@example.com</td><td>Ana Rojas</td><td>billing@northwind.example.com</td><td class="faint">pi_3QxJ2aLk2Yb1A9Zc1hW4pQ9m</td><td class="dots">⋯</td></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$9.00</td><td class="cur">USD</td><td><span class="badge fail">Failed ✕</span></td><td><span class="card"></span>•••• 0341</td><td class="faint">—</td><td class="faint">Dec 4, 9:40 PM</td><td>Starter plan</td><td>Tomás Vidal</td><td>tom@example.com</td><td>Tomás Vidal</td><td>tom@example.com</td><td class="faint">pi_3QxH7dLk2Yb1A9Zc0bN8sK1v</td><td class="dots">⋯</td></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$64.00</td><td class="cur">USD</td><td><span class="badge grey">Refunded ↺</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 4, 6:05 PM</td><td>Pro plan, 2 seats</td><td>Lucía Paz</td><td>lucia@example.com</td><td>Contoso Ltd</td><td>ap@contoso.example.com</td><td class="faint">pi_3QxG1fLk2Yb1A9Zc2mT6rD3x</td><td class="dots">⋯</td></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$250.00</td><td class="cur">USD</td><td><span class="badge grey">Incomplete ◷</span></td><td><span class="card"></span>•••• 3155</td><td class="faint">—</td><td class="faint">Dec 3, 11:48 AM</td><td>Enterprise onboarding, 12 seats and setup fee</td><td>Diego Ramírez</td><td>diego@example.com</td><td>Diego Ramírez</td><td>diego@example.com</td><td class="faint">pi_3QxF5gLk2Yb1A9Zc1aV0wE8y</td><td class="dots">⋯</td></tr>
+            <tr><th><span class="cb"></span></th><th>Amount</th><th></th><th></th><th>Payment method</th><th>Wallet</th><th>Date</th><th>Description</th><th>Customer name</th><th>Customer email</th><th>Billing name</th><th>Billing email</th><th>ID</th><th class="x">Agent</th><th class="x">Customer ID</th><th class="x">Decline reason</th><th class="x">Dispute amount</th><th class="x">Dispute reason</th><th class="x">Disputed on</th><th class="x">Evidence due by</th><th class="x">Evidence submitted at</th><th class="x">Invoice</th><th class="x">Managed Payments</th><th class="x">Receipt email</th><th class="x">Refunded date</th><th></th></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$120.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 5, 4:12 PM</td><td>Team plan, annual</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td class="faint">pi_3QxK8sLk2Yb1A9Zc0fR2nT7e</td><td class="x">—</td><td class="x">cus_RkQ2x9</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">in_1Qx7…</td><td class="x">—</td><td class="x">jenny.rosen@example.com</td><td class="x">—</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$42.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card mc"></span>•••• 4444</td><td class="faint">—</td><td class="faint">Dec 5, 10:03 AM</td><td>Pro plan, monthly</td><td>Ana Rojas</td><td>ana@example.com</td><td>Ana Rojas</td><td>billing@northwind.example.com</td><td class="faint">pi_3QxJ2aLk2Yb1A9Zc1hW4pQ9m</td><td class="x">—</td><td class="x">cus_RkP8a1</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$9.00</td><td class="cur">USD</td><td><span class="badge fail">Failed ✕</span></td><td><span class="card"></span>•••• 0341</td><td class="faint">—</td><td class="faint">Dec 4, 9:40 PM</td><td>Starter plan</td><td>Tomás Vidal</td><td>tom@example.com</td><td>Tomás Vidal</td><td>tom@example.com</td><td class="faint">pi_3QxH7dLk2Yb1A9Zc0bN8sK1v</td><td class="x">—</td><td class="x">cus_RkN4t7</td><td class="x">Insufficient funds</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">tomas@example.com</td><td class="x">—</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$64.00</td><td class="cur">USD</td><td><span class="badge grey">Refunded ↺</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 4, 6:05 PM</td><td>Pro plan, 2 seats</td><td>Lucía Paz</td><td>lucia@example.com</td><td>Contoso Ltd</td><td>ap@contoso.example.com</td><td class="faint">pi_3QxG1fLk2Yb1A9Zc2mT6rD3x</td><td class="x">—</td><td class="x">cus_RkL0c3</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">in_1Qw2…</td><td class="x">—</td><td class="x">lucia@example.com</td><td class="x">Dec 4, 3:30 PM</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$250.00</td><td class="cur">USD</td><td><span class="badge grey">Incomplete ◷</span></td><td><span class="card"></span>•••• 3155</td><td class="faint">—</td><td class="faint">Dec 3, 11:48 AM</td><td>Enterprise onboarding, 12 seats and setup fee</td><td>Diego Ramírez</td><td>diego@example.com</td><td>Diego Ramírez</td><td>diego@example.com</td><td class="faint">pi_3QxF5gLk2Yb1A9Zc1aV0wE8y</td><td class="x">—</td><td class="x">cus_RkJ6v5</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="dots">⋯</td></tr>
           </table>
           <div class="plist" role="list">
             <div class="pfilter">All ▾</div>
@@ -1058,6 +1068,7 @@
       </div>
       <p class="recreation">Recreation in the style of Stripe's dashboard, checked against a screenshot of the Payments list and a sandbox account. Above phone width it's the sandbox's default 14 columns (checkbox, Amount, currency, Status, Payment method, Wallet, Date, Description, Customer name, Customer email, Billing name, Billing email, ID, ⋯), scrolling sideways; at phone width it switches to Stripe's own stacked list.</p>
       <ul class="notes">
+        <li><b>Columns, tested in a sandbox:</b> Table settings has 11 columns on by default and 12 more off (Agent, Customer ID, Decline reason, Dispute amount, Dispute reason, Disputed on, Evidence due by, Evidence submitted at, Invoice, Managed Payments, Receipt email, Refunded date), plus a "Wrap cells" switch. The checkbox, currency and ⋯ are fixed. Even the default set scrolls in a 1600px window (1970px of table in a 1250px box).</li>
         <li><b>Narrow:</b> horizontal scroll. Columns can be edited, but every row still pays for the rare ones.</li>
         <li><b>Refactor idea:</b> customer and description / card ••4242 · date / amount on the right, status badge; decline reason only on failed rows.</li>
         <li class="phone"><b>On a phone:</b> The Dashboard app's Payments tab is stacked rows: a status icon, a bold "$12.00 succeeded", then email, payment ID and date underneath, with filter chips on top. <a class="src" href="https://apps.apple.com/us/app/stripe-dashboard/id978516833">source</a> Stripe points phone users to the app; nothing on the table in a phone browser.</li>
@@ -1080,6 +1091,7 @@
       </div>
       <p class="recreation">Recreation in the style of the AWS console, checked against a screenshot of the EC2 Instances page.</p>
       <ul class="notes">
+        <li><b>Columns:</b> the Preferences (gear) panel shows and hides attribute columns, and re:Post threads say the choice sometimes resets between logins. AWS doesn't publish the full list, and I couldn't check without an account. <a class="src" href="https://repost.aws/questions/QUIF1y2yz3SnqvSCMQ1cNB2w/ec2-table-column-selection-resets-between-logins">source</a></li>
         <li><b>Narrow:</b> horizontal scroll; a settings gear hides columns, wraps lines or pins the first column. Even the toolbar runs off the edge.</li>
         <li><b>Refactor idea:</b> name with a state dot / <code>t3.medium · us-east-1a · i-0a1b… · 54.12.8.20</code> / status checks and age on the right; alarm badge only when in alarm.</li>
         <li class="phone"><b>On a phone:</b> AWS's docs say a phone needs the Console Mobile App, not the browser. <a class="src" href="https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html">source</a> The app lists instances with filter and search. Its other lists (Resource Explorer) are stacked rows: bold name, then labelled service · type · region under it. EC2 likely the same; not confirmed.</li>
@@ -1087,21 +1099,22 @@
       </ul>
     </section>
 
-    <section>
-      <div class="head"><h2>Kubernetes pods<span class="tag">9 columns · overflows</span></h2><span class="widths"></span></div>
+    <section data-all="9 (with -o wide)">
+      <div class="head"><h2>Kubernetes pods<span class="tag">5 of 9 columns · overflows</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="term">
-          <div class="prompt"><span class="arrow">➜</span>  <span class="cwd">~</span> kubectl get pods -o wide</div>
+          <div class="prompt"><span class="arrow">➜</span>  <span class="cwd">~</span> kubectl get pods<span class="x"> -o wide</span></div>
           <table>
-            <tr><th>NAME</th><th>READY</th><th>STATUS</th><th>RESTARTS</th><th>AGE</th><th>IP</th><th>NODE</th><th>NOMINATED NODE</th><th>READINESS GATES</th></tr>
-            <tr><td>api-7d9f8c6b5-x2kqp</td><td>2/2</td><td>Running</td><td>0</td><td>4h</td><td>10.2.4.17</td><td>node-3</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
-            <tr><td>worker-5c4b8d9f7-mz8lt</td><td>0/1</td><td>CrashLoopBackOff</td><td>7 (2m ago)</td><td>2h</td><td>10.2.1.9</td><td>node-1</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
-            <tr><td>cron-cleanup-29012-4hq7d</td><td>0/1</td><td>Completed</td><td>0</td><td>35m</td><td>10.2.2.44</td><td>node-2</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+            <tr><th>NAME</th><th>READY</th><th>STATUS</th><th>RESTARTS</th><th>AGE</th><th class="x">IP</th><th class="x">NODE</th><th class="x">NOMINATED NODE</th><th class="x">READINESS GATES</th></tr>
+            <tr><td>api-7d9f8c6b5-x2kqp</td><td>2/2</td><td>Running</td><td>0</td><td>4h</td><td class="x">10.2.4.17</td><td class="x">node-3</td><td class="x">&lt;none&gt;</td><td class="x">&lt;none&gt;</td></tr>
+            <tr><td>worker-5c4b8d9f7-mz8lt</td><td>0/1</td><td>CrashLoopBackOff</td><td>7 (2m ago)</td><td>2h</td><td class="x">10.2.1.9</td><td class="x">node-1</td><td class="x">&lt;none&gt;</td><td class="x">&lt;none&gt;</td></tr>
+            <tr><td>cron-cleanup-29012-4hq7d</td><td>0/1</td><td>Completed</td><td>0</td><td>35m</td><td class="x">10.2.2.44</td><td class="x">node-2</td><td class="x">&lt;none&gt;</td><td class="x">&lt;none&gt;</td></tr>
           </table>
         </div>
       </div>
       <p class="recreation">Terminal output, checked against screenshots: kubectl prints plain uppercase headers and no colour.</p>
       <ul class="notes">
+        <li><b>Columns:</b> <code>kubectl get pods</code> shows 5 (NAME, READY, STATUS, RESTARTS, AGE); <code>-o wide</code> adds IP, NODE, NOMINATED NODE and READINESS GATES; <code>-o custom-columns</code> replaces the set entirely, and <code>--sort-by</code> sorts on any field. Headlamp, the dashboard's successor, has a column chooser and multi-column sort, both saved per table. <a class="src" href="https://github.com/kubernetes/kubernetes/blob/master/pkg/printers/internalversion/printers.go">source</a></li>
         <li><b>Narrow:</b> <code>kubectl get pods -o wide</code> wraps in the terminal; dashboards scroll. Long generated names eat the width.</li>
         <li><b>Refactor idea:</b> name with the hash suffix muted / node · IP · age / READY 2/2 on the right; red status badge and ↻ restarts only when not normal.</li>
         <li class="phone"><b>On a phone:</b> kubectl has no phone version, and the Kubernetes Dashboard has been archived in favour of Headlamp. <a class="src" href="https://kubernetes.io/blog/2026/06/01/dashboard-to-headlamp/">source</a> The third-party kubenav app shows pods as cards: bold name, then labelled Namespace, Ready, Status, Restarts, Age, CPU and Memory lines, with a green status dot. <a class="src" href="https://apps.apple.com/us/app/kubenav-kubernetes-dashboard/id1494512160">source</a></li>
@@ -1109,8 +1122,8 @@
       </ul>
     </section>
 
-            <section>
-      <div class="head"><h2>Salesforce opportunities (list view)<span class="tag">6 columns · truncates, then wraps mid-word</span></h2><span class="widths"></span></div>
+            <section data-all="35">
+      <div class="head"><h2>Salesforce opportunities (list view)<span class="tag">6 of 35 columns · truncates, then wraps mid-word</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="sf">
           <div class="bar">
@@ -1118,15 +1131,16 @@
             <div class="top"><span class="meta">31 items • Sorted by Opportunity Name • Updated a few seconds ago</span><span class="btns"><span class="search">⌕ Search this list...</span><button>⚙ ▾</button><button>▦ ▾</button><button>⟳</button><button>✎</button><button>⏷</button></span></div>
           </div>
           <table>
-            <tr><th class="no"></th><th class="no"><span class="cb"></span></th><th>Opportunity Name ↑</th><th>Account Name</th><th class="right">Amount</th><th>Close Date</th><th>Stage</th><th>Opportunity Owner Alias</th><th class="no"></th></tr>
-            <tr><td class="rn">1</td><td><span class="cb"></span></td><td><a href="#">Burlington Textiles Weaving Plant Generator</a></td><td><a href="#">Burlington Textiles Corp of America</a></td><td class="right">$235,000.00</td><td>14/11/2026</td><td>Closed Won</td><td><a href="#">CFras</a></td><td><span class="menu">▾</span></td></tr>
-            <tr><td class="rn">2</td><td><span class="cb"></span></td><td><a href="#">Dickenson Mobile Generators</a></td><td><a href="#">Dickenson plc</a></td><td class="right">$15,000.00</td><td>14/11/2026</td><td>Qualification</td><td><a href="#">CFras</a></td><td><span class="menu">▾</span></td></tr>
-            <tr><td class="rn">3</td><td><span class="cb"></span></td><td><a href="#">Express Logistics Portable Truck Generators</a></td><td><a href="#">Express Logistics and Transport</a></td><td class="right">$80,000.00</td><td>14/11/2026</td><td>Value Proposition</td><td><a href="#">CFras</a></td><td><span class="menu">▾</span></td></tr>
+            <tr><th class="no"></th><th class="no"><span class="cb"></span></th><th>Opportunity Name ↑</th><th>Account Name</th><th class="right">Amount</th><th>Close Date</th><th>Stage</th><th>Opportunity Owner Alias</th><th class="x">Account Site</th><th class="x">Closed</th><th class="x">Created By Alias</th><th class="x">Created Date</th><th class="x">Current Generator(s)</th><th class="x">Delivery/Installation Status</th><th class="x">Expected Revenue</th><th class="x">Fiscal Period</th><th class="x">Fiscal Quarter</th><th class="x">Fiscal Year</th><th class="x">Forecast Category</th><th class="x">Last Activity</th><th class="x">Last Modified By Alias</th><th class="x">Last Modified Date</th><th class="x">Last Stage Change Date</th><th class="x">Last Sync Time</th><th class="x">Lead Source</th><th class="x">Main Competitor(s)</th><th class="x">Next Step</th><th class="x">Order Number</th><th class="x">Owner First Name</th><th class="x">Owner Full Name</th><th class="x">Owner Last Name</th><th class="x">Private</th><th class="x">Probability (%)</th><th class="x">Push Count</th><th class="x">Quantity</th><th class="x">Tracking Number</th><th class="x">Type</th><th class="x">Won</th><th class="no"></th></tr>
+            <tr><td class="rn">1</td><td><span class="cb"></span></td><td><a href="#">Burlington Textiles Weaving Plant Generator</a></td><td><a href="#">Burlington Textiles Corp of America</a></td><td class="right">$235,000.00</td><td>14/11/2026</td><td>Closed Won</td><td><a href="#">CFras</a></td><td class="x">—</td><td class="x">✓</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">John Deere</td><td class="x">Completed</td><td class="x">$235,000.00</td><td class="x">Q4-2026</td><td class="x">4</td><td class="x">2026</td><td class="x">Closed</td><td class="x">—</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">—</td><td class="x">—</td><td class="x">Web</td><td class="x">John Deere</td><td class="x">—</td><td class="x">8167654</td><td class="x">Cristian</td><td class="x">Cristian Fraser</td><td class="x">Fraser</td><td class="x"></td><td class="x">100%</td><td class="x">0</td><td class="x">—</td><td class="x">TN-7712</td><td class="x">New Customer</td><td class="x">✓</td><td><span class="menu">▾</span></td></tr>
+            <tr><td class="rn">2</td><td><span class="cb"></span></td><td><a href="#">Dickenson Mobile Generators</a></td><td><a href="#">Dickenson plc</a></td><td class="right">$15,000.00</td><td>14/11/2026</td><td>Qualification</td><td><a href="#">CFras</a></td><td class="x">—</td><td class="x"></td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x"></td><td class="x">Yet to begin</td><td class="x">$1,500.00</td><td class="x">Q4-2026</td><td class="x">4</td><td class="x">2026</td><td class="x">Pipeline</td><td class="x">—</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">—</td><td class="x">—</td><td class="x">Partner</td><td class="x">Caterpillar</td><td class="x">—</td><td class="x"></td><td class="x">Cristian</td><td class="x">Cristian Fraser</td><td class="x">Fraser</td><td class="x"></td><td class="x">10%</td><td class="x">0</td><td class="x">—</td><td class="x">—</td><td class="x">Existing Customer - Upgrade</td><td class="x"></td><td><span class="menu">▾</span></td></tr>
+            <tr><td class="rn">3</td><td><span class="cb"></span></td><td><a href="#">Express Logistics Portable Truck Generators</a></td><td><a href="#">Express Logistics and Transport</a></td><td class="right">$80,000.00</td><td>14/11/2026</td><td>Value Proposition</td><td><a href="#">CFras</a></td><td class="x">—</td><td class="x"></td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">Hawkpower</td><td class="x">In progress</td><td class="x">$40,000.00</td><td class="x">Q4-2026</td><td class="x">4</td><td class="x">2026</td><td class="x">Pipeline</td><td class="x">—</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">—</td><td class="x">—</td><td class="x">Phone Inquiry</td><td class="x">—</td><td class="x">Send proposal</td><td class="x"></td><td class="x">Cristian</td><td class="x">Cristian Fraser</td><td class="x">Fraser</td><td class="x"></td><td class="x">50%</td><td class="x">0</td><td class="x">—</td><td class="x">—</td><td class="x">New Customer</td><td class="x"></td><td><span class="menu">▾</span></td></tr>
           </table>
         </div>
       </div>
       <p class="recreation">Recreation in the style of Salesforce Lightning list views, checked against All Opportunities in a Trailhead Playground (its sample data): the table always fits the window, so values truncate with "…" when wide and wrap mid-word when narrow.</p>
       <ul class="notes">
+        <li><b>Columns, tested in a Trailhead Playground:</b> List View Controls (⚙) → Select Fields to Display shows 6 and offers 29 more in the sample org (Account Site, Closed, Created By Alias, Created Date, Expected Revenue, Fiscal Period, Forecast Category, Lead Source, Next Step, Probability, Type, Won…), plus any custom fields. Every header sorts and has its own menu, and widths are draggable. With all 35 on, the table still squeezes first, but the datatable's 50px minimum column width (its default) means it ends up scrolling too: about 1950px of slivers. <a class="src" href="https://developer.salesforce.com/docs/component-library/bundle/lightning-datatable/specification">source</a></li>
         <li><b>Narrow, tested in a Trailhead Playground:</b> it never scrolls sideways. At 1161px it already cuts values ("$235…", "14-11-2…") and headers ("Amo…", "Opp…"). At 606px headers shrink to "S…" and "Cl…", Stage values to "C…", and the other cells wrap mid-word ("$23 / 5.00 / 0", "Burling / ton / Textile / s Corp"); the page title breaks too ("Opportuniti / es"). Opening the Filters panel squeezes it further.</li>
         <li><b>Refactor idea:</b> name / account · owner · closes Jan 15 / amount on the right, stage as a badge.</li>
         <li class="phone"><b>On a phone:</b> Lightning isn't available in phone browsers at all; phones get the Salesforce app, where a list view is rows of records (fields from the compact layout, up to four) with no inline editing or mass actions. <a class="src" href="https://help.salesforce.com/s/articleView?id=sf.limits_mobile_sf1_data.htm&type=5">source</a> Salesforce's own datatable component "was never designed for mobile use".</li>
@@ -1134,17 +1148,17 @@
       </ul>
     </section>
 
-                <section>
-      <div class="head"><h2>Shopify admin orders<span class="tag">13 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
+                <section data-all="17 (+ checkbox)">
+      <div class="head"><h2>Shopify admin orders<span class="tag">13 of 18 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="shopify">
           <div class="card">
             <div class="tabs"><span><b>All</b> Unfulfilled Unpaid Open Archived +</span><span>⌕ ☰ &nbsp;▥ &nbsp;⇅</span></div>
             <table>
-              <tr><th><span class="cb"></span></th><th>Order</th><th>Date</th><th>Customer</th><th>Fulfill by</th><th>Channel</th><th class="right">Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th></tr>
-              <tr><td><span class="cb"></span></td><td class="order">#1042</td><td>Dec 4 at 10:12 am</td><td>Ana Rojas</td><td>Online Store</td><td class="right">$86.00</td><td><span class="b fill">Paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>3 items</td><td></td><td>Standard</td><td></td></tr>
-              <tr><td><span class="cb"></span></td><td class="order">#1041</td><td>Dec 3 at 6:40 pm</td><td>Tomás Vidal</td><td>Online Store</td><td class="right">$124.50</td><td><span class="b orange">Partially paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>2 items</td><td></td><td>Shipping</td><td></td></tr>
-              <tr><td><span class="cb"></span></td><td class="order">#1040</td><td>Dec 3 at 9:05 am</td><td>Lucía Paz</td><td>Point of Sale</td><td class="right">$24.50</td><td><span class="b fill">Paid</span></td><td><span class="b fill">Fulfilled</span></td><td>1 item</td><td></td><td>Pickup</td><td>vip</td></tr>
+              <tr><th><span class="cb"></span></th><th>Order</th><th>Date</th><th>Customer</th><th>Fulfill by</th><th>Channel</th><th class="right">Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th><th class="x">Destination</th><th class="x">Return status</th><th class="x">PO number</th><th class="x">Label status</th></tr>
+              <tr><td><span class="cb"></span></td><td class="order">#1042</td><td>Dec 4 at 10:12 am</td><td>Ana Rojas</td><td></td><td>Online Store</td><td class="right">$86.00</td><td><span class="b fill">Paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>3 items</td><td></td><td>Standard</td><td></td><td class="x">Santiago, CL</td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
+              <tr><td><span class="cb"></span></td><td class="order">#1041</td><td>Dec 3 at 6:40 pm</td><td>Tomás Vidal</td><td></td><td>Online Store</td><td class="right">$124.50</td><td><span class="b orange">Partially paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>2 items</td><td></td><td>Shipping</td><td></td><td class="x">Valparaíso, CL</td><td class="x"></td><td class="x">PO-2210</td><td class="x"></td></tr>
+              <tr><td><span class="cb"></span></td><td class="order">#1040</td><td>Dec 3 at 9:05 am</td><td>Lucía Paz</td><td></td><td>Point of Sale</td><td class="right">$24.50</td><td><span class="b fill">Paid</span></td><td><span class="b fill">Fulfilled</span></td><td>1 item</td><td></td><td>Pickup</td><td>vip</td><td class="x">Concepción, CL</td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
             </table>
             <div class="olist" role="list">
               <div role="listitem"><span class="cb"></span><span class="when">Dec 4 at 10:12 am</span><b>#1042</b><span class="total">$86.00</span><span class="badges"><span class="b fill">Paid</span><span class="b yellow">Unfulfilled</span></span><span>Ana Rojas • 3 items</span><span>Online Store</span><span>Standard</span></div>
@@ -1154,12 +1168,13 @@
           </div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Shopify's admin, checked against the Orders list in a dev store. The table scrolls sideways above phone width; at the Phone preset it switches to Shopify's own stacked order list.</p>
+      <p class="recreation">Recreation in the style of Shopify's admin, checked against the Orders list in a dev store. The table scrolls sideways above phone width; at the Phone preset it switches to Shopify's own stacked order list. (The real switch is triggered by a phone's user agent, not by width; the Phone preset stands in for that.)</p>
       <ul class="notes">
+        <li><b>Columns, tested in a dev store:</b> the columns menu (per saved view) has 10 on and 5 off (Destination, Delivery status, Return status, PO number, Label status); Order is always first, and there are no custom columns. Headers sort. In a narrow desktop window the menu drops its Columns section, leaving only Sort by and Group by.</li>
         <li><b>Narrow:</b> scrolls at every width down to tablet; only phone widths get the list.</li>
         <li><b>Use in the post:</b> better as proof the idea works (each column declares its place in the list row) than as a refactor.</li>
         <li class="phone"><b>On a phone:</b> The Shopify app has a native Orders list (long-press for bulk actions); its layout isn't documented. The admin is supported in phone browsers. Shopify's table component for apps inside the admin always becomes a list on phones, with each column saying where it goes: primary, secondary, kicker, inline or labeled. <a class="src" href="https://shopify.dev/docs/api/app-home/polaris-web-components/layout-and-structure/table">source</a></li>
-        <li class="phone"><b>Phone browser, tested in a dev store:</b> Supported (Safari for iOS and Chrome for Android are listed). <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> The page around the table is responsive: at 606px the sidebar becomes a bottom bar and the header buttons fold into ⋯. The Orders table isn't: it keeps all 13 default columns (checkbox, Order, Date, Customer, Fulfill by, Channel, Total, Payment status, Fulfillment status, Items, Delivery status, Delivery method, Tags), about 1290px wide, scrolling sideways with Order pinned. It scrolls even in a 1295px window. At 375px (iPhone SE emulation) it becomes a stacked list instead, one card per order: date; order number and total; payment and fulfillment badges; customer • items; channel; delivery method; tags. Only Fulfill by and Delivery status are dropped. So the phone layout keeps nearly everything; the problem is the widths in between, where a tablet or a split-screen window still gets the full scrolling table. (A Download the Shopify app promo covers the page on first load.)</li>
+        <li class="phone"><b>Phone browser, tested in a dev store:</b> Supported (Safari for iOS and Chrome for Android are listed). <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> The page around the table is responsive: at 606px the sidebar becomes a bottom bar and the header buttons fold into ⋯. The Orders table isn't: it keeps all 13 default columns (checkbox, Order, Date, Customer, Fulfill by, Channel, Total, Payment status, Fulfillment status, Items, Delivery status, Delivery method, Tags), about 1290px wide, scrolling sideways with Order pinned. It scrolls even in a 1295px window. At 375px (iPhone SE emulation) it becomes a stacked list instead, one card per order: date; order number and total; payment and fulfillment badges; customer • items; channel; delivery method; tags. Only Fulfill by and Delivery status are dropped. The switch follows the user agent, not the width: a 349px desktop window still gets the scrolling table. So the phone layout keeps nearly everything; the problem is the widths in between, where a tablet or a split-screen window still gets the full scrolling table. (A Download the Shopify app promo covers the page on first load.)</li>
       </ul>
     </section>
 
@@ -1186,6 +1201,7 @@
       </div>
       <p class="recreation">Recreation of Greenhouse's All Jobs list, checked against a screenshot in Greenhouse's help centre.</p>
       <ul class="notes">
+        <li><b>Columns:</b> nothing public on customising the jobs or candidates lists; Greenhouse's Report Builder lets you add and remove columns, but only in custom reports. <a class="src" href="https://support.greenhouse.io/hc/en-us/articles/115003243886">source</a></li>
         <li><b>In the real one:</b> Department and Office are cut off with "…" even on a wide screen; three small numbers each get a column.</li>
         <li><b>Counter-example in the same app:</b> Greenhouse's All Candidates list is already a row hierarchy: two columns, name with "title at company" under it, job with the next step under it.</li>
         <li><b>Refactor idea:</b> job title (and template badge) / department · office · req 14 / candidates with "+2 new" on the right, days open muted.</li>
@@ -1210,21 +1226,22 @@
       </div>
     </section>
 
-    <section>
-      <div class="head"><h2>Workday Recruiting candidate grid<span class="tag">10+ columns · scrolls in a side pane</span></h2><span class="widths"></span></div>
+    <section data-all="15+ (admins can add more)">
+      <div class="head"><h2>Workday Recruiting candidate grid<span class="tag">10 of 15+ columns · scrolls in a side pane</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="wd">
           <div class="bar">49 items &nbsp;·&nbsp; All 49 selected <span class="tabs"><b>Overview</b> Experience Contact</span></div>
           <table>
-            <tr><th><span class="cbx">✓</span></th><th>Job<br>Application</th><th>Step / Disposition</th><th>Awaiting<br>Action</th><th>Awaiting Me</th><th>Date Applied</th><th>Resume / CV</th><th>Resume / CV Text</th><th>No<br>Show</th><th>Source</th></tr>
-            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Marta<br>Soto</a></td><td>Background Check</td><td class="n">1</td><td><span class="btn">Background</span></td><td>11/20/2026</td><td></td><td></td><td></td><td>Referral</td></tr>
-            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Diego<br>Ramírez<br>(Referral)</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Employee Referral</td></tr>
-            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Sofía<br>Méndez</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Career Site</td></tr>
+            <tr><th><span class="cbx">✓</span></th><th>Job<br>Application</th><th>Step / Disposition</th><th>Awaiting<br>Action</th><th>Awaiting Me</th><th>Date Applied</th><th>Resume / CV</th><th>Resume / CV Text</th><th>No<br>Show</th><th>Source</th><th class="x">All Job Titles</th><th class="x">Email</th><th class="x">Jobs Applied to</th><th class="x">Phone</th><th class="x">Skills</th></tr>
+            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Marta<br>Soto</a></td><td>Background Check</td><td class="n">1</td><td><span class="btn">Background</span></td><td>11/20/2026</td><td></td><td></td><td></td><td>Referral</td><td class="x">Product Designer</td><td class="x">ana@example.com</td><td class="x">1</td><td class="x">+56 9 5555 0101</td><td class="x">Figma, Prototyping</td></tr>
+            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Diego<br>Ramírez<br>(Referral)</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Employee Referral</td><td class="x">Designer; UX Researcher</td><td class="x">tomas@example.com</td><td class="x">2</td><td class="x">+56 9 5555 0102</td><td class="x">Research, Figma</td></tr>
+            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Sofía<br>Méndez</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Career Site</td><td class="x">Product Designer</td><td class="x">lucia@example.com</td><td class="x">1</td><td class="x">+56 9 5555 0103</td><td class="x">Design systems</td></tr>
           </table>
         </div>
       </div>
       <p class="recreation">Recreation of Workday's candidate grid, checked against a screenshot on Workday's own site.</p>
       <ul class="notes">
+        <li><b>Columns:</b> admins build the grid from report fields (single columns, or up to 3 fields plus an image in one cell). The delivered setup hides All Job Titles, Email, Jobs Applied to, Phone, Resume and Skills, and recruiters can show or hide columns in a personal view. The default sort is recruiting stage, then application date. <a class="src" href="https://doc.workday.com/admin-guide/en-us/human-capital-management/recruiting/candidates/prospect-and-candidate-management/concept--configurable-candidate-grid.html">source</a></li>
         <li><b>In the real one:</b> the grid sits in a pane beside a list of job postings, so names wrap to two or three lines while columns run off the right edge mid-word. Overview / Experience / Contact tabs swap whole column sets.</li>
         <li><b>Refactor idea:</b> name (referral badge) / step · applied Nov 20 / the "Awaiting me" action as the row's button on the right.</li>
         <li class="phone"><b>On a phone:</b> The phone app has Job Requisitions (the requisition workspace) and Candidates (a report of your active candidates), and you can review résumés and advance candidates there. <a class="src" href="https://doc.workday.com/workday-education/en-us/course-manuals/recruiting-for-administrators/introduction-to-workday-recruiting.html">source</a> Phone browsers are supported too; how the grid renders in either isn't documented.</li>
@@ -1246,6 +1263,7 @@
       </div>
       <p class="recreation">Recreation of BambooHR's People list, checked against a screenshot in BambooHR's product updates.</p>
       <ul class="notes">
+        <li><b>Columns:</b> "Customize View" lets admins change the list's columns for everyone; the field list is behind BambooHR's login, so not checked. <a class="src" href="https://bamboohr.com/product-updates/employee-list-filters">source</a></li>
         <li><b>In the real one:</b> with the filter panel open, headers and names wrap onto two lines; every row is as tall as the photo.</li>
         <li><b>Counter-example in the same product:</b> the phone app's directory shows photo, name and job title, stacked.</li>
         <li><b>Refactor idea:</b> photo, name, job title under it / department · location · since 2022 / reports to on the right; status badge only when not full time.</li>
@@ -1273,20 +1291,21 @@
       </div>
     </section>
 
-    <section>
-      <div class="head"><h2>Gusto payroll spreadsheet<span class="tag">20 columns · runs off the edge</span></h2><span class="widths"></span></div>
+    <section data-all="25 (some appear only when they apply)">
+      <div class="head"><h2>Gusto payroll spreadsheet<span class="tag">20 of 25 columns · runs off the edge</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="gusto">
           <div class="title">Regular biweekly payroll <span>Dec 1–15, 2026</span></div>
           <table>
-            <tr><th><span class="cb"></span></th><th>Employee ⌄</th><th>Total pay ⌄</th><th>Rate ⌄</th><th>Regular hrs ⌄</th><th>Overtime hrs ⌄</th><th>Double overtime ⌄</th><th>PTO hrs ⌄</th><th>Sick hrs ⌄</th><th>Other time off ⌄</th><th>Bonus ⌄</th><th>Cash tips ⌄</th><th>Paycheck tips ⌄</th><th>Commission ⌄</th><th>Correction payment ⌄</th><th>Reimbursements ⌄</th><th>Deductions ⌄</th><th>Personal note ⌄</th><th>Payment type ⌄</th><th></th></tr>
-            <tr><td><span class="cb"></span></td><td><a href="#">Rojas, Ana</a></td><td>$2,600.00</td><td>$62,400/yr</td><td class="na">N/A</td><td class="na">N/A</td><td class="na">N/A</td><td><span class="in">8.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td>$184.20</td><td></td><td>Direct deposit</td><td class="na">⋮</td></tr>
-            <tr><td><span class="cb"></span></td><td><a href="#">Paz, Lucía</a></td><td>$2,390.00</td><td>$28.00/hr</td><td><span class="in">80.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td class="na">N/A</td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in">150.00</span></td><td><span class="in"></span></td><td><span class="in">42.00</span></td><td>$96.10</td><td class="note">Holiday bonus</td><td>Check</td><td class="na">⋮</td></tr>
+            <tr><th><span class="cb"></span></th><th>Employee ⌄</th><th>Total pay ⌄</th><th>Rate ⌄</th><th>Regular hrs ⌄</th><th>Overtime hrs ⌄</th><th>Double overtime ⌄</th><th>PTO hrs ⌄</th><th>Sick hrs ⌄</th><th>Other time off ⌄</th><th>Bonus ⌄</th><th>Cash tips ⌄</th><th>Paycheck tips ⌄</th><th>Commission ⌄</th><th>Correction payment ⌄</th><th>Reimbursements ⌄</th><th>Deductions ⌄</th><th>Personal note ⌄</th><th>Payment type ⌄</th><th class="x">Break premium hrs ⌄</th><th class="x">Holiday hrs ⌄</th><th class="x">Service charges ⌄</th><th class="x">Custom earnings ⌄</th><th class="x">Owner's draw ⌄</th><th></th></tr>
+            <tr><td><span class="cb"></span></td><td><a href="#">Rojas, Ana</a></td><td>$2,600.00</td><td>$62,400/yr</td><td class="na">N/A</td><td class="na">N/A</td><td class="na">N/A</td><td><span class="in">8.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td>$184.20</td><td></td><td>Direct deposit</td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="na">⋮</td></tr>
+            <tr><td><span class="cb"></span></td><td><a href="#">Paz, Lucía</a></td><td>$2,390.00</td><td>$28.00/hr</td><td><span class="in">80.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td class="na">N/A</td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in">150.00</span></td><td><span class="in"></span></td><td><span class="in">42.00</span></td><td>$96.10</td><td class="note">Holiday bonus</td><td>Check</td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="na">⋮</td></tr>
           </table>
         </div>
       </div>
       <p class="recreation">Recreation of Gusto's payroll spreadsheet, checked against an image in Gusto's help centre; the columns are the default set from Gusto's own "Spreadsheet column descriptions".</p>
       <ul class="notes">
+        <li><b>Columns:</b> a Columns button (or each header's menu) hides and unhides columns, which can also be reordered, resized and pinned; the checkbox and Employee stay put. Five more appear only when they apply: Break premium hours (California and some other states), Holiday hours, Service charges, Custom earnings and Owner's draw. <a class="src" href="https://support.gusto.com/article/999754831000000/run-a-regular-payroll-for-admins">source</a></li>
         <li><b>In the real one:</b> Gusto's own marketing image cuts the table off at "Persona…", 8 columns in. Its help centre lists the rest: after Employee come Total pay, Rate, Regular, Overtime and Double overtime hours, PTO, Sick and Other time off, Bonus, Cash tips, Paycheck tips, Commission, Correction payment, Reimbursements, Deductions, Personal note, Payment type and an Actions (⋮) column. That's 20 columns with the checkbox.</li>
         <li><b>And conditional ones:</b> Break premium hours (in states that require it), Holiday hours (only when a holiday falls in the pay period), Custom earnings and Owner's draw (if set up). Admins can hide, reorder, resize and pin columns; only the checkbox and Employee stay put.</li>
         <li><b>Mostly empty:</b> most cells in a typical row are blank inputs or N/A (no overtime for salaried staff, no policy for sick time). Every row pays for every earning type.</li>
@@ -1318,6 +1337,7 @@
       for (const section of document.querySelectorAll("section")) {
         const frame = section.querySelector(".frame");
         const bar = section.querySelector(".widths");
+        const sizes = [];
         for (const [label, width] of [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]]) {
           const b = document.createElement("button");
           b.type = "button";
@@ -1325,9 +1345,26 @@
           b.setAttribute("aria-pressed", String(width === "34rem"));
           b.addEventListener("click", () => {
             frame.style.width = width;
-            for (const o of bar.children) o.setAttribute("aria-pressed", String(o === b));
+            for (const o of sizes) o.setAttribute("aria-pressed", String(o === b));
           });
+          sizes.push(b);
           bar.append(b);
+        }
+        if (section.dataset.all) {
+          bar.append(Object.assign(document.createElement("span"), { className: "sep" }));
+          const opts = [["Default columns", false], [`All columns: ${section.dataset.all}`, true]];
+          const btns = opts.map(([label, all]) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.textContent = label;
+            b.setAttribute("aria-pressed", String(!all));
+            b.addEventListener("click", () => {
+              section.classList.toggle("all", all);
+              for (const o of btns) o.setAttribute("aria-pressed", String(o === b));
+            });
+            return b;
+          });
+          bar.append(...btns);
         }
         const nudge = document.createElement("span");
         nudge.className = "nudge";
