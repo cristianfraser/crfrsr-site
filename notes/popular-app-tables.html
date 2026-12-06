@@ -939,7 +939,7 @@
     </section>
 
         <section>
-      <div class="head"><h2>Stripe payments<span class="tag">8 columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>Stripe payments<span class="tag">14 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="stripe">
           <table>
@@ -951,12 +951,12 @@
           <div class="foot"><span>Viewing 1–3 of 844 results</span><span><button>Previous</button> <button>Next</button></span></div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Stripe's dashboard, checked against a screenshot of the Payments list.</p>
+      <p class="recreation">Recreation in the style of Stripe's dashboard, checked against a screenshot of the Payments list. A new sandbox account's default columns are wider still: Amount, Status, Payment method, Wallet, Date, Description, Customer name, Customer email, Billing name, Billing email, ID.</p>
       <ul class="notes">
         <li><b>Narrow:</b> horizontal scroll. Columns can be edited, but every row still pays for the rare ones.</li>
         <li><b>Refactor idea:</b> customer and description / card ••4242 · date / amount on the right, status badge; decline reason only on failed rows.</li>
         <li class="phone"><b>On a phone:</b> The Dashboard app's Payments tab is stacked rows: a status icon, a bold "$12.00 succeeded", then email, payment ID and date underneath, with filter chips on top. <a class="src" href="https://apps.apple.com/us/app/stripe-dashboard/id978516833">source</a> Stripe points phone users to the app; nothing on the table in a phone browser.</li>
-        <li class="phone"><b>Phone browser:</b> No current evidence. Stripe's docs list only desktop browsers; <a class="src" href="https://docs.stripe.com/dashboard/basics">source</a> the only first-hand report found is from 2015, before several redesigns.</li>
+        <li class="phone"><b>Phone browser, tested in a sandbox account:</b> at 375px with a phone user agent, Payments becomes a stacked list (a separate <code>role="list"</code>, no <code>&lt;table&gt;</code>): bold amount and USD, status badge and ⋯ on the right; customer name | description underneath, truncated. The filter tabs collapse into an "All ▾" menu. At 606px in a desktop window the page itself adapts (sidebar into ☰) but Payments is still the table: 14 columns, 1970px wide, scrolling inside a 566px box. Whether width or user agent picks the list wasn't isolated.</li>
       </ul>
     </section>
 

@@ -376,9 +376,11 @@ Some details that took a while to find:
 Once you start looking, the column model is everywhere. Some refactors, as line 1 /
 line 2 / right side:
 
-- **Stripe payments:** customer and description / card brand ••4242 · date /
-  amount, with a status badge. The decline reason only on failed rows, instead of a
-  column that's empty for almost everyone.
+- **Stripe payments** already does this on a phone: amount and a status badge on
+  line 1, customer and description on line 2. But that's a separate list, and only for
+  phones. In a 600px browser window it's still a 14-column table, 1970px wide,
+  scrolling inside a 566px box. The same row hierarchy, driven by the container's width,
+  would cover both.
 - **AWS EC2 instances**, 15+ columns behind a gear menu: name with a state dot /
   `t3.medium · us-east-1a · i-0abc… · public IP` / status checks and age.
 - **Kubernetes pods** (`kubectl get pods -o wide`): pod name with the hash suffix
