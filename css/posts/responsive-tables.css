@@ -499,7 +499,8 @@
     grid-template-columns: max-content minmax(0, 1fr) 1.6rem;
     column-gap: 0.75rem;
   }
-  .jira .head {
+  /* Keep the header: Issue and Summary still head their columns. */
+  .jira .head .wide {
     display: none;
   }
   .jira li {
@@ -561,6 +562,9 @@
 @container demo (max-width: 24rem) {
   .jira {
     grid-template-columns: minmax(0, 1fr) 1.6rem;
+  }
+  .jira .head .sum-h {
+    display: none;
   }
   .jira li {
     grid-template-areas:
@@ -1143,9 +1147,14 @@
    the row: two groups side by side, rules between them, and a darker band on
    every other pair. Hidden groups (unpicked) don't count towards the banding. */
 @container demo (max-width: 40rem) {
-  .jall .head,
-  .jall .pg {
+  .jall .pg,
+  .jall .head .pager {
     display: none;
+  }
+  /* Keep the header as the list's name and count. */
+  .jall .head > .card {
+    display: block;
+    border-right: 0;
   }
   /* The card takes the default rows' layout: key over status on the left, summary
      over assignee and updated beside it, ⋯ on the right. The list's columns are
@@ -1472,7 +1481,8 @@
   .cands .pick {
     margin-right: -0.25rem;
   }
-  .cands .head {
+  /* Keep the header: select-all, Candidate and Awaiting me still head columns. */
+  .cands .head .wide {
     display: none;
   }
   .cands li {
@@ -1530,6 +1540,18 @@
   align-items: baseline;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
+}
+.expenses .head {
+  color: var(--muted);
+  font-weight: 600;
+  padding-top: 0;
+}
+.expenses .head .h-exp {
+  grid-column: 2;
+}
+.expenses .head .h-amt {
+  grid-column: 3;
+  text-align: right;
 }
 .expenses .expand {
   align-self: center;

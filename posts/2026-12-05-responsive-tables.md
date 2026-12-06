@@ -79,7 +79,7 @@ four issues as rows. Use the buttons, or drag the frame's corner.
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jira">
-      <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Updated</span><span></span></li>
+      <li class="head" aria-hidden="true"><span>Issue</span><span class="sum-h">Summary</span><span class="wide">Assignee</span><span class="wide">Updated</span><span></span></li>
       <li>
         <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge blue">In progress</span></span></span>
         <a class="summary" href="#">Let users move between workspaces</a>
@@ -157,7 +157,7 @@ The refactor keeps the rows, decides what each one is about, and orders the rest
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-cols"><button type="button" data-cols="default">Default columns</button><button type="button" data-cols="all">All columns</button><button type="button" class="cols-btn" popovertarget="jall-cols"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg> Pick…</button></span><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jira">
-      <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Updated</span><span></span></li>
+      <li class="head" aria-hidden="true"><span>Issue</span><span class="sum-h">Summary</span><span class="wide">Assignee</span><span class="wide">Updated</span><span></span></li>
       <li>
         <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge blue">In progress</span></span></span>
         <a class="summary" href="#">Let users move between workspaces</a>
@@ -364,7 +364,7 @@ stays at every width:
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="cands">
-      <li class="head"><input class="pick" type="checkbox" checked aria-label="Select all candidates" /><span aria-hidden="true">Candidate</span><span aria-hidden="true">Step</span><span aria-hidden="true">Applied</span><span aria-hidden="true">Awaiting me</span><span></span></li>
+      <li class="head"><input class="pick" type="checkbox" checked aria-label="Select all candidates" /><span aria-hidden="true">Candidate</span><span class="wide" aria-hidden="true">Step</span><span class="wide" aria-hidden="true">Applied</span><span aria-hidden="true">Awaiting me</span><span></span></li>
       <li><input class="pick" type="checkbox" checked aria-label="Select Marta Soto" /><span class="who"><a class="name" href="#">Marta Soto</a></span><span class="meta"><span class="step">Background check</span><span class="applied"><span class="label">applied </span>Nov 20</span><span class="source">Career site</span></span><button class="action" type="button">Background</button><button class="expand" type="button" aria-expanded="false" aria-controls="x-wd-1" aria-label="More about Marta Soto"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-wd-1" hidden><dl><div><dt>Date applied</dt><dd>Nov 20, 2026</dd></div><div><dt>Source</dt><dd>Career site</dd></div><div><dt>Awaiting action</dt><dd>1</dd></div><div><dt>Resume / CV</dt><dd><a href="#">marta-soto.pdf</a></dd></div><div><dt>No show</dt><dd>—</dd></div></dl></div></li>
       <li><input class="pick" type="checkbox" checked aria-label="Select Diego Ramírez" /><span class="who"><a class="name" href="#">Diego Ramírez</a><span class="badge">Referral</span></span><span class="meta"><span class="step">Interview</span><span class="applied"><span class="label">applied </span>Nov 22</span><span class="source">Employee referral</span></span><button class="action" type="button">Schedule</button><button class="expand" type="button" aria-expanded="false" aria-controls="x-wd-2" aria-label="More about Diego Ramírez"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-wd-2" hidden><dl><div><dt>Date applied</dt><dd>Nov 22, 2026</dd></div><div><dt>Source</dt><dd>Employee referral</dd></div><div><dt>Awaiting action</dt><dd>1</dd></div><div><dt>Resume / CV</dt><dd><a href="#">cv-dramirez.pdf</a></dd></div><div><dt>No show</dt><dd>—</dd></div></dl></div></li>
       <li><input class="pick" type="checkbox" checked aria-label="Select Sofía Méndez" /><span class="who"><a class="name" href="#">Sofía Méndez</a></span><span class="meta"><span class="step">Interview</span><span class="applied"><span class="label">applied </span>Nov 22</span><span class="source">LinkedIn</span></span><button class="action" type="button">Schedule</button><button class="expand" type="button" aria-expanded="false" aria-controls="x-wd-3" aria-label="More about Sofía Méndez"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-wd-3" hidden><dl><div><dt>Date applied</dt><dd>Nov 22, 2026</dd></div><div><dt>Source</dt><dd>LinkedIn</dd></div><div><dt>Awaiting action</dt><dd>1</dd></div><div><dt>Resume / CV</dt><dd><span class="muted">None</span></dd></div><div><dt>No show</dt><dd>—</dd></div></dl></div></li>
@@ -411,6 +411,7 @@ Now every row is two lines, at every width:
   <div class="demo-bar"><strong>After: expense lines</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="expenses">
+      <li class="head" aria-hidden="true"><span class="h-exp">Expense</span><span class="h-amt">Amount</span></li>
       <li><span class="origin"><span class="src card">CC</span></span><span class="date">Dec 4</span><span class="pills"><span class="pill">Food</span></span><span class="vendor">Corner Café<span class="note">team breakfast</span></span><span class="amount num">$18.400</span><button class="expand" type="button" aria-expanded="false" aria-controls="x-exp-1" aria-label="More about Corner Café"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-exp-1" hidden><dl><div><dt>Purchase date</dt><dd>Dec 4, 2026</dd></div><div><dt>Statement close</dt><dd>Dec 25, 2026</dd></div><div><dt>Installment</dt><dd>—</dd></div><div><dt>Original amount</dt><dd>—</dd></div><div><dt>Group</dt><dd>Variable</dd></div><div><dt>Note</dt><dd>team breakfast</dd></div><div><dt>Actions</dt><dd><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></dd></div></dl></div></li>
       <li><span class="origin"><span class="src card">CC</span></span><span class="date">Dec 3</span><span class="pills"><span class="pill">Travel</span></span><span class="vendor">Airline tickets<span class="note">holidays</span></span><span class="amount num"><span class="orig">US$412,00</span>$389.600<sup>2/6</sup></span><button class="expand" type="button" aria-expanded="false" aria-controls="x-exp-2" aria-label="More about Airline tickets"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-exp-2" hidden><dl><div><dt>Purchase date</dt><dd>Dec 3, 2026</dd></div><div><dt>Statement close</dt><dd>Dec 25, 2026</dd></div><div><dt>Installment</dt><dd>2 of 6</dd></div><div><dt>Original amount</dt><dd>US$412,00</dd></div><div><dt>Group</dt><dd>Variable</dd></div><div><dt>Note</dt><dd>holidays</dd></div><div><dt>Actions</dt><dd><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></dd></div></dl></div></li>
       <li><span class="origin"><span class="src debit">DB</span></span><span class="date">Dec 2</span><span class="pills"><span class="pill">Home</span></span><span class="vendor">Supermarket</span><span class="amount num">$64.990</span><button class="expand" type="button" aria-expanded="false" aria-controls="x-exp-3" aria-label="More about Supermarket"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-exp-3" hidden><dl><div><dt>Purchase date</dt><dd>Dec 2, 2026</dd></div><div><dt>Statement close</dt><dd>—</dd></div><div><dt>Installment</dt><dd>—</dd></div><div><dt>Original amount</dt><dd>—</dd></div><div><dt>Group</dt><dd>Fixed</dd></div><div><dt>Note</dt><dd><span class="muted">Add a note</span></dd></div><div><dt>Actions</dt><dd><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></dd></div></dl></div></li>
@@ -481,7 +482,7 @@ embedded macro:
 
 @container demo (max-width: 40rem) {
   .jira { grid-template-columns: max-content minmax(0, 1fr) 1.6rem; }
-  .jira .head { display: none; }
+  .jira .head .wide { display: none; } /* keep the header; drop what moved to line 2 */
   .jira li {
     grid-template-areas:
       "issue summary more"
@@ -502,8 +503,10 @@ Some details that took a while to find:
   version fits (in both languages), add 10%, and round up to a rem.
 - **Figures:** monospace or `tabular-nums`, right-aligned, `nowrap`. Names may
   wrap (`overflow-wrap: anywhere`); numbers never do.
-- **Keep labels for line 2.** On one line the header names the columns; once the
-  header is gone, the secondary figures need their own small labels.
+- **Keep the header, trimmed.** Narrow, it still names the list and whatever still
+  stands as a column (the summary, the action), so you know what you're looking at.
+  The figures that moved to line 2 lose their header, so they get their own small
+  labels.
 - **Hide what's empty.** A row with no note shouldn't keep a blank line for it
   (`:empty { display: none }`).
 - **Safari** drops a whole `@container` rule that names several containers
