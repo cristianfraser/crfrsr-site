@@ -310,7 +310,8 @@
   padding: 0;
   display: grid;
   /* issue (key over status) | summary | assignee | dates | expand */
-  grid-template-columns: max-content minmax(0, 1fr) max-content max-content 1.6rem;
+  /* The last column holds ⋯ and, left of it, room for the flag, on or off. */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content 2.75rem;
   column-gap: 1rem;
 }
 .jira li {
@@ -443,10 +444,10 @@
 .extra dd {
   margin: 0;
 }
-/* Flagged has a spot of its own, under ⋯: turning it on moves nothing else. */
+/* Flagged has a spot of its own, left of ⋯: turning it on moves nothing else. */
 .jira .flagged {
   grid-area: flag;
-  justify-self: center;
+  justify-self: start;
   display: inline-flex;
   color: #e2483d;
 }
