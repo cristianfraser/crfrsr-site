@@ -657,7 +657,18 @@ A few go further:
     const sheet = page?.firstElementChild;
     const narrow = () => !!page && narrowMQ.matches;
     const box = () => (narrow() ? sheet : stage);
-    const fullW = () => (narrow() ? appW : Math.min(appW, innerWidth - 2.5 * rem()));
+    // On a phone Full has no cap: the sheet grows to the whole table (at least the
+    // app's width), so the table never scrolls in its frame and the section does.
+    // On a desktop Full is the app's width, within the window.
+    let fitW = appW;
+    const fit = () => {
+      sheet.style.setProperty("--sheet-w", `${appW}px`);
+      const edges = frame.offsetWidth - frame.clientWidth; // borders (and a scrollbar)
+      fitW = Math.max(appW, Math.ceil(frame.scrollWidth + edges));
+      sheet.style.setProperty("--sheet-w", `${fitW}px`);
+    };
+    let atFull = true;
+    const fullW = () => (narrow() ? fitW : Math.min(appW, innerWidth - 2.5 * rem()));
     // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
     const shrunk = (from) => { if (box().offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
     // The tug runs until the reader touches this demo's bar or buttons, and only
@@ -671,10 +682,11 @@ A few go further:
     }).observe(drag);
     const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];
     const set = (width) => {
+      atFull = width === "";
       if (narrow()) {
         // Phone fits the sheet to the screen: no sideways scroll but the table's.
-        const sheetW = { "": `${appW}px`, "22rem": "100%" }[width] ?? width;
-        sheet.style.setProperty("--sheet-w", sheetW);
+        if (atFull) fit();
+        else sheet.style.setProperty("--sheet-w", width === "22rem" ? "100%" : width);
         stage.style.width = stage.style.marginLeft = "";
         stage.classList.add("full");
         return;
@@ -713,7 +725,8 @@ A few go further:
     // In a narrow window the bar is the sheet's edge: it widens or narrows the
     // sheet, and held near the screen's edge it scrolls the section along.
     const sheetTo = (w) => {
-      sheet.style.setProperty("--sheet-w", `${Math.round(Math.min(appW, Math.max(15 * rem(), w)))}px`);
+      atFull = false;
+      sheet.style.setProperty("--sheet-w", `${Math.round(Math.min(fitW, Math.max(15 * rem(), w)))}px`);
     };
     drag.addEventListener("pointerdown", (e) => {
       if (e.button) return;
@@ -793,7 +806,16 @@ A few go further:
     };
     const ro = new ResizeObserver(sync);
     ro.observe(stage);
-    if (sheet) ro.observe(sheet);
+    if (sheet) {
+      ro.observe(sheet);
+      // Full follows the table: when columns are turned on or off, and when a
+      // hidden tab is first shown (its table had no width before).
+      const refit = () => { if (narrow() && atFull) { fit(); sync(); } };
+      demo.addEventListener("change", () => requestAnimationFrame(refit));
+      demo.addEventListener("click", (e) => { if (e.target.closest("[data-cols]")) requestAnimationFrame(refit); });
+      const table = frame.querySelector("table");
+      if (table) new ResizeObserver(() => { if (table.offsetWidth) requestAnimationFrame(refit); }).observe(table);
+    }
   }
   // A bouncing "Scroll →" on a "before" table, only once the reader has narrowed it
   // until it overflows and then left it 10s without scrolling. Scrolling hides it.
