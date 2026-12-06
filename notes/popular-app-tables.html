@@ -750,6 +750,12 @@
       .shopify tr > th:nth-child(-n + 2) { background: #f7f7f7; }
       .shopify tr > :first-child { left: 0; width: 20px; }
       .shopify tr > :nth-child(2) { left: 40px; box-shadow: inset -1px 0 0 #ebebeb; }
+      /* On a phone-width frame pinned columns would take most of the width and leave
+         a sliver to scroll (not what the apps do on a phone); there nothing is pinned. */
+      @container (max-width: 30rem) {
+        .jira .pin,
+        .shopify tr > :nth-child(-n + 2) { position: static; }
+      }
       .shopify .right {
         text-align: right;
       }
@@ -831,6 +837,8 @@
       .widths .now { font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); align-self: center; }
       .widths .now:empty { display: none; }
       .widths button { white-space: nowrap; }
+      /* The long "All columns: …" labels wrap instead of pushing the page wider. */
+      .widths .sep ~ button { white-space: normal; text-align: left; }
 
       /* ---- Group headings ---- */
       .group {
