@@ -1020,6 +1020,7 @@
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
   gap: 0.15rem 0.75rem;
+  align-items: baseline; /* a smaller label sits on its value's baseline */
 }
 .jall .extra dl > div {
   display: contents;
