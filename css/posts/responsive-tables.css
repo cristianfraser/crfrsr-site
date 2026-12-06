@@ -48,13 +48,28 @@
   color: var(--accent);
   border-color: var(--accent);
 }
-.demo-frame {
-  container: demo / inline-size;
+/* The frame sits in a stage that holds its width (presets, or the drag bar on
+   its right edge); the frame fills it. */
+.demo-stage {
+  position: relative;
   width: 100%;
   min-width: 15rem;
   /* A drag can go as wide as Full: the app's width, within the window. */
   max-width: min(var(--app-w, 100%), calc(100vw - 2.5rem));
-  resize: horizontal;
+  box-sizing: border-box;
+}
+/* Full: the app's own content width (data-app on the figure), breaking out of
+   the 60rem demo column, centred, as far as the window allows. */
+.demo-stage.full {
+  --w: min(var(--app-w, 60rem), calc(100vw - 2.5rem));
+  width: var(--w);
+  max-width: none;
+  margin-left: calc((100% - var(--w)) / 2);
+}
+.demo-frame {
+  container: demo / inline-size;
+  position: relative;
+  width: calc(100% - var(--tug));
   /* Tall demos scroll inside, not contained: at either end the scroll carries
      on to the page. */
   max-height: 90vh;
@@ -66,17 +81,68 @@
   font-size: 0.85rem;
   line-height: 1.4;
 }
-/* Bouncing hint on "before" tables that scroll sideways; gone once scrolled. */
-.demo-frame {
-  position: relative;
+/* The drag bar: just outside the frame's right edge, clear of its scrollbar.
+   Pointer (mouse or touch) or arrow keys. */
+.demo-drag {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--tug));
+  width: 0.85rem;
+  display: flex;
+  align-items: center;
+  cursor: ew-resize;
+  touch-action: none;
+  user-select: none;
+  z-index: 3;
 }
-/* Full: the app's own content width (data-app on the figure), breaking out of
-   the 60rem demo column, centred, as far as the window allows. */
-.demo-frame.full {
-  --w: min(var(--app-w, 60rem), calc(100vw - 2.5rem));
-  width: var(--w);
-  max-width: none;
-  margin-left: calc((100% - var(--w)) / 2);
+.demo-drag::before {
+  content: "";
+  width: 4px;
+  height: min(2.75rem, 70%);
+  margin-left: 3px;
+  border-radius: 2px;
+  background: var(--muted);
+  opacity: 0.55;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+.demo-drag:hover::before,
+.demo-drag.dragging::before,
+.demo-drag:focus-visible::before {
+  background: var(--accent);
+  opacity: 1;
+}
+.demo-drag:focus-visible {
+  outline: none;
+}
+html.demo-dragging,
+html.demo-dragging * {
+  cursor: ew-resize !important;
+  user-select: none !important;
+}
+/* A small tug on the right edge until the reader takes the bar: in 16px and
+   back, twice, then a pause. Only while the bar is on screen (the script). */
+@property --tug {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+.demo-stage.tug {
+  animation: tug 5s ease-in-out 0.6s infinite;
+}
+.demo-stage.tug.paused {
+  animation-play-state: paused;
+}
+@keyframes tug {
+  0%, 26%, 100% { --tug: 0px; }
+  8% { --tug: 16px; }
+  16% { --tug: 0px; }
+  21% { --tug: 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo-stage.tug {
+    animation: none;
+  }
 }
 .scroll-nudge {
   position: absolute;

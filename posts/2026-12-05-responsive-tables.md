@@ -57,7 +57,7 @@ table. When it narrows, each row re-stacks into its hierarchy. Same markup, no
 second "mobile" rendering.
 
 The smallest version of the idea: five columns from a Jira issues list, then the same
-four issues as rows. Use the buttons, or drag the frame's corner.
+four issues as rows. Use the buttons, or drag the frame's right edge.
 
 <figure class="demo mini" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
@@ -125,7 +125,7 @@ Three real tables, each as it was and as rows with a hierarchy. Jira is the full
 
 Here's the issues table from Jira, the kind that also gets embedded in a Confluence
 page or a ticket's description. That's a narrow container even on a wide monitor.
-Use the buttons, or drag the frame's corner.
+Use the buttons, or drag the frame's right edge.
 
 <figure class="demo" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-cols"><button type="button" data-cols="default">Default columns</button><button type="button" data-cols="all">All columns</button><button type="button" class="cols-btn" popovertarget="jb-cols"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg> Pick…</button></span><span class="demo-widths"></span></div>
@@ -616,74 +616,136 @@ A few go further:
     const fromHash = panels.findIndex((p) => `#${p.id}` === location.hash);
     select(Math.max(fromHash, 0), false);
   }
-  // Width presets for the demo frames (dragging the corner works on desktop too).
-  // "Before" tables (a plain <table>) start at tablet width, where they no longer fit.
+  // Width presets, and a drag bar on each frame's right edge. The frame sits in a
+  // stage that holds the width; the buttons follow it, dragged or not. Every demo
+  // starts at Full: the app's own content width in a 1440px window (data-app on the
+  // figure: 1200px beside a sidebar, 1440px for top-nav apps, less for a side pane).
+  const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   for (const demo of document.querySelectorAll(".demo")) {
     const frame = demo.querySelector(".demo-frame");
     const bar = demo.querySelector(".demo-widths");
-    // Full is the app's own content width in a 1440px window: 1200px beside a
-    // sidebar, 1440px for top-nav apps, less for a side pane (data-app on the figure).
     const appW = Number(demo.dataset.app) || 960;
-    frame.style.setProperty("--app-w", `${appW}px`);
+    const stage = Object.assign(document.createElement("div"), { className: "demo-stage full" });
+    stage.style.setProperty("--app-w", `${appW}px`);
+    frame.before(stage);
+    const drag = Object.assign(document.createElement("div"), { className: "demo-drag", tabIndex: 0 });
+    drag.setAttribute("role", "separator");
+    drag.setAttribute("aria-orientation", "vertical");
+    drag.setAttribute("aria-label", "Frame width: drag, or use the arrow keys");
+    stage.append(frame, drag);
+    const fullW = () => Math.min(appW, innerWidth - 2.5 * rem());
+    // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
+    const shrunk = (from) => { if (stage.offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
+    // The tug runs until the reader touches this demo's bar or buttons, and only
+    // while the bar is on screen.
+    let tug = !calm;
+    const stopTug = () => { tug = false; stage.classList.remove("tug", "paused"); };
+    new IntersectionObserver(([e]) => {
+      if (!tug) return;
+      stage.classList.add("tug");
+      stage.classList.toggle("paused", !e.isIntersecting);
+    }).observe(drag);
     const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];
-    const start = frame.querySelector(":scope > table") ? "34rem" : "";
     const set = (width) => {
-      frame.style.width = width;
-      frame.classList.toggle("full", width === "");
-      frame.style.marginLeft = "";
+      stage.style.width = width;
+      stage.classList.toggle("full", width === "");
+      stage.style.marginLeft = "";
     };
-    set(start);
     const buttons = presets.map(([label, width]) => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
-      b.setAttribute("aria-pressed", String(width === start));
-      b.addEventListener("click", () => set(width));
+      b.addEventListener("click", () => {
+        stopTug();
+        const from = stage.offsetWidth;
+        set(width);
+        shrunk(from);
+      });
       bar.append(b);
       return b;
     });
-    // The buttons follow the frame's width, dragged or not: a width that matches a
-    // preset (within 1px) presses it; any other presses none and shows the size.
+    // Dragging: the right edge follows the pointer and the left edge stays put,
+    // until the right edge reaches the window's margin; wider than that grows to
+    // the left. Never past the app's width or the window.
+    const resizeTo = (right, left) => {
+      const margin = 1.25 * rem();
+      const w = Math.round(Math.min(fullW(), Math.max(15 * rem(), right - left)));
+      const l = Math.max(margin, Math.min(left, innerWidth - margin - w));
+      stage.classList.remove("full");
+      stage.style.width = `${w}px`;
+      stage.style.marginLeft = `${l - stage.parentElement.getBoundingClientRect().left}px`;
+    };
+    drag.addEventListener("pointerdown", (e) => {
+      if (e.button) return;
+      e.preventDefault();
+      stopTug();
+      drag.setPointerCapture(e.pointerId);
+      drag.classList.add("dragging");
+      document.documentElement.classList.add("demo-dragging");
+      const r = stage.getBoundingClientRect();
+      const grab = e.clientX - r.right;
+      const from = r.width;
+      const move = (ev) => resizeTo(ev.clientX - grab, r.left);
+      const up = () => {
+        drag.classList.remove("dragging");
+        document.documentElement.classList.remove("demo-dragging");
+        drag.removeEventListener("pointermove", move);
+        drag.removeEventListener("pointerup", up);
+        drag.removeEventListener("pointercancel", up);
+        shrunk(from);
+      };
+      drag.addEventListener("pointermove", move);
+      drag.addEventListener("pointerup", up);
+      drag.addEventListener("pointercancel", up);
+    });
+    drag.addEventListener("keydown", (e) => {
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      if (!step) return;
+      e.preventDefault();
+      stopTug();
+      const r = stage.getBoundingClientRect();
+      resizeTo(r.right + step * (e.shiftKey ? 80 : 16), r.left);
+      shrunk(r.width);
+    });
+    // A width that matches a preset (within 1px) presses it; any other presses none
+    // and shows the size.
     const now = Object.assign(document.createElement("span"), { className: "now" });
     bar.append(now);
-    const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
     new ResizeObserver(() => {
-      if (frame.style.width.endsWith("px")) frame.classList.remove("full"); // a drag sets px
-      if (!frame.classList.contains("full")) {
-        // Dragged wider than the column: grow to the right while there's room, then
-        // to the left, up to the app's width (max-width), never past the window.
-        const col = frame.parentElement.getBoundingClientRect();
-        const room = innerWidth - 20 - col.right;
-        frame.style.marginLeft = `${Math.min(0, col.width + room - frame.offsetWidth)}px`;
-      }
-      const w = frame.offsetWidth;
-      const targets = [Math.min(appW, innerWidth - 40), 34 * rem(), 22 * rem()];
-      let pressed = frame.classList.contains("full") ? 0 : -1;
+      const w = stage.offsetWidth;
+      const targets = [fullW(), 34 * rem(), 22 * rem()];
+      let pressed = stage.classList.contains("full") ? 0 : -1;
       targets.forEach((t, i) => { if (pressed < 0 && Math.abs(w - t) <= 1) pressed = i; });
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === pressed)));
       now.textContent = pressed < 0 ? `${w}px` : "";
-    }).observe(frame);
+      drag.setAttribute("aria-valuenow", String(w));
+      drag.setAttribute("aria-valuetext", `${w}px wide`);
+    }).observe(stage);
   }
-  // A bouncing "Scroll →" on frames that scroll sideways, until the reader scrolls one.
+  // A bouncing "Scroll →" on a "before" table, only once the reader has narrowed it
+  // until it overflows and then left it 10s without scrolling. Scrolling hides it.
   for (const frame of document.querySelectorAll(".demo-frame")) {
     if (!frame.querySelector(":scope > table")) continue;
     const nudge = document.createElement("span");
     nudge.className = "scroll-nudge";
     nudge.setAttribute("aria-hidden", "true");
     nudge.textContent = "Scroll →";
+    nudge.hidden = true;
     frame.append(nudge);
-    let scrolled = false;
-    const update = () => {
-      nudge.hidden = scrolled || frame.scrollWidth <= frame.clientWidth + 1;
-    };
+    let timer;
+    const overflows = () => frame.scrollWidth > frame.clientWidth + 1;
+    frame.addEventListener("demo-shrunk", () => {
+      clearTimeout(timer);
+      nudge.hidden = true;
+      timer = setTimeout(() => { nudge.hidden = !overflows(); }, 10000);
+    });
     frame.addEventListener("scroll", () => {
-      if (frame.scrollLeft > 4) {
-        scrolled = true;
-        update();
-      }
+      if (Math.abs(frame.scrollLeft) < 4) return;
+      clearTimeout(timer);
+      nudge.hidden = true;
     }, { passive: true });
-    new ResizeObserver(update).observe(frame);
-    update();
+    new ResizeObserver(() => { if (!overflows()) nudge.hidden = true; }).observe(frame);
   }
   // ⋯ opens the panel with the fields left out of the list.
   // Row checkboxes with a select-all in the header (Workday's list starts with all selected).
