@@ -568,6 +568,7 @@
   padding-left: 0;
 }
 .jb-look .app-bar {
+  left: 0;
   padding-left: 0.9rem;
   margin-bottom: 0.5rem;
   font-weight: 600;
@@ -1148,6 +1149,10 @@
 .app-bar {
   white-space: nowrap;
   margin-bottom: 0.5rem;
+  /* The frame scrolls sideways; the app's toolbar stays put, as in the app.
+     left is where the bar starts (the frame's padding), so it never moves. */
+  position: sticky;
+  left: 0.9rem;
 }
 .gr-look {
   color: #15372c;
