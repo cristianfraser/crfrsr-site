@@ -613,6 +613,27 @@ A few go further:
     const fromHash = panels.findIndex((p) => `#${p.id}` === location.hash);
     select(Math.max(fromHash, 0), false);
   }
+  // Narrow windows (below the 60rem demo column): each example's "before" (its
+  // heading, intro and demo) scrolls sideways in its own box, like a page that an
+  // unresponsive table has pushed wide. There the buttons and the bar set the width
+  // of that box's sheet: Full makes the section scroll, Phone fits it to the screen
+  // and leaves the table to scroll in its frame.
+  const narrowMQ = matchMedia("(max-width: 62.5rem)");
+  for (const ex of document.querySelectorAll(".example")) {
+    const first = ex.querySelector(":scope > figure.demo");
+    if (!first) continue;
+    const kids = [...ex.children].slice(0, [...ex.children].indexOf(first) + 1);
+    const page = Object.assign(document.createElement("div"), { className: "bp" });
+    const sheet = Object.assign(document.createElement("div"), { className: "bp-sheet" });
+    kids[0].before(page);
+    page.append(sheet);
+    sheet.append(...kids);
+    const note = Object.assign(document.createElement("p"), {
+      className: "bp-note",
+      textContent: "On a phone, an unresponsive table costs you one of two things: the whole page scrolls sideways (Full), or the table is squashed into the screen and scrolls on its own (Phone).",
+    });
+    (sheet.querySelector(":scope > h3") ?? sheet.firstChild).after(note);
+  }
   // Width presets, and a drag bar on each frame's right edge. The frame sits in a
   // stage that holds the width; the buttons follow it, dragged or not. Every demo
   // starts at Full: the app's own content width in a 1440px window (data-app on the
@@ -631,9 +652,14 @@ A few go further:
     drag.setAttribute("aria-orientation", "vertical");
     drag.setAttribute("aria-label", "Frame width: drag, or use the arrow keys");
     stage.append(frame, drag);
-    const fullW = () => Math.min(appW, innerWidth - 2.5 * rem());
+    // In a narrow window a "before" sizes its sheet instead (see above).
+    const page = demo.closest(".bp");
+    const sheet = page?.firstElementChild;
+    const narrow = () => !!page && narrowMQ.matches;
+    const box = () => (narrow() ? sheet : stage);
+    const fullW = () => (narrow() ? appW : Math.min(appW, innerWidth - 2.5 * rem()));
     // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
-    const shrunk = (from) => { if (stage.offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
+    const shrunk = (from) => { if (box().offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
     // The tug runs until the reader touches this demo's bar or buttons, and only
     // while the bar is on screen.
     let tug = !calm;
@@ -645,17 +671,28 @@ A few go further:
     }).observe(drag);
     const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];
     const set = (width) => {
+      if (narrow()) {
+        // Phone fits the sheet to the screen: no sideways scroll but the table's.
+        const sheetW = { "": `${appW}px`, "22rem": "100%" }[width] ?? width;
+        sheet.style.setProperty("--sheet-w", sheetW);
+        stage.style.width = stage.style.marginLeft = "";
+        stage.classList.add("full");
+        return;
+      }
+      sheet?.style.removeProperty("--sheet-w");
       stage.style.width = width;
       stage.classList.toggle("full", width === "");
       stage.style.marginLeft = "";
     };
+    narrowMQ.addEventListener("change", () => set(""));
+    set("");
     const buttons = presets.map(([label, width]) => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
       b.addEventListener("click", () => {
         stopTug();
-        const from = stage.offsetWidth;
+        const from = box().offsetWidth;
         set(width);
         shrunk(from);
       });
@@ -673,6 +710,11 @@ A few go further:
       stage.style.width = `${w}px`;
       stage.style.marginLeft = `${l - stage.parentElement.getBoundingClientRect().left}px`;
     };
+    // In a narrow window the bar is the sheet's edge: it widens or narrows the
+    // sheet, and held near the screen's edge it scrolls the section along.
+    const sheetTo = (w) => {
+      sheet.style.setProperty("--sheet-w", `${Math.round(Math.min(appW, Math.max(15 * rem(), w)))}px`);
+    };
     drag.addEventListener("pointerdown", (e) => {
       if (e.button) return;
       e.preventDefault();
@@ -681,10 +723,35 @@ A few go further:
       drag.classList.add("dragging");
       document.documentElement.classList.add("demo-dragging");
       const r = stage.getBoundingClientRect();
-      const grab = e.clientX - r.right;
-      const from = r.width;
-      const move = (ev) => resizeTo(ev.clientX - grab, r.left);
+      const from = box().offsetWidth;
+      let x = e.clientX;
+      let raf = 0;
+      let move;
+      if (narrow()) {
+        // Only the scrolling the drag does counts: the box also scrolls back on its
+        // own when the sheet narrows, and counting that would shrink it to nothing.
+        const startX = e.clientX;
+        let carried = 0;
+        const apply = () => sheetTo(from + (x - startX) + carried);
+        const edge = 2 * rem();
+        const tick = () => {
+          const step = x > innerWidth - edge ? 8 : x < edge ? -8 : 0;
+          if (step) {
+            const before = page.scrollLeft;
+            page.scrollLeft += step;
+            carried += page.scrollLeft - before;
+          }
+          apply();
+          raf = requestAnimationFrame(tick);
+        };
+        move = (ev) => { x = ev.clientX; apply(); };
+        raf = requestAnimationFrame(tick);
+      } else {
+        const grab = e.clientX - r.right;
+        move = (ev) => resizeTo(ev.clientX - grab, r.left);
+      }
       const up = () => {
+        cancelAnimationFrame(raf);
         drag.classList.remove("dragging");
         document.documentElement.classList.remove("demo-dragging");
         drag.removeEventListener("pointermove", move);
@@ -697,28 +764,36 @@ A few go further:
       drag.addEventListener("pointercancel", up);
     });
     drag.addEventListener("keydown", (e) => {
-      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+      const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key] * (e.shiftKey ? 80 : 16);
       if (!step) return;
       e.preventDefault();
       stopTug();
-      const r = stage.getBoundingClientRect();
-      resizeTo(r.right + step * (e.shiftKey ? 80 : 16), r.left);
-      shrunk(r.width);
+      const from = box().offsetWidth;
+      if (narrow()) sheetTo(from + step);
+      else {
+        const r = stage.getBoundingClientRect();
+        resizeTo(r.right + step, r.left);
+      }
+      shrunk(from);
     });
     // A width that matches a preset (within 1px) presses it; any other presses none
     // and shows the size.
     const now = Object.assign(document.createElement("span"), { className: "now" });
     bar.append(now);
-    new ResizeObserver(() => {
-      const w = stage.offsetWidth;
-      const targets = [fullW(), 34 * rem(), 22 * rem()];
-      let pressed = stage.classList.contains("full") ? 0 : -1;
+    const sync = () => {
+      const w = box().offsetWidth;
+      const phone = narrow() ? page.clientWidth - 2.5 * rem() : 22 * rem();
+      const targets = [fullW(), 34 * rem(), phone];
+      let pressed = !narrow() && stage.classList.contains("full") ? 0 : -1;
       targets.forEach((t, i) => { if (pressed < 0 && Math.abs(w - t) <= 1) pressed = i; });
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === pressed)));
       now.textContent = pressed < 0 ? `${w}px` : "";
       drag.setAttribute("aria-valuenow", String(w));
       drag.setAttribute("aria-valuetext", `${w}px wide`);
-    }).observe(stage);
+    };
+    const ro = new ResizeObserver(sync);
+    ro.observe(stage);
+    if (sheet) ro.observe(sheet);
   }
   // A bouncing "Scroll →" on a "before" table, only once the reader has narrowed it
   // until it overflows and then left it 10s without scrolling. Scrolling hides it.

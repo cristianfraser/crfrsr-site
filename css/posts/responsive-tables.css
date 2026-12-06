@@ -1726,7 +1726,8 @@ html.demo-dragging * {
   outline: 2px solid var(--accent, currentColor);
   outline-offset: 4px;
 }
-.examples.tabbed .example > h3:first-child {
+.examples.tabbed .example > h3:first-child,
+.examples.tabbed .example > .bp:first-child > .bp-sheet > h3:first-child {
   margin-top: 0;
 }
 
@@ -1752,4 +1753,51 @@ html.demo-dragging * {
   top: calc(var(--ex-title-h, 2.5rem) - 1px);
   margin-top: 0;
   padding-top: 0.25rem;
+}
+
+/* Narrow windows (the script): each example's "before" (heading, intro, demo)
+   scrolls sideways in its own box, edge to edge, like a page an unresponsive
+   table has pushed wide. The buttons and the bar size the sheet inside it; the
+   frame fills the sheet. Text stays at the screen's width, as it would on such a
+   page; the demo's bar and caption stick to the left so the buttons stay at hand. */
+.bp-note {
+  display: none;
+}
+@media (max-width: 62.5rem) {
+  .bp {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(50% - 50vw);
+    padding-inline: 1.25rem;
+  }
+  .bp-sheet {
+    width: var(--sheet-w, 100%);
+    box-sizing: border-box;
+  }
+  .bp-sheet > :not(.demo),
+  .bp-sheet .demo-bar,
+  .bp-sheet figcaption {
+    max-width: calc(100vw - 2.5rem);
+    box-sizing: border-box;
+  }
+  .bp-sheet .demo-bar,
+  .bp-sheet figcaption {
+    position: sticky;
+    left: 0; /* from the box's padding edge, so 1.25rem from the screen's */
+  }
+  .bp .demo {
+    margin-inline: 0;
+  }
+  .bp .demo-stage {
+    width: 100% !important;
+    max-width: none;
+    margin-left: 0 !important;
+  }
+  .bp-note {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    border-left: 2px solid var(--accent);
+    padding-left: 0.75rem;
+  }
 }
