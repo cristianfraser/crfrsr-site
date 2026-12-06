@@ -1752,3 +1752,27 @@
 .examples.tabbed .example > h3:first-child {
   margin-top: 0;
 }
+
+/* Title and tabs stick to the top while you're inside the examples. The page
+   background runs edge to edge behind them, so the wide demos slide under. */
+.examples-wrap > .ex-title,
+.examples.tabbed > .ex-tabs {
+  position: sticky;
+  z-index: 5;
+  background: Canvas;
+  box-shadow: 0 0 0 100vmax Canvas;
+  clip-path: inset(0 -100vmax);
+}
+.examples-wrap > .ex-title {
+  top: 0;
+  margin-bottom: 0;
+  padding: 0.6rem 0 0.4rem;
+}
+.examples-wrap > .ex-title + * {
+  margin-top: 0.4rem;
+}
+.examples.tabbed > .ex-tabs {
+  top: calc(var(--ex-title-h, 2.5rem) - 1px);
+  margin-top: 0;
+  padding-top: 0.25rem;
+}

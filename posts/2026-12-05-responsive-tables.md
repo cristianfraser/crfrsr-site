@@ -652,7 +652,7 @@ A few go further:
       panel.setAttribute("role", "tabpanel");
       panel.setAttribute("aria-labelledby", t.id);
       panel.tabIndex = 0;
-      t.addEventListener("click", () => select(i, true));
+      t.addEventListener("click", () => { select(i, true); toTop(); });
       t.addEventListener("keydown", (e) => {
         const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
         if (step) { select((i + step + panels.length) % panels.length, true); tabs[(i + step + panels.length) % panels.length].focus(); }
@@ -667,6 +667,23 @@ A few go further:
     };
     box.prepend(list);
     box.classList.add("tabbed");
+    // The section's title and the tabs stay on top while you read an example; the
+    // intro between them scrolls away. Both stick only inside the examples.
+    const title = box.parentElement.querySelector(":scope > h2#examples") ?? [...box.parentElement.children].slice(0, [...box.parentElement.children].indexOf(box)).reverse().find((e) => e.tagName === "H2");
+    if (title) {
+      const wrap = Object.assign(document.createElement("div"), { className: "examples-wrap" });
+      title.before(wrap);
+      let n = title;
+      while (n) { const next = n.nextElementSibling; wrap.append(n); if (n === box) break; n = next; }
+      title.classList.add("ex-title");
+      new ResizeObserver(() => wrap.style.setProperty("--ex-title-h", `${title.offsetHeight}px`)).observe(title);
+    }
+    // Switching tabs while scrolled into an example starts the new one at its top.
+    const toTop = () => {
+      const stuck = (title?.offsetHeight ?? 0) + list.offsetHeight;
+      const y = list.parentElement.getBoundingClientRect().top + scrollY - (title?.offsetHeight ?? 0);
+      if (box.getBoundingClientRect().top < stuck) scrollTo({ top: y });
+    };
     const fromHash = panels.findIndex((p) => `#${p.id}` === location.hash);
     select(Math.max(fromHash, 0), false);
   }
