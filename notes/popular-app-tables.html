@@ -83,13 +83,19 @@
         color: var(--accent);
         border-color: var(--accent);
       }
+      /* The frame sits in a stage that holds its width (presets, or the drag bar
+         on its right edge); the frame fills it. */
+      .stage {
+        position: relative;
+        width: 100%;
+        min-width: 15rem;
+        max-width: min(var(--app-w, 100%), calc(100vw - 2.5rem)); /* a drag can go as wide as Full */
+        box-sizing: border-box;
+      }
       /* The demo frame (ours); the app's own look starts inside it. */
       .frame {
         position: relative;
-        width: 34rem;
-        max-width: min(var(--app-w, 100%), calc(100vw - 2.5rem)); /* a drag can go as wide as Full */
-        min-width: 15rem;
-        resize: horizontal;
+        width: calc(100% - var(--tug));
         overflow: auto;
         box-sizing: border-box;
         border: 1px solid var(--border);
@@ -114,11 +120,74 @@
       }
       /* Full: the app's own content width in a 1440px window (minus its
          sidebar, if it has one), breaking out of the page column, centred. */
-      .frame.full {
+      .stage.full {
         --w: min(var(--app-w, 1200px), calc(100vw - 2.5rem));
         width: var(--w);
         max-width: none;
         margin-left: calc((100% - var(--w)) / 2);
+      }
+      /* The drag bar: just outside the frame's right edge, clear of its scrollbar.
+         Pointer (mouse or touch) or arrow keys. */
+      .drag {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(100% - var(--tug));
+        width: 0.85rem;
+        display: flex;
+        align-items: center;
+        cursor: ew-resize;
+        touch-action: none;
+        user-select: none;
+        z-index: 3;
+      }
+      .drag::before {
+        content: "";
+        width: 4px;
+        height: min(2.75rem, 70%);
+        margin-left: 3px;
+        border-radius: 2px;
+        background: var(--muted);
+        opacity: 0.55;
+        transition: background-color 0.15s, opacity 0.15s;
+      }
+      .drag:hover::before,
+      .drag.dragging::before,
+      .drag:focus-visible::before {
+        background: var(--accent);
+        opacity: 1;
+      }
+      .drag:focus-visible {
+        outline: none;
+      }
+      html.dragging,
+      html.dragging * {
+        cursor: ew-resize !important;
+        user-select: none !important;
+      }
+      /* A small tug on the right edge until the reader takes the bar: in 16px and
+         back, twice, then a pause. Only while the bar is on screen (the script). */
+      @property --tug {
+        syntax: "<length>";
+        inherits: true;
+        initial-value: 0px;
+      }
+      .stage.tug {
+        animation: tug 5s ease-in-out 0.6s infinite;
+      }
+      .stage.tug.paused {
+        animation-play-state: paused;
+      }
+      @keyframes tug {
+        0%, 26%, 100% { --tug: 0px; }
+        8% { --tug: 16px; }
+        16% { --tug: 0px; }
+        21% { --tug: 6px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stage.tug {
+          animation: none;
+        }
       }
       .frame table {
         border-collapse: collapse;
@@ -1082,7 +1151,7 @@
       The column layouts of well-known app tables, one column per field, to pick candidates
       for the responsive-tables post. Each is a recreation with invented data that
       approximates the app's look (density, headers, badges, colours) with system fonts and
-      no logos. Frames start at "Full": the app's own content width in a 1440px window (1200px where it has a sidebar, 1440px for top-nav apps, less for Workday's side pane), as far as your window allows. Use the buttons or drag the corner. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
+      no logos. Frames start at "Full": the app's own content width in a 1440px window (1200px where it has a sidebar, 1440px for top-nav apps, less for Workday's side pane), as far as your window allows. Use the buttons or drag the frame's right edge. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
     </p>
 
     <section data-all="46">
@@ -1399,52 +1468,112 @@
     </section>
 
     <script>
+      const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
       for (const section of document.querySelectorAll("section")) {
         const frame = section.querySelector(".frame");
         const bar = section.querySelector(".widths");
-        const sizes = [];
         // Desktop content width: 1440px minus the app's sidebar (about 240px), or all of it for top-nav apps.
         const app = frame.firstElementChild.className.split(" ")[0];
         const appW = { term: 1440, sf: 1440, gr: 1440, wd: 1040 }[app] ?? 1200;
-        frame.style.setProperty("--app-w", `${appW}px`);
-        frame.classList.add("full");
-        for (const [label, width] of [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]]) {
+        // The frame sits in a stage that holds the width; the buttons follow it,
+        // dragged or not. Every frame starts at Full.
+        const stage = Object.assign(document.createElement("div"), { className: "stage full" });
+        stage.style.setProperty("--app-w", `${appW}px`);
+        frame.before(stage);
+        const drag = Object.assign(document.createElement("div"), { className: "drag", tabIndex: 0 });
+        drag.setAttribute("role", "separator");
+        drag.setAttribute("aria-orientation", "vertical");
+        drag.setAttribute("aria-label", "Frame width: drag, or use the arrow keys");
+        stage.append(frame, drag);
+        const fullW = () => Math.min(appW, innerWidth - 2.5 * rem());
+        // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
+        const shrunk = (from) => { if (stage.offsetWidth < from) frame.dispatchEvent(new Event("shrunk")); };
+        // The tug runs until the reader touches this frame's bar or width buttons,
+        // and only while the bar is on screen.
+        let tug = !calm;
+        const stopTug = () => { tug = false; stage.classList.remove("tug", "paused"); };
+        new IntersectionObserver(([e]) => {
+          if (!tug) return;
+          stage.classList.add("tug");
+          stage.classList.toggle("paused", !e.isIntersecting);
+        }).observe(drag);
+        const set = (width) => {
+          stage.style.width = width;
+          stage.classList.toggle("full", width === "");
+          stage.style.marginLeft = "";
+        };
+        const sizes = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]].map(([label, width]) => {
           const b = document.createElement("button");
           b.type = "button";
           b.textContent = label;
           b.setAttribute("aria-pressed", String(width === ""));
           b.addEventListener("click", () => {
-            frame.style.width = width;
-            frame.classList.toggle("full", width === "");
-            frame.style.marginLeft = "";
-            for (const o of sizes) o.setAttribute("aria-pressed", String(o === b));
+            stopTug();
+            const from = stage.offsetWidth;
+            set(width);
+            shrunk(from);
           });
-          sizes.push(b);
           bar.append(b);
-        }
-        // Dragging the corner: the buttons follow the width. A width that matches a
-        // preset presses it; any other width presses none and shows the size instead.
+          return b;
+        });
+        // Dragging: the right edge follows the pointer and the left edge stays put,
+        // until the right edge reaches the window's margin; wider than that grows to
+        // the left. Never past the app's width or the window.
+        const resizeTo = (right, left) => {
+          const margin = 1.25 * rem();
+          const w = Math.round(Math.min(fullW(), Math.max(15 * rem(), right - left)));
+          const l = Math.max(margin, Math.min(left, innerWidth - margin - w));
+          stage.classList.remove("full");
+          stage.style.width = `${w}px`;
+          stage.style.marginLeft = `${l - stage.parentElement.getBoundingClientRect().left}px`;
+        };
+        drag.addEventListener("pointerdown", (e) => {
+          if (e.button) return;
+          e.preventDefault();
+          stopTug();
+          drag.setPointerCapture(e.pointerId);
+          drag.classList.add("dragging");
+          document.documentElement.classList.add("dragging");
+          const r = stage.getBoundingClientRect();
+          const grab = e.clientX - r.right;
+          const from = r.width;
+          const move = (ev) => resizeTo(ev.clientX - grab, r.left);
+          const up = () => {
+            drag.classList.remove("dragging");
+            document.documentElement.classList.remove("dragging");
+            drag.removeEventListener("pointermove", move);
+            drag.removeEventListener("pointerup", up);
+            drag.removeEventListener("pointercancel", up);
+            shrunk(from);
+          };
+          drag.addEventListener("pointermove", move);
+          drag.addEventListener("pointerup", up);
+          drag.addEventListener("pointercancel", up);
+        });
+        drag.addEventListener("keydown", (e) => {
+          const step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          stopTug();
+          const r = stage.getBoundingClientRect();
+          resizeTo(r.right + step * (e.shiftKey ? 80 : 16), r.left);
+          shrunk(r.width);
+        });
+        // A width that matches a preset (within 1px) presses it; any other presses
+        // none and shows the size instead.
         const now = Object.assign(document.createElement("span"), { className: "now" });
         bar.append(now);
-        const px = (w) => w.endsWith("rem") ? parseFloat(w) * parseFloat(getComputedStyle(document.documentElement).fontSize) : null;
         new ResizeObserver(() => {
-          if (frame.style.width.endsWith("px")) frame.classList.remove("full"); // a drag sets px
-          if (!frame.classList.contains("full")) {
-            // Dragged wider than the column: grow to the right while there's room, then
-            // to the left, up to the app's width (max-width), never past the window.
-            const col = frame.parentElement.getBoundingClientRect();
-            const room = innerWidth - 20 - col.right;
-            frame.style.marginLeft = `${Math.min(0, col.width + room - frame.offsetWidth)}px`;
-          }
-          const w = frame.offsetWidth;
-          const fullW = Math.min(appW, innerWidth - 40);
-          const match = (b, i) => i === 0
-            ? frame.classList.contains("full") || Math.abs(w - fullW) <= 1
-            : Math.abs(w - px(["34rem", "22rem"][i - 1])) <= 1;
-          let any = false;
-          sizes.forEach((b, i) => { const m = !any && match(b, i); any ||= m; b.setAttribute("aria-pressed", String(m)); });
-          now.textContent = any ? "" : `${w}px`;
-        }).observe(frame);
+          const w = stage.offsetWidth;
+          const targets = [fullW(), 34 * rem(), 22 * rem()];
+          let pressed = stage.classList.contains("full") ? 0 : -1;
+          targets.forEach((t, i) => { if (pressed < 0 && Math.abs(w - t) <= 1) pressed = i; });
+          sizes.forEach((b, i) => b.setAttribute("aria-pressed", String(i === pressed)));
+          now.textContent = pressed < 0 ? `${w}px` : "";
+          drag.setAttribute("aria-valuenow", String(w));
+          drag.setAttribute("aria-valuetext", `${w}px wide`);
+        }).observe(stage);
         if (section.dataset.all) {
           bar.append(Object.assign(document.createElement("span"), { className: "sep" }));
           const opts = [["Default columns", false], [`All columns: ${section.dataset.all}`, true]];
@@ -1461,34 +1590,41 @@
           });
           bar.append(...btns);
         }
+        // A bouncing "Scroll →", only once the reader has narrowed the frame until
+        // something overflows and then left it 10s without scrolling. Scrolling hides it.
         const nudge = document.createElement("span");
         nudge.className = "nudge";
         nudge.setAttribute("aria-hidden", "true");
         nudge.textContent = "Scroll →";
+        nudge.hidden = true;
         frame.append(nudge);
         // The frame scrolls when the whole app does; .tscroll when only the table does.
         const scrollers = [frame, ...frame.querySelectorAll(".tscroll")];
-        let scrolled = false;
-        const update = () => {
-          const over = scrollers.find((el) => el.scrollWidth > el.clientWidth + 1);
-          nudge.hidden = scrolled || !over;
-          // Sit on whichever box actually scrolls, so it points at the table, not the toolbar.
-          if (over && over !== frame) {
+        const overflowing = () => scrollers.find((el) => el.scrollWidth > el.clientWidth + 1);
+        // Sit on whichever box actually scrolls, so it points at the table, not the toolbar.
+        const place = () => {
+          const over = overflowing();
+          if (!over) return (nudge.hidden = true);
+          if (over !== frame) {
             const f = frame.getBoundingClientRect(), r = over.getBoundingClientRect();
             nudge.style.top = `${r.top - f.top + frame.scrollTop + r.height / 2}px`;
           } else nudge.style.top = "";
         };
+        let timer;
+        frame.addEventListener("shrunk", () => {
+          clearTimeout(timer);
+          nudge.hidden = true;
+          timer = setTimeout(() => { nudge.hidden = false; place(); }, 10000);
+        });
         for (const el of scrollers) {
           el.addEventListener("scroll", () => {
-            if (el.scrollLeft > 4) {
-              scrolled = true;
-              update();
-            }
+            if (Math.abs(el.scrollLeft) < 4) return;
+            clearTimeout(timer);
+            nudge.hidden = true;
           }, { passive: true });
-          new ResizeObserver(update).observe(el);
+          new ResizeObserver(() => { if (!nudge.hidden) place(); }).observe(el);
         }
-        for (const b of bar.querySelectorAll("button")) b.addEventListener("click", () => requestAnimationFrame(update));
-        update();
+        for (const b of bar.querySelectorAll("button")) b.addEventListener("click", () => requestAnimationFrame(() => { if (!nudge.hidden) place(); }));
       }
     </script>
   </body>
