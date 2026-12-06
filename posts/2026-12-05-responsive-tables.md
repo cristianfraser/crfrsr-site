@@ -90,10 +90,10 @@ four issues as rows. Use the buttons<span class="drag-only">, or drag the frame'
     <table class="classic">
       <thead><tr><th>Key</th><th>Summary</th><th>Status</th><th>Assignee</th><th>Updated</th></tr></thead>
       <tbody>
-        <tr><td class="keycell"><span class="type story" title="Story">S</span> <a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="lozenge blue">In progress</span></td><td>Ana Rojas</td><td>Dec 3, 2026</td></tr>
-        <tr><td class="keycell"><span class="type story" title="Story">S</span> <a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="lozenge">To do</span></td><td>Unassigned</td><td>Nov 30, 2026</td></tr>
-        <tr><td class="keycell"><span class="type bug" title="Bug">B</span> <a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="lozenge blue">In review</span></td><td>Lucía Paz</td><td>Dec 4, 2026</td></tr>
-        <tr><td class="keycell"><span class="type task" title="Task">T</span> <a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="lozenge green">Done</span></td><td>Unassigned</td><td>Nov 18, 2026</td></tr>
+        <tr><td class="keycell"><span class="type story" title="Story">S</span><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="lozenge blue">In progress</span></td><td>Ana Rojas</td><td>Dec 3, 2026</td></tr>
+        <tr><td class="keycell"><span class="type story" title="Story">S</span><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="lozenge">To do</span></td><td>Unassigned</td><td>Nov 30, 2026</td></tr>
+        <tr><td class="keycell"><span class="type bug" title="Bug">B</span><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="lozenge blue">In review</span></td><td>Lucía Paz</td><td>Dec 4, 2026</td></tr>
+        <tr><td class="keycell"><span class="type task" title="Task">T</span><a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="lozenge green">Done</span></td><td>Unassigned</td><td>Nov 18, 2026</td></tr>
       </tbody>
     </table>
   </div>

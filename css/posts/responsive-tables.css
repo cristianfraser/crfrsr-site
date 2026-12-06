@@ -403,15 +403,7 @@ html.demo-dragging * {
 }
 .jira-look .classic .keycell .type {
   vertical-align: 0.18em; /* centred on the key's text */
-}
-.jira-look .type.story {
-  background: #63ba3c;
-}
-.jira-look .type.bug {
-  background: #e5493a;
-}
-.jira-look .type.task {
-  background: #4bade8;
+  margin-right: 0.3rem; /* the after's gap */
 }
 
 /* ---- After: Jira issues as a row list ---- */
