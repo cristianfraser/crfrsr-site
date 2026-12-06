@@ -147,7 +147,7 @@ it has the same groups, so turning off a whole group is one click.
 
 <figure class="demo">
   <div class="demo-bar"><strong>After: all 46 fields, grouped</strong><span class="demo-widths"></span></div>
-  <div class="demo-frame free">
+  <div class="demo-frame">
     <div class="jall" role="region" aria-label="Issues with all 46 fields; use the arrow keys for more groups" tabindex="0">
     <ul class="jall-list">
       <li class="head"><span class="card">Issue <span class="n">8</span><button type="button" class="cols-btn" popovertarget="jall-cols" aria-label="Choose columns"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg></button><span class="pager"><button type="button" class="prev" aria-label="Previous group">‹</button><button type="button" class="next" aria-label="Next group">›</button></span></span><span class="pg" data-group="People">People <span class="n">5</span></span><span class="pg" data-group="Dates">Dates <span class="n">4</span></span><span class="pg" data-group="Workflow">Workflow <span class="n">4</span></span><span class="pg" data-group="Hierarchy">Hierarchy <span class="n">4</span></span><span class="pg" data-group="Release">Release <span class="n">6</span></span><span class="pg" data-group="Time tracking">Time tracking <span class="n">9</span></span><span class="pg" data-group="Details">Details <span class="n">6</span></span></li>
@@ -205,14 +205,13 @@ it has the same groups, so turning off a whole group is one click.
     </div>
     <div class="cols-pop" id="jall-cols" popover><div class="cols-top"><strong>Columns</strong><span class="cols-count"></span><button type="button" data-preset="default">Jira default</button><button type="button" data-preset="all">All</button></div><ul class="cols-groups"><li><label class="grp"><input type="checkbox" data-group="Issue" checked> Issue</label><ul><li><label><input type="checkbox" value="Key" checked disabled> Key and summary</label></li><li><label><input type="checkbox" value="T" checked> Type</label></li><li><label><input type="checkbox" value="P" checked> Priority</label></li><li><label><input type="checkbox" value="Status" checked> Status</label></li><li><label><input type="checkbox" value="Assignee" checked> Assignee</label></li><li><label><input type="checkbox" value="Updated" checked> Updated</label></li><li><label><input type="checkbox" value="Flagged" checked> Flagged</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="People" checked> People</label><ul><li><label><input type="checkbox" value="Reporter" checked> Reporter</label></li><li><label><input type="checkbox" value="Team" checked> Team</label></li><li><label><input type="checkbox" value="Creator" checked> Creator</label></li><li><label><input type="checkbox" value="Watchers" checked> Watchers</label></li><li><label><input type="checkbox" value="Votes" checked> Votes</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="Dates" checked> Dates</label><ul><li><label><input type="checkbox" value="Due" checked> Due date</label></li><li><label><input type="checkbox" value="Start" checked> Start date</label></li><li><label><input type="checkbox" value="Created" checked> Created</label></li><li><label><input type="checkbox" value="LastViewed" checked> Last viewed</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="Workflow" checked> Workflow</label><ul><li><label><input type="checkbox" value="Resolution" checked> Resolution</label></li><li><label><input type="checkbox" value="Resolved" checked> Resolved</label></li><li><label><input type="checkbox" value="StatusCategory" checked> Status category</label></li><li><label><input type="checkbox" value="CategoryChanged" checked> Status category changed</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="Hierarchy" checked> Hierarchy</label><ul><li><label><input type="checkbox" value="Parent" checked> Parent</label></li><li><label><input type="checkbox" value="Subtasks" checked> Sub-tasks</label></li><li><label><input type="checkbox" value="Project" checked> Project</label></li><li><label><input type="checkbox" value="Linked" checked> Linked issues</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="Release" checked> Release</label><ul><li><label><input type="checkbox" value="Fix" checked> Fix versions</label></li><li><label><input type="checkbox" value="Components" checked> Components</label></li><li><label><input type="checkbox" value="Labels" checked> Labels</label></li><li><label><input type="checkbox" value="Affects" checked> Affects versions</label></li><li><label><input type="checkbox" value="Color" checked> Issue color</label></li><li><label><input type="checkbox" value="Rank" checked> Rank</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="Time tracking" checked> Time tracking</label><ul><li><label><input type="checkbox" value="Progress" checked> Progress</label></li><li><label><input type="checkbox" value="Spent" checked> Time spent</label></li><li><label><input type="checkbox" value="Orig" checked> Original estimate</label></li><li><label><input type="checkbox" value="Remain" checked> Remaining estimate</label></li><li><label><input type="checkbox" value="Ratio" checked> Work ratio</label></li><li><label><input type="checkbox" value="SProgress" checked> Σ Progress</label></li><li><label><input type="checkbox" value="SSpent" checked> Σ Time spent</label></li><li><label><input type="checkbox" value="SOrig" checked> Σ Original estimate</label></li><li><label><input type="checkbox" value="SRemain" checked> Σ Remaining estimate</label></li></ul></li><li><label class="grp"><input type="checkbox" data-group="Details" checked> Details</label><ul><li><label><input type="checkbox" value="Description" checked> Description</label></li><li><label><input type="checkbox" value="Environment" checked> Environment</label></li><li><label><input type="checkbox" value="Images" checked> Images</label></li><li><label><input type="checkbox" value="Development" checked> Development</label></li><li><label><input type="checkbox" value="Agent" checked> Agent sessions</label></li><li><label><input type="checkbox" value="Security" checked> Security level</label></li></ul></li></ul></div>
   </div>
-  <figcaption>Wide: the card on the left holds the eight fields you scan for. The other 38 come in seven groups, one or two per screen: ‹ › (or a sideways swipe) slides every row a whole group at a time. Each group is two lines: the fields you look for, then the rest, smaller. Labels only where the value needs one: an eye for last viewed, pills for status category and labels, a flag on the card only when the issue is flagged. The column picker is Jira's list, grouped the same way; a group with nothing ticked drops its page. ⋯ opens every group for one issue, and the row sticks to the top of the screen until you're past them. Narrow: no pages, just the card; the groups live behind ⋯.</figcaption>
+  <figcaption>Wide: the card on the left holds the eight fields you scan for. The other 38 come in seven groups, one or two per screen: ‹ › (or a sideways swipe) slides every row a whole group at a time. Each group is two lines: the fields you look for, then the rest, smaller. Labels only where the value needs one: an eye for last viewed, pills for status category and labels, a flag on the card only when the issue is flagged. The column picker is Jira's list, grouped the same way; a group with nothing ticked drops its page. ⋯ opens every group for one issue, and the row sticks to the top until you're past them. Narrow: no pages, just the card; the groups live behind ⋯.</figcaption>
 </figure>
 
-Sideways movement is back, but on a budget, and it still isn't a scroll box. The
-card never moves; a page is exactly the width beside it, and ‹ › swaps one whole
-group for the next, so you never see half a column or line up 46 headers. With
-nothing scrolling but the page itself, an open row can stay pinned to the top of
-the screen while you read through its groups. Below tablet width the pages go: the
+Sideways movement is back, but on a budget, and it still isn't a sideways scroll.
+The card never moves; a page is exactly the width beside it, and ‹ › swaps one
+whole group for the next, so you never see half a column or line up 46 headers. An
+open row stays pinned to the top while you read through its groups. Below tablet width the pages go: the
 card is the row, and ⋯ holds the groups.
 
 ## Example: recruiting tables
@@ -698,22 +697,5 @@ A few go further:
       }
     }).observe(sc);
     go(0);
-  }
-  // Frames without a scroll box can't use CSS resize; drag the grip instead.
-  for (const grip of document.querySelectorAll(".demo-frame.free")) {
-    const frame = grip;
-    const handle = Object.assign(document.createElement("span"), { className: "demo-grip" });
-    handle.setAttribute("aria-hidden", "true");
-    frame.append(handle);
-    handle.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      try { handle.setPointerCapture(e.pointerId); } catch {}
-      const x0 = e.clientX;
-      const w0 = frame.offsetWidth;
-      const move = (m) => { frame.style.width = `${Math.max(240, Math.min(w0 + m.clientX - x0, frame.parentElement.clientWidth))}px`; };
-      const up = () => { handle.removeEventListener("pointermove", move); handle.removeEventListener("pointerup", up); };
-      handle.addEventListener("pointermove", move);
-      handle.addEventListener("pointerup", up);
-    });
   }
 </script>
