@@ -286,7 +286,7 @@
 .jira .created .label {
   display: inline;
 }
-.jira .more {
+.expand {
   grid-area: more;
   justify-self: end;
   align-self: start;
@@ -303,22 +303,22 @@
   color: var(--muted);
   cursor: pointer;
 }
-.jira .more svg {
+.expand svg {
   width: 0.9rem;
   height: 0.9rem;
   fill: currentColor;
 }
-.jira .more:hover,
-.jira .more:focus-visible {
+.expand:hover,
+.expand:focus-visible {
   border-color: var(--muted);
   color: var(--fg);
 }
-.jira .more[aria-expanded="true"] {
+.expand[aria-expanded="true"] {
   border-color: var(--accent);
   color: var(--accent);
   background: var(--card);
 }
-.jira .extra {
+.extra {
   grid-area: extra;
   margin-top: 0.5rem;
   padding: 0.6rem 0.75rem;
@@ -327,19 +327,19 @@
   border: 1px solid var(--border);
 }
 /* Label/value pairs: as many per line as fit, no media query needed. */
-.jira .extra dl {
+.extra dl {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
   gap: 0.5rem 1rem;
   margin: 0;
 }
-.jira .extra dt {
+.extra dt {
   font-size: 0.7rem;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.jira .extra dd {
+.extra dd {
   margin: 0;
 }
 
@@ -418,14 +418,19 @@
 }
 .expenses li {
   display: grid;
-  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto 1.5rem;
   grid-template-areas:
-    "origin date   pills"
-    "origin vendor amount";
+    "origin date   pills  more"
+    "origin vendor amount more"
+    "extra  extra  extra  extra";
   column-gap: 0.6rem;
   align-items: baseline;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
+}
+.expenses .expand {
+  align-self: center;
+  margin-block: 0;
 }
 .expenses .origin {
   grid-area: origin;
