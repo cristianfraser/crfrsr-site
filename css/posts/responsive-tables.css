@@ -463,7 +463,8 @@
 }
 .expenses .note {
   color: var(--muted);
-  font-size: 0.78rem;
+  opacity: 0.75;
+  font-size: 0.75rem;
   margin-left: 0.35rem;
 }
 .expenses .amount {
