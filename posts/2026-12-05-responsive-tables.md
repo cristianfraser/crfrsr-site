@@ -242,8 +242,8 @@ with "…" even on a wide screen, and three small numbers:
 </figure>
 
 As rows, department and office become line 2 of the job, so they never need
-truncating. The req ID moves in front of the title as a muted "#14", "+2 new" follows the
-candidate count, and the template label sits next to the title:
+truncating. The req ID moves in front of the title as a muted "#14", "New" becomes a pill
+after the candidate count, and the template label sits next to the title:
 
 <figure class="demo">
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
@@ -255,7 +255,7 @@ candidate count, and the template label sits next to the title:
       <li><span class="job"><span class="req">#7</span><a href="#">Talent Partner</a></span><span class="where">People and Talent · Remote</span><span class="cands num">7<span class="new">+1 new</span><span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
     </ul>
   </div>
-  <figcaption>Wide: muted req number and job over department · office, then Candidates (new ones after the count) and Days open. Narrow: candidates stay on the right of line 1; days open, labelled, joins line 2.</figcaption>
+  <figcaption>Wide: muted req number and job over department · office, then Candidates (new ones as a pill after the count) and Days open. Narrow: candidates stay on the right of line 1; days open, labelled, joins line 2.</figcaption>
 </figure>
 
 ### Workday: candidates in a side pane
