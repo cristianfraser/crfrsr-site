@@ -397,6 +397,13 @@ html.demo-dragging * {
   color: #216e4e;
   background: #dcfff1;
 }
+/* Jira's list shows the issue type's icon before the key. */
+.jira-look .classic .keycell {
+  white-space: nowrap;
+}
+.jira-look .classic .keycell .type {
+  vertical-align: -0.2em;
+}
 .jira-look .type.story {
   background: #63ba3c;
 }
