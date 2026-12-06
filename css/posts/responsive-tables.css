@@ -69,6 +69,14 @@
 .demo-frame {
   position: relative;
 }
+/* Full: the app's own content width (data-app on the figure), breaking out of
+   the 60rem demo column, centred, as far as the window allows. */
+.demo-frame.full {
+  --w: min(var(--app-w, 60rem), calc(100vw - 2.5rem));
+  width: var(--w);
+  max-width: none;
+  margin-left: calc((100% - var(--w)) / 2);
+}
 .scroll-nudge {
   position: absolute;
   top: 50%;

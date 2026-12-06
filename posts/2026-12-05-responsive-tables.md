@@ -62,7 +62,7 @@ Here's the issues table from Jira, the kind that also gets embedded in a Conflue
 page or a ticket's description. That's a narrow container even on a wide monitor.
 Use the buttons, or drag the frame's corner.
 
-<figure class="demo">
+<figure class="demo" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-cols"><button type="button" data-cols="default">Default columns</button><button type="button" data-cols="all">All columns</button><button type="button" class="cols-btn" popovertarget="jb-cols"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg> Pick…</button></span><span class="demo-widths"></span></div>
   <div class="demo-frame jira-look jb-look">
     <div class="app-bar">10 issues</div>
@@ -88,7 +88,7 @@ Use the buttons, or drag the frame's corner.
 
 The refactor keeps the rows, decides what each one is about, and orders the rest:
 
-<figure class="demo">
+<figure class="demo" data-app="1200">
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-cols"><button type="button" data-cols="default">Default columns</button><button type="button" data-cols="all">All columns</button><button type="button" class="cols-btn" popovertarget="jall-cols"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg> Pick…</button></span><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jira">
@@ -273,7 +273,7 @@ pane next to something else. Two examples, from Greenhouse and Workday.
 The jobs list gives eight columns to a job title, two text fields that are cut off
 with "…" even on a wide screen, and three small numbers:
 
-<figure class="demo">
+<figure class="demo" data-app="1440">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
   <div class="demo-frame gr-look">
     <div class="app-bar">17 Jobs</div>
@@ -293,7 +293,7 @@ As rows, department and office become line 2 of the job, so they never need
 truncating. The req ID moves in front of the title as a muted "#14", "New" becomes a pill
 after the candidate count, and the template label sits next to the title:
 
-<figure class="demo">
+<figure class="demo" data-app="1440">
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jobs">
@@ -312,7 +312,7 @@ Workday's candidate grid opens in a pane beside the list of job postings, so it 
 narrow container on any screen. In the real one, names wrap onto two or three lines
 while columns run off the right edge mid-word:
 
-<figure class="demo">
+<figure class="demo" data-app="1040">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
   <div class="demo-frame wd-look">
     <div class="app-bar">49 items · All 49 selected <span class="tabs"><b>Overview</b> Experience Contact</span></div>
@@ -331,7 +331,7 @@ while columns run off the right edge mid-word:
 The row version leads with the person and puts the action on the right, where it
 stays at every width:
 
-<figure class="demo">
+<figure class="demo" data-app="1040">
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="cands">
@@ -358,7 +358,7 @@ The card-expenses list started as an eleven-column table: select, origin, statem
 close, purchase date, merchant, amount, installment, category, group, notes, actions.
 Here it is, as it was:
 
-<figure class="demo">
+<figure class="demo" data-app="1440">
   <div class="demo-bar"><strong>Before: eleven columns</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <table class="classic">
@@ -376,7 +376,7 @@ Here it is, as it was:
 
 Now every row is two lines, at every width:
 
-<figure class="demo">
+<figure class="demo" data-app="1440">
   <div class="demo-bar"><strong>After: expense lines</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="expenses">
@@ -403,7 +403,7 @@ This was a plain four-column table: account, this month, year to date, cumulativ
 It's still a table when there's room. Under 34rem each row puts the account and the
 number that matters most on line 1, and the other two figures, now labelled, on line 2.
 
-<figure class="demo">
+<figure class="demo" data-app="1440">
   <div class="demo-bar"><strong>Before: a plain table</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <table class="classic plain-nums">
@@ -419,7 +419,7 @@ number that matters most on line 1, and the other two figures, now labelled, on 
   <figcaption>Three figures of equal weight, left-aligned, and an account name that wraps into a tall row as soon as the table is squeezed.</figcaption>
 </figure>
 
-<figure class="demo">
+<figure class="demo" data-app="1440">
   <div class="demo-bar"><strong>After: P/L per account</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="pl">
@@ -559,15 +559,23 @@ A few go further:
   for (const demo of document.querySelectorAll(".demo")) {
     const frame = demo.querySelector(".demo-frame");
     const bar = demo.querySelector(".demo-widths");
-    const presets = [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]];
-    const start = frame.querySelector(":scope > table") ? "34rem" : "100%";
-    frame.style.width = start;
+    // Full is the app's own content width in a 1440px window: 1200px beside a
+    // sidebar, 1440px for top-nav apps, less for a side pane (data-app on the figure).
+    const appW = Number(demo.dataset.app) || 960;
+    frame.style.setProperty("--app-w", `${appW}px`);
+    const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];
+    const start = frame.querySelector(":scope > table") ? "34rem" : "";
+    const set = (width) => {
+      frame.style.width = width;
+      frame.classList.toggle("full", width === "");
+    };
+    set(start);
     const buttons = presets.map(([label, width]) => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
       b.setAttribute("aria-pressed", String(width === start));
-      b.addEventListener("click", () => { frame.style.width = width; });
+      b.addEventListener("click", () => set(width));
       bar.append(b);
       return b;
     });
@@ -577,9 +585,10 @@ A few go further:
     bar.append(now);
     const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
     new ResizeObserver(() => {
+      if (frame.style.width.endsWith("px")) frame.classList.remove("full"); // a drag sets px
       const w = frame.offsetWidth;
-      const targets = [frame.parentElement.clientWidth, 34 * rem(), 22 * rem()];
-      let pressed = -1;
+      const targets = [Math.min(appW, innerWidth - 40), 34 * rem(), 22 * rem()];
+      let pressed = frame.classList.contains("full") ? 0 : -1;
       targets.forEach((t, i) => { if (pressed < 0 && Math.abs(w - t) <= 1) pressed = i; });
       buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === pressed)));
       now.textContent = pressed < 0 ? `${w}px` : "";
