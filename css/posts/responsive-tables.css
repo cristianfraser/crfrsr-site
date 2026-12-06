@@ -1071,6 +1071,10 @@
   .jall .extra section:nth-child(even of :not([hidden])) {
     border-left: 1px solid var(--border);
   }
+  /* An odd group out takes the whole last row, so its top rule runs across. */
+  .jall .extra section:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+  }
   .jall .extra section:is(:nth-child(4n + 1 of :not([hidden])), :nth-child(4n + 2 of :not([hidden]))),
   .jall .extra section:is(:nth-child(4n + 1 of :not([hidden])), :nth-child(4n + 2 of :not([hidden]))) h4 {
     background: color-mix(in srgb, var(--card), var(--fg) 5%);
