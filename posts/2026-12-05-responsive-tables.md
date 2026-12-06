@@ -324,7 +324,8 @@ picked.
 
 Sideways movement is back, but on a budget, and it still isn't a sideways scroll.
 The card never moves; a page is exactly the width beside it, and ‹ › swaps one
-whole group for the next, so you never see half a column or line up 46 headers. An
+whole group for the next, so you never line up 46 headers. A sideways wheel or
+swipe slides the groups along under your fingers and leaves them where you stop. An
 open row stays pinned to the top while you read through its groups. Below tablet width the pages go: the
 card is the row, and ⋯ holds the groups.
 
@@ -848,66 +849,61 @@ A few go further:
     set(false);
     apply();
   }
-  // ‹ › on the grouped list: no scroll box, the pages slide (--at) a whole page at a
-  // time. Sideways wheel, swipe and arrow keys do the same; tabbing to a field on a
-  // page that's out of view brings it in.
+  // ‹ › on the grouped list: no scroll box, the pages slide (--at, in pages). The
+  // buttons and arrow keys move a whole page; a sideways wheel or swipe follows the
+  // fingers and stops where they stop, no snapping. Tabbing to a field on a page
+  // that's out of view brings it in.
   for (const sc of document.querySelectorAll(".jall")) {
     const list = sc.querySelector(".jall-list");
     const prev = sc.querySelector(".prev");
     const next = sc.querySelector(".next");
     let at = 0;
     const pages = () => [...sc.querySelectorAll(".head .pg")].filter((p) => !p.hidden && p.offsetWidth);
+    const pageW = () => pages()[0]?.offsetWidth || 1;
     const perScreen = () => {
       const p = pages()[0];
       if (!p) return 0;
       return Math.max(1, Math.round((sc.clientWidth - sc.querySelector(".head .card").offsetWidth) / p.offsetWidth));
     };
-    const go = (to) => {
-      const n = pages().length;
-      at = Math.max(0, Math.min(to, n - perScreen()));
+    const go = (to, glide = true) => {
+      const last = Math.max(0, pages().length - perScreen());
+      at = Math.max(0, Math.min(to, last));
+      list.classList.toggle("sliding", !glide);
       list.style.setProperty("--at", at);
-      prev.disabled = at === 0;
-      next.disabled = at >= n - perScreen();
+      prev.disabled = at < 0.01;
+      next.disabled = at > last - 0.01;
     };
-    prev.addEventListener("click", () => go(at - 1));
-    next.addEventListener("click", () => go(at + 1));
+    const step = (dir) => go(dir < 0 ? Math.ceil(at - 0.01) - 1 : Math.floor(at + 0.01) + 1);
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
     sc.addEventListener("keydown", (e) => {
       if (e.target !== sc) return;
-      if (e.key === "ArrowLeft") go(at - 1);
-      else if (e.key === "ArrowRight") go(at + 1);
+      if (e.key === "ArrowLeft") step(-1);
+      else if (e.key === "ArrowRight") step(1);
       else return;
       e.preventDefault();
     });
-    let acc = 0;
-    let until = 0;
     sc.addEventListener("wheel", (e) => {
       if (!pages().length || Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
       e.preventDefault();
-      if (performance.now() < until) return;
-      acc += e.deltaX;
-      if (Math.abs(acc) > 40) {
-        go(at + Math.sign(acc));
-        acc = 0;
-        until = performance.now() + 500;
-      }
+      const px = e.deltaMode === 1 ? e.deltaX * 16 : e.deltaX;
+      go(at + px / pageW(), false);
     }, { passive: false });
-    let start = null;
+    let drag = null;
     sc.addEventListener("pointerdown", (e) => {
-      if (e.pointerType !== "mouse") start = [e.clientX, e.clientY];
+      if (e.pointerType !== "mouse") drag = { x: e.clientX, at };
     });
-    sc.addEventListener("pointerup", (e) => {
-      if (!start) return;
-      const dx = e.clientX - start[0];
-      const dy = e.clientY - start[1];
-      start = null;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(at - Math.sign(dx));
+    sc.addEventListener("pointermove", (e) => {
+      if (drag) go(drag.at - (e.clientX - drag.x) / pageW(), false);
     });
-    sc.addEventListener("pointercancel", () => { start = null; });
+    const end = () => { drag = null; };
+    sc.addEventListener("pointerup", end);
+    sc.addEventListener("pointercancel", end);
     sc.addEventListener("focusin", (e) => {
       const pg = e.target.closest("li:not(.head) .pg");
       if (!pg) return;
       const i = [...pg.parentElement.querySelectorAll(".pg:not([hidden])")].indexOf(pg);
-      if (i < at || i >= at + perScreen()) go(i);
+      if (i < at - 0.01 || i + 1 > at + perScreen() + 0.01) go(i);
     });
     sc.addEventListener("jall-change", () => go(at));
     new ResizeObserver(() => {

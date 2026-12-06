@@ -818,6 +818,10 @@
   translate: calc(var(--at) * var(--page) * -1) 0;
   transition: translate 0.3s ease;
 }
+/* Under a wheel or a finger the pages follow at once, no easing behind them. */
+.jall-list.sliding .pg {
+  transition: none;
+}
 @media (prefers-reduced-motion: reduce) {
   .jall .pg {
     transition: none;
