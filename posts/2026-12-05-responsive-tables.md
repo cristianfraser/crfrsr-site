@@ -386,8 +386,11 @@ line 2 / right side:
   restarts only when there are any.
 - **Salesforce opportunities:** name / account · owner · closes Jan 15 / amount,
   with stage as a badge.
-- **GitHub's file browser** hides the last-commit message when narrow. It could be a
-  muted line 2 under the file name.
+- **GitHub's file browser** is responsive halfway: names and commit messages
+  truncate, and at a 544px window the message column is hidden outright. Because the
+  breakpoint follows the window, not the list, messages next to the sidebar are cut
+  to a few words first. The message could be a muted line 2 under the file name
+  instead.
 
 The counter-examples are just as familiar: Gmail's inbox, GitHub's issue and pull
 request lists, and Linear's issue list are all row lists with a hierarchy, and nobody

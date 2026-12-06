@@ -107,6 +107,22 @@
       .frame > .gh {
         width: auto;
       }
+      /* GitHub's own breakpoint is a 544px window; here, the frame stands in
+         for the window. At and below it the message column and the commit
+         bar's message and hash go. */
+      .gh {
+        container: gh / inline-size;
+      }
+      @container gh (max-width: 544px) {
+        .gh .msg,
+        .gh .cmsg,
+        .gh .commits {
+          display: none;
+        }
+        .gh .file {
+          width: auto;
+        }
+      }
       .gh .latest .who {
         min-width: 0;
       }
@@ -1035,11 +1051,11 @@
     </section>
 
         <section>
-      <div class="head"><h2>GitHub file browser<span class="tag">3 columns · truncates, then hides</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>GitHub file browser<span class="tag">3 columns · responsive, by window width</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="gh">
           <div class="box">
-            <div class="latest"><span class="who"><span class="av"></span><b>someone</b> Responsive tables post: before tables open at tablet width</span><span class="right"><span class="sha">dcede2e</span> · 2 days ago <b class="commits">⟲ 214 Commits</b></span></div>
+            <div class="latest"><span class="who"><span class="av"></span><b>someone</b> <span class="cmsg">Responsive tables post: before tables open at tablet width</span></span><span class="right"><span class="cmsg"><span class="sha">dcede2e</span> · </span>2 days ago <b class="commits">⟲ 214 Commits</b></span></div>
             <table>
               <tr><td class="file"><span class="folder">▰</span> <a href="#">css</a></td><td class="msg"><span>Responsive tables post: the expense note is fainter and a touch smaller</span></td><td class="date">2 days ago</td></tr>
               <tr><td class="file"><span class="folder">▰</span> <a href="#">posts</a></td><td class="msg"><span>Responsive tables post: before tables for the examples</span></td><td class="date">yesterday</td></tr>
@@ -1048,11 +1064,12 @@
           </div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of GitHub's repository file list, checked against a live repository page. It has no header row.</p>
+<p class="recreation">Recreation in the style of GitHub's repository file list, checked against a live repository page at 1280, 1012, 768, 600, 545, 544 and 375px. It has no header row.</p>
       <ul class="notes">
-        <li><b>Narrow:</b> the commit message truncates with "…", then the column is hidden entirely on phones.</li>
-        <li><b>Refactor idea:</b> commit message as a muted line 2 under the file name, date on the right. Small and simple.</li>
-      </ul>
+        <li><b>Already responsive, halfway:</b> name and message both truncate with "…", and the date keeps a fixed 136px. At 544px window width and below, a second, phone-only name cell replaces the first and the message cell is hidden; the commit bar drops to author and time.</li>
+        <li><b>The catch:</b> it's a media query on the window, not the list. From 545px to about 1012px the list shares the page with the About sidebar, so messages are cut to 15 or so characters ("Bump the codeql-…"), then disappear at once.</li>
+        <li><b>Refactor idea:</b> instead of hiding the message, move it to a muted line 2 under the file name, and break on the list's container. Small and simple.</li>
+      </ul> </ul>
     </section>
 
         <section>
