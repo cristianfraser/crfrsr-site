@@ -623,7 +623,7 @@ A few go further:
     const first = ex.querySelector(":scope > figure.demo");
     if (!first) continue;
     const kids = [...ex.children].slice(0, [...ex.children].indexOf(first) + 1);
-    const page = Object.assign(document.createElement("div"), { className: "bp" });
+    const page = Object.assign(document.createElement("div"), { className: "bp bp-before" });
     const sheet = Object.assign(document.createElement("div"), { className: "bp-sheet" });
     kids[0].before(page);
     page.append(sheet);
@@ -633,6 +633,15 @@ A few go further:
       textContent: "On a phone, an unresponsive table costs you one of two things: the whole page scrolls sideways (Full), or the table is squashed into the screen and scrolls on its own (Phone).",
     });
     (sheet.querySelector(":scope > h3") ?? sheet.firstChild).after(note);
+    // The "afters" get a box too, just around the demo, so their buttons can also
+    // go wider than the screen (Full is the app's width there, not the table's).
+    for (const fig of ex.querySelectorAll(":scope > figure.demo")) {
+      const box = Object.assign(document.createElement("div"), { className: "bp" });
+      const inner = Object.assign(document.createElement("div"), { className: "bp-sheet" });
+      fig.before(box);
+      box.append(inner);
+      inner.append(fig);
+    }
   }
   // Width presets, and a drag bar on each frame's right edge. The frame sits in a
   // stage that holds the width; the buttons follow it, dragged or not. Every demo
@@ -658,6 +667,7 @@ A few go further:
     const page = demo.closest(".bp");
     const sheet = page?.firstElementChild;
     const narrow = () => !!page && narrowMQ.matches;
+    const before = page?.classList.contains("bp-before");
     const box = () => (narrow() ? sheet : stage);
     // On a phone Full has no cap: the sheet grows to the whole table (at least the
     // app's width), so the table never scrolls in its frame and the section does.
@@ -666,7 +676,7 @@ A few go further:
     const fit = () => {
       sheet.style.setProperty("--sheet-w", `${appW}px`);
       const edges = frame.offsetWidth - frame.clientWidth; // borders (and a scrollbar)
-      fitW = Math.max(appW, Math.ceil(frame.scrollWidth + edges));
+      fitW = before ? Math.max(appW, Math.ceil(frame.scrollWidth + edges)) : appW;
       sheet.style.setProperty("--sheet-w", `${fitW}px`);
     };
     let atFull = true;
@@ -713,8 +723,13 @@ A few go further:
       bar.append(b);
       return b;
     });
-    // In a narrow window Full isn't the app's width (see fit), so it says just "Full".
-    const label = () => { buttons[0].textContent = narrowMQ.matches ? "Full" : presets[0][0]; };
+    // An "after" fits any width, so its Full is a ceiling: "Full (max 1200)". A
+    // before's Full is the app's width, except in a narrow window, where it's the
+    // whole table (see fit) and says just "Full".
+    const isAfter = /^After/.test(demo.querySelector(".demo-bar strong")?.textContent ?? "");
+    const label = () => {
+      buttons[0].textContent = isAfter ? `Full (max ${appW})` : narrowMQ.matches ? "Full" : presets[0][0];
+    };
     narrowMQ.addEventListener("change", label);
     label();
     // Dragging: the right edge follows the pointer and the left edge stays put,
