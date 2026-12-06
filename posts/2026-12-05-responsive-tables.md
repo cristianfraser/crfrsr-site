@@ -57,7 +57,7 @@ table. When it narrows, each row re-stacks into its hierarchy. Same markup, no
 second "mobile" rendering.
 
 The smallest version of the idea: five columns from a Jira issues list, then the same
-four issues as rows. Use the buttons, or drag the frame's right edge.
+four issues as rows. Use the buttons<span class="drag-only">, or drag the frame's right edge</span>.
 
 <figure class="demo mini" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
@@ -125,7 +125,7 @@ Three real tables, each as it was and as rows with a hierarchy. Jira is the full
 
 Here's the issues table from Jira, the kind that also gets embedded in a Confluence
 page or a ticket's description. That's a narrow container even on a wide monitor.
-Use the buttons, or drag the frame's right edge.
+Use the buttons<span class="drag-only">, or drag the frame's right edge</span>.
 
 <figure class="demo" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-cols"><button type="button" data-cols="default">Default columns</button><button type="button" data-cols="all">All columns</button><button type="button" class="cols-btn" popovertarget="jb-cols"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg> Pick…</button></span><span class="demo-widths"></span></div>

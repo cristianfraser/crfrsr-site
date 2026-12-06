@@ -129,6 +129,7 @@
       /* Phones and touch screens: presets only (the script skips the tug there too). */
       @media (max-width: 30rem), (hover: none) and (pointer: coarse) {
         html .drag { display: none; }
+        .drag-only { display: none; }
       }
       /* The drag bar: just outside the frame's right edge, clear of its scrollbar.
          Pointer (mouse or touch) or arrow keys. */
@@ -1163,7 +1164,7 @@
       The column layouts of well-known app tables, one column per field, to pick candidates
       for the responsive-tables post. Each is a recreation with invented data that
       approximates the app's look (density, headers, badges, colours) with system fonts and
-      no logos. Frames start at "Full": the app's own content width in a 1440px window (1200px where it has a sidebar, 1440px for top-nav apps, less for Workday's side pane), as far as your window allows. Use the buttons or drag the frame's right edge. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
+      no logos. Frames start at "Full": the app's own content width in a 1440px window (1200px where it has a sidebar, 1440px for top-nav apps, less for Workday's side pane), as far as your window allows. Use the buttons<span class="drag-only"> or drag the frame's right edge</span>. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
     </p>
 
     <section data-all="46">

@@ -88,6 +88,9 @@
   html .demo-drag {
     display: none;
   }
+  .drag-only {
+    display: none;
+  }
 }
 .demo-drag {
   position: absolute;
