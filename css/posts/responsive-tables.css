@@ -319,7 +319,7 @@
   grid-template-columns: subgrid;
   grid-template-areas:
     "issue summary who   updated more"
-    "issue created who   updated more"
+    "issue created who   updated flag"
     "extra extra   extra extra   extra";
   align-items: start;
   padding: 0.5rem 0;
@@ -443,6 +443,20 @@
 .extra dd {
   margin: 0;
 }
+/* Flagged has a spot of its own, under ⋯: turning it on moves nothing else. */
+.jira .flagged {
+  grid-area: flag;
+  justify-self: center;
+  display: inline-flex;
+  color: #e2483d;
+}
+.jira .flagged[hidden] {
+  display: none;
+}
+.jira .flagged .ico {
+  width: 0.85rem;
+  height: 0.85rem;
+}
 
 /* Narrow: issue column on the left, summary over assignee · dates on the right. */
 @container demo (max-width: 40rem) {
@@ -462,6 +476,10 @@
   }
   .jira .summary {
     font-weight: 550;
+  }
+  /* Narrow: at the end of the meta line, beside ⋯. */
+  .jira .flagged {
+    margin-left: auto;
   }
   .jira .meta {
     grid-area: meta;
