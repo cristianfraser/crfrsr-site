@@ -492,17 +492,32 @@
 }
 
 /* ---- After: Jira with all 46 fields, grouped ----
-   A pinned card per issue, then one page per group of fields. The list is one
-   scroller, so every row moves together; each page is exactly the width left
-   beside the card (or half of it on wide frames), and scrolling snaps a whole
-   page at a time: a group leaves as the next one arrives, never half of one. */
+   A card per issue, then one page per group of fields. There is no scroll box
+   anywhere: the pages beside the card are clipped, and ‹ › (or a sideways swipe,
+   wheel or arrow key) slides every row a whole page at a time. A group leaves as
+   the next one arrives, never half of one. With nothing scrolling but the page,
+   an open row can stick to the top of the screen while you read its fields. */
+.demo-frame.free {
+  overflow: visible;
+  resize: none;
+}
+/* The frame can't use resize (that needs a scroll box), so it gets a grip. */
+.demo-grip {
+  position: absolute;
+  right: 1px;
+  bottom: 1px;
+  width: 0.9rem;
+  height: 0.9rem;
+  cursor: ew-resize;
+  touch-action: none;
+  background: linear-gradient(135deg, transparent 45%, var(--muted) 45% 52%, transparent 52% 68%, var(--muted) 68% 75%, transparent 75%);
+  opacity: 0.6;
+}
 .jall {
   --pin: 17rem;
-  container-type: inline-size; /* 100cqi below = the scroller's own width */
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline-start: var(--pin);
+  container-type: inline-size; /* 100cqi below = the list's visible width */
+  overflow-x: clip; /* clips, but isn't a scroll box: sticky still sees the page */
+  touch-action: pan-y;
 }
 .jall:focus-visible {
   outline: 2px solid var(--accent);
@@ -510,7 +525,8 @@
 }
 .jall-list {
   --groups: 7; /* pages left after the column picker; set by the script */
-  --pages: 1;
+  --pages: 1; /* pages per screen */
+  --at: 0; /* first page showing; set by the script */
   --page: calc((100cqi - var(--pin)) / var(--pages));
   list-style: none;
   margin: 0;
@@ -521,22 +537,17 @@
 .jall [hidden] {
   display: none !important;
 }
+@container demo (min-width: 54rem) {
+  .jall-list {
+    --pages: min(2, var(--groups));
+  }
+}
 /* Every group turned off: the card is the row, as on narrow frames. */
 .jall-list.no-pages {
   grid-template-columns: minmax(0, 1fr);
 }
 .jall-list.no-pages .card {
-  position: static;
   border-right: 0;
-}
-.jall-list.no-pages .extra {
-  position: static;
-  width: auto;
-}
-@container demo (min-width: 54rem) {
-  .jall-list {
-    --pages: min(2, var(--groups));
-  }
 }
 .jall-list > li {
   display: grid;
@@ -560,11 +571,10 @@
   background: color-mix(in srgb, var(--muted) 16%, transparent);
 }
 
-/* The pinned card: opaque, so pages slide under it. */
+/* The card: opaque and on top, so pages slide under it. */
 .jall .card {
-  position: sticky;
-  left: 0;
-  z-index: 1;
+  position: relative;
+  z-index: 2;
   background: Canvas;
   border-right: 1px solid var(--border);
   padding: 0.5rem 0.75rem 0.5rem 0;
@@ -576,6 +586,19 @@
     "who     who";
   row-gap: 0.2rem;
   align-content: start;
+}
+/* An open row sticks to the top of the screen until its preview has gone by. */
+.jall-list > li:has(> .extra:not([hidden])) > :is(.card, .pg) {
+  position: sticky;
+  top: 0;
+  background: Canvas;
+  box-shadow: 0 1px 0 var(--border);
+}
+.jall-list > li:has(> .extra:not([hidden])) > .card {
+  z-index: 4;
+}
+.jall-list > li:has(> .extra:not([hidden])) > .pg {
+  z-index: 3;
 }
 .jall .head .card {
   display: flex;
@@ -653,12 +676,18 @@
 /* A group page: line 1 the fields you look for, line 2 the rest, smaller. */
 .jall .pg {
   min-width: 0;
-  scroll-snap-align: start;
   padding: 0.5rem 0.9rem;
   border-left: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
+  translate: calc(var(--at) * var(--page) * -1) 0;
+  transition: translate 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .jall .pg {
+    transition: none;
+  }
 }
 .jall .head .pg {
   flex-direction: row;
@@ -691,6 +720,7 @@
   white-space: normal;
 }
 .jall .f.time {
+
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -701,7 +731,7 @@
   width: 3.5rem;
   height: 0.4rem;
   border-radius: 999px;
-  overflow: hidden;
+  overflow: clip;
   vertical-align: middle;
   background: color-mix(in srgb, var(--muted) 22%, transparent);
 }
@@ -771,9 +801,8 @@
   position: fixed;
   inset: auto;
   margin: 0;
-  width: min(30rem, calc(100vw - 1rem));
-  max-height: min(70vh, 30rem);
-  overflow: auto;
+  width: min(40rem, calc(100vw - 1rem));
+  overflow: visible; /* popovers scroll by default; this one is short enough not to */
   box-sizing: border-box;
   padding: 0.6rem 0.8rem 0.8rem;
   font-size: 0.8rem;
@@ -810,7 +839,7 @@
   padding: 0;
 }
 .cols-groups {
-  columns: 2 11rem;
+  columns: 3 10rem;
   column-gap: 1rem;
 }
 .cols-groups > li {
@@ -835,37 +864,28 @@
   cursor: default;
 }
 
-/* ⋯: every group for one issue, held in view whichever page is showing. */
+/* ⋯: every group for one issue, at full length (no scroll box), the width of
+   the visible list whichever page is showing. */
 .jall .extra {
   grid-area: auto;
   grid-column: 1 / -1;
   justify-self: start;
-  position: sticky;
-  left: 0;
   width: 100cqi;
   box-sizing: border-box;
   margin: 0 0 0.6rem;
+  padding-top: 0;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 0.3rem 1.25rem;
-  /* A preview, not the issue page: it scrolls inside, so the row's card stays
-     right above it, in view. A shadow at the bottom says there's more. */
-  max-height: min(20rem, 55vh);
-  overflow-y: auto;
-  overscroll-behavior-y: contain;
-  padding-top: 0;
-  background:
-    linear-gradient(transparent, var(--card) 70%) bottom / 100% 1.5rem no-repeat local,
-    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.2), transparent) bottom / 100% 0.6rem no-repeat scroll,
-    var(--card);
 }
 .jall .extra[hidden] {
   display: none;
 }
-/* Each group's name stays at the top of the preview while its fields scroll. */
+/* Each group's name sticks under the open row while its fields go by
+   (--row-h is the row's height, set by the script). */
 .jall .extra h4 {
   position: sticky;
-  top: 0;
+  top: var(--row-h, 0);
   z-index: 1;
   background: var(--card);
   padding: 0.6rem 0 0.3rem;
@@ -892,12 +912,9 @@
   letter-spacing: 0;
 }
 
-/* Narrow: no sideways scroll. The card takes the width; groups live behind ⋯. */
+/* Narrow: no pages. The card takes the width; groups live behind ⋯, one per
+   line, with a full-width rule between them. */
 @container demo (max-width: 40rem) {
-  .jall {
-    overflow-x: visible;
-    scroll-snap-type: none;
-  }
   .jall-list {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -906,22 +923,24 @@
     display: none;
   }
   .jall .card {
-    position: static;
     border-right: 0;
     padding-right: 0;
   }
   .jall .extra {
-    position: static;
     width: auto;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+    padding-bottom: 0.3rem;
+  }
+  .jall .extra section + section {
+    margin: 0.4rem -0.75rem 0;
+    padding: 0 0.75rem;
+    border-top: 1px solid var(--border);
   }
 }
 /* Very narrow: every group takes the full width and splits its own fields into
    two columns, each label over its value. */
 @container demo (max-width: 24rem) {
-  .jall .extra {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.3rem;
-  }
   .jall .extra dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 1rem;
@@ -1095,7 +1114,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  /* job (over department · office) | req | candidates | days open */
+  /* #req job (over department · office) | count | (+N new) | days open.
+     Count and "new" get their own columns so the counts line up. */
   grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
   column-gap: 1.25rem;
 }
@@ -1104,8 +1124,8 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   grid-template-areas:
-    "job   req cands open"
-    "where req cands open";
+    "job   cands cands open"
+    "where cands cands open";
   align-items: baseline;
   row-gap: 0.15rem;
   padding: 0.5rem 0;
@@ -1120,13 +1140,21 @@
 .jobs .head span:not(:first-child) {
   text-align: right;
 }
+.jobs .head span:nth-child(2) {
+  grid-column: span 2;
+}
 .jobs .job {
   grid-area: job;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
   gap: 0.2rem 0.5rem;
   font-weight: 600;
+}
+.jobs .req {
+  color: var(--muted);
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
 }
 .jobs .tmpl {
   display: inline-block;
@@ -1137,35 +1165,33 @@
   font-size: 0.78rem;
   color: var(--muted);
 }
-.jobs .req {
-  grid-area: req;
-  text-align: right;
-  color: var(--muted);
-}
 .jobs .cands {
   grid-area: cands;
-  font-weight: 600;
-  /* Badge hugs the count, both on the right. */
-  display: flex;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: subgrid;
+  column-gap: 0.35rem;
   align-items: baseline;
+  font-weight: 600;
+  text-align: right;
+  white-space: nowrap;
 }
 .jobs .open {
   grid-area: open;
+  text-align: right;
   color: var(--muted);
 }
 .jobs .new {
-  display: inline-block;
-  margin-right: 0.4rem;
-  font-size: 0.68rem;
-  font-weight: 600;
-  font-family: system-ui, sans-serif;
+  grid-column: 2;
+  justify-self: start;
+  font: 600 0.68rem system-ui, sans-serif;
   color: #15803d;
   background: color-mix(in srgb, #22c55e 18%, transparent);
   border-radius: 999px;
   padding: 0 0.4rem;
 }
-.jobs .label {
+.jobs .label,
+.jobs .cands .label {
+  /* .jobs .cands also matches the Workday list's .cands rules, which show labels when narrow. */
   display: none;
 }
 @container demo (max-width: 34rem) {
@@ -1178,32 +1204,24 @@
   }
   .jobs li {
     grid-template-areas:
-      "job   job cands"
-      "where req open";
+      "job   cands cands"
+      "where open  open";
   }
-  .jobs .req,
   .jobs .open {
     font-size: 0.78rem;
   }
-  .jobs .cands .label {
-    display: none;
-  }
-  .jobs .req .label,
   .jobs .open .label {
     display: inline;
   }
 }
 @container demo (max-width: 24rem) {
-  .jobs {
-    grid-template-columns: minmax(0, 1fr) max-content;
-  }
   .jobs li {
     grid-template-areas:
-      "job   cands"
-      "where where"
-      "req   open";
+      "job   cands cands"
+      "where where where"
+      "open  open  open";
   }
-  .jobs .req {
+  .jobs .open {
     text-align: left;
   }
 }
