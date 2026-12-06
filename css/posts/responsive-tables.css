@@ -1240,8 +1240,8 @@
   margin: 0;
   padding: 0;
   display: grid;
-  /* name (over source) | step | applied | action | expand */
-  grid-template-columns: minmax(0, 1fr) max-content max-content max-content 1.6rem;
+  /* checkbox | name (over source) | step | applied | action | expand */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content 1.6rem;
   column-gap: 1rem;
 }
 .cands li {
@@ -1249,9 +1249,9 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   grid-template-areas:
-    "name   step applied action more"
-    "source step applied action more"
-    "extra  extra extra  extra  extra";
+    "pick  name   step  applied action more"
+    ".     source step  applied action more"
+    "extra extra  extra extra   extra  extra";
   align-items: center;
   row-gap: 0.1rem;
   padding: 0.5rem 0;
@@ -1262,6 +1262,11 @@
   font-weight: 600;
   padding-top: 0;
   white-space: nowrap;
+}
+.cands .pick {
+  grid-area: pick;
+  margin: 0 -0.5rem 0 0; /* leaves half the column gap before the name */
+  accent-color: var(--accent);
 }
 .cands .who {
   grid-area: name;
@@ -1327,17 +1332,20 @@
 }
 @container demo (max-width: 40rem) {
   .cands {
-    grid-template-columns: minmax(0, 1fr) max-content 1.6rem;
+    grid-template-columns: max-content minmax(0, 1fr) max-content 1.6rem;
     column-gap: 0.75rem;
+  }
+  .cands .pick {
+    margin-right: -0.25rem;
   }
   .cands .head {
     display: none;
   }
   .cands li {
     grid-template-areas:
-      "name  action more"
-      "meta  action more"
-      "extra extra  extra";
+      "pick  name  action more"
+      ".     meta  action more"
+      "extra extra extra  extra";
   }
   .cands .meta {
     grid-area: meta;
@@ -1365,9 +1373,9 @@
 @container demo (max-width: 24rem) {
   .cands li {
     grid-template-areas:
-      "name  action more"
-      "meta  meta   meta"
-      "extra extra  extra";
+      "pick  name  action more"
+      ".     meta  meta   meta"
+      "extra extra extra  extra";
   }
 }
 
