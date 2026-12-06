@@ -73,6 +73,14 @@ While the container is wide, the same rows line up under a header and look like 
 table. When it narrows, each row re-stacks into its hierarchy. Same markup, no
 second "mobile" rendering.
 
+Many products already have this design; they just keep it for phones. Their phone
+apps, or a separate mobile list, show each item as a row with a subject, a figure and
+a line of metadata, while the web app on a laptop, or in any window wider than a
+phone, still serves the column table. Stripe's payments list does exactly that
+([more in part two](/blog/responsive-tables-examples/)). Nothing technical forces
+that split. The same rows can be the web table too, switching layout on the
+container's width instead of on the device.
+
 The smallest version of the idea: five columns from a Jira issues list, then the same
 four issues as rows. Use the buttons<span class="drag-only">, or drag the frame's right edge</span>.
 
