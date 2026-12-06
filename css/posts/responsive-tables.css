@@ -734,6 +734,9 @@
 .jall .extra dl > div {
   display: contents;
 }
+.jall .extra dd:has(.bar) {
+  white-space: nowrap;
+}
 .jall .extra dt {
   font-size: 0.75rem;
   text-transform: none;
@@ -761,6 +764,17 @@
   .jall .extra {
     position: static;
     width: auto;
+  }
+}
+/* Very narrow: each label over its value. */
+@container demo (max-width: 24rem) {
+  .jall .extra dl {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0;
+  }
+  .jall .extra dd {
+    margin-bottom: 0.3rem;
+    overflow-wrap: anywhere;
   }
 }
 
