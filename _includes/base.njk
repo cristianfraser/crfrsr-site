@@ -9,6 +9,9 @@
     {%- for href in styles %}
     <link rel="stylesheet" href="{{ href }}" />
     {%- endfor %}
+    {%- for src in scripts %}
+    <script src="{{ src }}" defer></script>
+    {%- endfor %}
     <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Cristian Fraser — Blog" />
   </head>
   <body>
