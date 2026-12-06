@@ -402,7 +402,7 @@ html.demo-dragging * {
   white-space: nowrap;
 }
 .jira-look .classic .keycell .type {
-  vertical-align: -0.2em;
+  vertical-align: 0.18em; /* centred on the key's text */
 }
 .jira-look .type.story {
   background: #63ba3c;
