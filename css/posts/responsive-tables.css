@@ -896,6 +896,14 @@
 .jall .l2 .k {
   opacity: 0.8;
 }
+/* In the card, labels take their line's size, as on the default rows. */
+.jall .who .k {
+  font-size: inherit;
+}
+/* Name, then the dates: a wider gap than between the two dates, as there. */
+.jall .who .name {
+  margin-right: 0.15rem;
+}
 .jall .f.desc {
   white-space: normal;
 }
@@ -1107,6 +1115,8 @@
     grid-template-columns: subgrid;
     border-right: 0;
     padding-right: 0;
+    /* The default rows' height: their (empty) ⋯ row adds a row gap below. */
+    padding-bottom: 0.7rem;
   }
   .jall .sum .flagged:not([hidden]) {
     display: none;
