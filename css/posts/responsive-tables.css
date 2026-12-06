@@ -217,8 +217,9 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   grid-template-areas:
-    "issue summary who   dates more"
-    "extra extra   extra extra extra";
+    "issue summary who   updated more"
+    "issue created who   updated more"
+    "extra extra   extra extra   extra";
   align-items: start;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
@@ -261,48 +262,61 @@
 .jira .who {
   grid-area: who;
 }
+/* Wide: created sits under the summary, updated has the column to itself. */
 .jira .dates {
-  grid-area: dates;
-  display: flex;
-  flex-direction: column;
-  white-space: nowrap;
+  display: contents;
 }
 .jira .created {
+  grid-area: created;
   font-size: 0.72rem;
   color: var(--muted);
   opacity: 0.8;
+  white-space: nowrap;
 }
-/* Alone in its column a name needs no avatar, and the dates need no labels. */
+.jira .updated {
+  grid-area: updated;
+  white-space: nowrap;
+}
+/* Alone in its column a name needs no avatar, and updated needs no label.
+   Created, under the summary, keeps its label. */
 .jira .avatar,
 .jira .label {
   display: none;
+}
+.jira .created .label {
+  display: inline;
 }
 .jira .more {
   grid-area: more;
   justify-self: end;
   align-self: start;
-  margin-top: -0.15rem;
-  width: 1.6rem;
-  height: 1.6rem;
-  border: 1px solid transparent;
+  display: inline-grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.4rem;
+  /* Taller than a text line: the negative margin keeps it from growing the row. */
+  margin-block: -0.15rem;
+  padding: 0;
+  border: 1px solid var(--border);
   border-radius: 0.35rem;
   background: none;
   color: var(--muted);
-  font: inherit;
   cursor: pointer;
-  line-height: 1;
+}
+.jira .more svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  fill: currentColor;
 }
 .jira .more:hover,
 .jira .more:focus-visible {
-  border-color: var(--border);
+  border-color: var(--muted);
   color: var(--fg);
 }
-.jira .more span {
-  display: inline-block;
-  transition: transform 0.15s ease;
-}
-.jira .more[aria-expanded="true"] span {
-  transform: rotate(180deg);
+.jira .more[aria-expanded="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--card);
 }
 .jira .extra {
   grid-area: extra;
@@ -358,6 +372,7 @@
     color: var(--muted);
   }
   .jira .dates {
+    display: flex;
     flex-direction: row;
     align-items: baseline;
     gap: 0.6rem;

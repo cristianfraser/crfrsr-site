@@ -84,52 +84,52 @@ The refactor keeps the rows, decides what each one is about, and orders the rest
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jira">
-      <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Dates</span><span></span></li>
+      <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Updated</span><span></span></li>
       <li>
         <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge blue">In progress</span></span></span>
         <a class="summary" href="#">Let users move between workspaces</a>
         <span class="meta"><span class="who"><span class="avatar">AR</span>Ana Rojas</span><span class="dates"><span class="created" title="Created Nov 11, 2026"><span class="label">created </span>Nov 11</span><span class="updated" title="Updated"><span class="label">updated </span>2d ago</span></span></span>
-        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-142" aria-label="More about WEB-142"><span aria-hidden="true">⌄</span></button>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-142" aria-label="More about WEB-142"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
         <div class="extra" id="x-web-142" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Created</dt><dd>Nov 11, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></dd></div></dl></div>
       </li>
       <li>
         <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-139</span><span class="status"><span class="prio low" title="Low priority" role="img"></span><span class="lozenge green">To do</span></span></span>
         <a class="summary" href="#">Detect unused attachments</a>
         <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Nov 9, 2026"><span class="label">created </span>Nov 9</span><span class="updated" title="Updated"><span class="label">updated </span>5d ago</span></span></span>
-        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-139" aria-label="More about WEB-139"><span aria-hidden="true">⌄</span></button>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-139" aria-label="More about WEB-139"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
         <div class="extra" id="x-web-139" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Created</dt><dd>Nov 9, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>Low</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><a href="#">OPS-5</a></dd></div></dl></div>
       </li>
       <li>
         <span class="issue"><span class="key"><span class="type bug" title="Bug">B</span> WEB-131</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge">In review</span></span></span>
         <a class="summary" href="#">Export fails for reports over 10 MB</a>
         <span class="meta"><span class="who"><span class="avatar">LP</span>Lucía Paz</span><span class="dates"><span class="created" title="Created Oct 28, 2026"><span class="label">created </span>Oct 28</span><span class="updated" title="Updated"><span class="label">updated </span>1d ago</span></span></span>
-        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-131" aria-label="More about WEB-131"><span aria-hidden="true">⌄</span></button>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-131" aria-label="More about WEB-131"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
         <div class="extra" id="x-web-131" hidden><dl><div><dt>Reporter</dt><dd>Ana Rojas</dd></div><div><dt>Created</dt><dd>Oct 28, 2026</dd></div><div><dt>Type</dt><dd>Bug</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><span class="muted">None</span></dd></div></dl></div>
       </li>
       <li>
         <span class="issue"><span class="key"><span class="type task" title="Task">T</span> WEB-127</span><span class="status"><span class="prio low" title="Low priority" role="img"></span><span class="lozenge">Done</span></span></span>
         <a class="summary" href="#">Hide "last updated by" on public pages</a>
         <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Oct 20, 2026"><span class="label">created </span>Oct 20</span><span class="updated" title="Updated"><span class="label">updated </span>17d ago</span></span></span>
-        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-127" aria-label="More about WEB-127"><span aria-hidden="true">⌄</span></button>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-127" aria-label="More about WEB-127"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
         <div class="extra" id="x-web-127" hidden><dl><div><dt>Reporter</dt><dd>Lucía Paz</dd></div><div><dt>Created</dt><dd>Oct 20, 2026</dd></div><div><dt>Type</dt><dd>Task</dd></div><div><dt>Priority</dt><dd>Low</dd></div><div><dt>Resolution</dt><dd>Done</dd></div><div><dt>Linked issues</dt><dd><span class="muted">None</span></dd></div></dl></div>
       </li>
     </ul>
   </div>
-  <figcaption>Wide: a table, with status under the key and created over updated. Narrow: the issue column stays on the left, the summary takes the rest, and assignee and dates share a line (with an avatar, now that the name isn't alone). Very narrow: key and status on one line, then summary, then the rest. ⌄ opens the fields that didn't make the list.</figcaption>
+  <figcaption>Wide: a table, with status under the key and the created date under the summary. Narrow: the issue column stays on the left, the summary takes the rest, and assignee and dates share a line (with an avatar, now that the name isn't alone). Very narrow: key and status on one line, then summary, then the rest. ⋯ opens the fields that didn't make the list.</figcaption>
 </figure>
 
 What went, and why:
 
 - **Status moves under the key.** Key and status together say which issue and
   where it is; the summary gets the width it needs.
-- **Created and Updated share one column.** Created is small and faint on top,
-  Updated, relative ("2d ago"), under it: that's the one you scan for.
+- **Created goes under the summary**, small and faint, as a second line of the
+  issue. Updated keeps its column, relative ("2d ago"): that's the one you scan for.
 - **Type and Priority** were already icons; they attach to the key and the status
   instead of each taking a column.
 - **Avatars appear only when they help.** Alone in an Assignee column a name needs
   no picture; once it shares a line with the dates, the avatar marks where it starts.
 - **Reporter, Resolution and Linked issues** answer questions about one issue, not
-  about a list. They go behind ⌄, in a panel under the row, so they're one click away
+  about a list. They go behind ⋯, in a panel under the row, so they're one click away
   without costing every row a column. (Resolution mostly repeats Status anyway.)
 
 ## Examples from nw-tracker
@@ -358,7 +358,7 @@ A few go further:
       bar.append(b);
     }
   }
-  // ⌄ on a Jira row opens the panel with the fields left out of the list.
+  // ⋯ on a Jira row opens the panel with the fields left out of the list.
   for (const btn of document.querySelectorAll(".jira .more")) {
     btn.addEventListener("click", () => {
       const panel = document.getElementById(btn.getAttribute("aria-controls"));
