@@ -934,16 +934,16 @@
     overflow: clip; /* rounds the bands' corners; not a scroll box */
   }
   .jall .extra section {
-    padding-bottom: 0.5rem;
+    margin: 0 -0.75rem;
+    padding: 0 0.75rem 0.5rem;
   }
   .jall .extra section + section {
-    margin: 0 -0.75rem;
-    padding-inline: 0.75rem;
     border-top: 1px solid var(--border);
   }
-  /* Alternating bands too: every other group a shade darker, its name with it. */
-  .jall .extra section:nth-child(even),
-  .jall .extra section:nth-child(even) h4 {
+  /* Alternating bands too: every other group a shade darker, starting with the
+     first, its name with it. */
+  .jall .extra section:nth-child(odd),
+  .jall .extra section:nth-child(odd) h4 {
     background: color-mix(in srgb, var(--card), var(--fg) 5%);
   }
 }
