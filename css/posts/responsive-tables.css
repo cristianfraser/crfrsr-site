@@ -242,15 +242,6 @@
 .classic .num {
   text-align: left;
 }
-.plain-nums td:not(:first-child),
-.plain-nums th:not(:first-child) {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-.plain-nums tbody th {
-  text-align: left;
-  color: var(--fg);
-  border-bottom: 0;
-}
 .classic a,
 .demo-frame a {
   color: var(--accent);
@@ -1164,8 +1155,7 @@
   }
 }
 
-/* ---- Before: Greenhouse and Workday, approximating each app's look ---- */
-.demo-frame.gr-look,
+/* ---- Before: Workday, approximating the app's look ---- */
 .demo-frame.wd-look {
   background: #fff;
   color-scheme: light;
@@ -1177,59 +1167,6 @@
      left is where the bar starts (the frame's padding), so it never moves. */
   position: sticky;
   left: 0.9rem;
-}
-.gr-look {
-  color: #15372c;
-  font-size: 13px;
-}
-.gr-look .app-bar {
-  font-weight: 600;
-}
-.gr-look .classic th {
-  font-size: 12px;
-  font-weight: 400;
-  color: #6b7672;
-  background: #f6f7f6;
-  padding: 8px 12px;
-  border-bottom-color: #e3e6e5;
-  white-space: nowrap;
-}
-.gr-look .classic td {
-  padding: 12px;
-  border-bottom-color: #e3e6e5;
-  color: #4a5652;
-  white-space: nowrap;
-}
-.gr-look .job {
-  font-weight: 600;
-  color: #15372c;
-}
-.gr-look .tmpl,
-.jobs .tmpl {
-  display: block;
-  width: max-content;
-  margin-top: 2px;
-  font-size: 9px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: #138a63;
-  background: #e3f5ee;
-  border-radius: 2px;
-  padding: 0 4px;
-}
-.gr-look .trunc {
-  max-width: 9rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.gr-look .cb {
-  display: inline-block;
-  width: 13px;
-  height: 13px;
-  border: 1px solid #9aa5a1;
-  border-radius: 2px;
-  vertical-align: -2px;
 }
 .wd-look {
   color: #333;
@@ -1298,132 +1235,6 @@
   border-radius: 999px;
   padding: 2px 12px;
   background: #f6f7f8;
-}
-
-/* ---- After: Greenhouse jobs as a row list ---- */
-.jobs {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  /* #req | job (over department · office) | count | +N new | days open.
-     The req, the count and "new" get their own columns so titles and counts line up. */
-  grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content;
-  column-gap: 1.25rem;
-}
-.jobs li {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  grid-template-areas:
-    "req   job   cands cands open"
-    "where where cands cands open";
-  align-items: baseline;
-  row-gap: 0.15rem;
-  padding: 0.5rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.jobs .head {
-  color: var(--muted);
-  font-weight: 600;
-  padding-top: 0;
-  white-space: nowrap;
-}
-.jobs .head span:not(:first-child) {
-  text-align: right;
-}
-.jobs .head span {
-  grid-column: span 2;
-}
-.jobs .head span:last-child {
-  grid-column: span 1;
-}
-.jobs .job {
-  grid-area: job;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2rem 0.5rem;
-  font-weight: 600;
-}
-.jobs .req {
-  grid-area: req;
-  margin-right: -0.75rem; /* leaves 0.5rem of the column gap: close to its title */
-  color: var(--muted);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-.jobs .tmpl {
-  display: inline-block;
-  margin: 0;
-}
-.jobs .where {
-  grid-area: where;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.jobs .cands {
-  grid-area: cands;
-  display: grid;
-  grid-template-columns: subgrid;
-  column-gap: 0.35rem;
-  align-items: baseline;
-  font-weight: 600;
-  text-align: right;
-  white-space: nowrap;
-}
-.jobs .open {
-  grid-area: open;
-  text-align: right;
-  color: var(--muted);
-}
-.jobs .new {
-  grid-column: 2;
-  justify-self: start;
-  font: 600 0.68rem system-ui, sans-serif;
-  color: #15803d;
-  background: color-mix(in srgb, #22c55e 18%, transparent);
-  border-radius: 999px;
-  padding: 0 0.4rem;
-}
-.jobs .label,
-.jobs .cands .label {
-  /* .jobs .cands also matches the Workday list's .cands rules, which show labels when narrow. */
-  display: none;
-}
-@container demo (max-width: 34rem) {
-  .jobs {
-    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
-    column-gap: 0.75rem;
-  }
-  .jobs .head {
-    display: none;
-  }
-  .jobs li {
-    grid-template-areas:
-      "req   job   cands cands"
-      "where where open  open";
-  }
-  .jobs .open {
-    font-size: 0.78rem;
-  }
-  .jobs .open .label {
-    display: inline;
-  }
-  .jobs .req {
-    margin-right: -0.25rem;
-  }
-}
-@container demo (max-width: 24rem) {
-  .jobs li {
-    grid-template-areas:
-      "req   job   cands cands"
-      "where where where where"
-      "open  open  open  open";
-  }
-  .jobs .open {
-    text-align: left;
-  }
 }
 
 /* ---- After: Workday candidates as a row list ---- */
@@ -1662,83 +1473,6 @@
 @container demo (max-width: 26rem) {
   .expenses .orig {
     display: none;
-  }
-}
-
-/* ---- nw-tracker: P/L per account ---- */
-.pl {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
-  column-gap: 1.25rem;
-}
-.pl li {
-  display: grid;
-  grid-column: 1 / -1;
-  grid-template-columns: subgrid;
-  grid-template-areas: "name month ytd cum";
-  align-items: baseline;
-  padding: 0.45rem 0;
-  border-bottom: 1px solid var(--border);
-}
-.pl .head {
-  color: var(--muted);
-  font-weight: 600;
-  padding-top: 0;
-}
-.pl .head span:not(:first-child) {
-  text-align: right;
-}
-.pl .name {
-  grid-area: name;
-  overflow-wrap: anywhere;
-}
-.pl .meta {
-  display: contents;
-}
-.pl .month {
-  grid-area: month;
-  color: var(--muted);
-}
-.pl .ytd {
-  grid-area: ytd;
-  color: var(--muted);
-}
-.pl .cum {
-  grid-area: cum;
-  font-weight: 600;
-}
-.pl .label {
-  display: none;
-}
-.pl .total {
-  font-weight: 650;
-  border-bottom: 0;
-}
-@container demo (max-width: 34rem) {
-  .pl {
-    grid-template-columns: minmax(0, 1fr) max-content;
-  }
-  .pl .head {
-    display: none;
-  }
-  .pl li {
-    grid-template-areas:
-      "name cum"
-      "meta meta";
-  }
-  .pl .meta {
-    grid-area: meta;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    column-gap: 1rem;
-    font-size: 0.78rem;
-  }
-  .pl .label {
-    display: inline;
   }
 }
 

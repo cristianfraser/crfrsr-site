@@ -115,7 +115,7 @@ four issues as rows. Use the buttons, or drag the frame's corner.
 
 ## Examples
 
-Four real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs.
+Three real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs.
 
 <div class="examples">
 
@@ -331,57 +331,13 @@ card is the row, and ⋯ holds the groups.
 
 </section>
 
-<section class="example" id="ex-greenhouse" data-tab="Greenhouse">
-
-### Greenhouse: all jobs
-
-Recruiting software is full of tables like this, and they're used all day, often in a
-pane next to something else. Two examples, from Greenhouse and Workday.
-
-The jobs list gives eight columns to a job title, two text fields that are cut off
-with "…" even on a wide screen, and three small numbers:
-
-<figure class="demo" data-app="1440">
-  <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
-  <div class="demo-frame gr-look">
-    <div class="app-bar">17 Jobs</div>
-    <table class="classic">
-      <thead><tr><th><span class="cb"></span></th><th>Job</th><th>Req ID</th><th>Department</th><th>Office</th><th>Candidates</th><th>New</th><th>Days Open</th></tr></thead>
-      <tbody>
-        <tr><td><span class="cb"></span></td><td class="job">Staff Frontend Engineer<span class="tmpl">Template job</span></td><td>14</td><td class="trunc">Engineering and Platform</td><td class="trunc">Distributed – Latin America</td><td>9</td><td>2</td><td>18</td></tr>
-        <tr><td><span class="cb"></span></td><td class="job">Senior Product Designer</td><td>5</td><td class="trunc">Design</td><td class="trunc">Santiago, Buenos Aires, Remote</td><td>6</td><td>0</td><td>48</td></tr>
-        <tr><td><span class="cb"></span></td><td class="job">Talent Partner</td><td>7</td><td class="trunc">People and Talent</td><td class="trunc">Remote</td><td>7</td><td>1</td><td>48</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <figcaption>A recreation of Greenhouse's All Jobs list with invented data. Department and office are truncated while three numbers each hold a column.</figcaption>
-</figure>
-
-As rows, department and office become line 2 of the job, so they never need
-truncating. The req ID moves in front of the title as a muted "#14", "New" becomes a pill
-after the candidate count, and the template label sits next to the title:
-
-<figure class="demo" data-app="1440">
-  <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
-  <div class="demo-frame">
-    <ul class="jobs">
-      <li class="head" aria-hidden="true"><span>Job</span><span>Candidates</span><span>Open</span></li>
-      <li><span class="req">#14</span><span class="job"><a href="#">Staff Frontend Engineer</a><span class="tmpl">Template</span></span><span class="where">Engineering and Platform · Distributed – Latin America</span><span class="cands num">9<span class="new">+2 new</span><span class="label"> candidates</span></span><span class="open num">18<span class="label">d open</span></span></li>
-      <li><span class="req">#5</span><span class="job"><a href="#">Senior Product Designer</a></span><span class="where">Design · Santiago, Buenos Aires, Remote</span><span class="cands num">6<span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
-      <li><span class="req">#7</span><span class="job"><a href="#">Talent Partner</a></span><span class="where">People and Talent · Remote</span><span class="cands num">7<span class="new">+1 new</span><span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
-    </ul>
-  </div>
-  <figcaption>Wide: muted req number and job over department · office, then Candidates (new ones as a pill after the count) and Days open. Narrow: candidates stay on the right of line 1; days open, labelled, joins line 2.</figcaption>
-</figure>
-
-</section>
-
 <section class="example" id="ex-workday" data-tab="Workday">
 
 ### Workday: candidates in a side pane
 
-Workday's candidate grid opens in a pane beside the list of job postings, so it is a
-narrow container on any screen. In the real one, names wrap onto two or three lines
+Recruiting software is full of tables like this, used all day and often squeezed
+next to something else. Workday's candidate grid opens in a pane beside the list of
+job postings, so it is a narrow container on any screen. In the real one, names wrap onto two or three lines
 while columns run off the right edge mid-word:
 
 <figure class="demo" data-app="1040">
@@ -605,7 +561,7 @@ A few go further:
 
 <script>
   // Examples as tabs: one example at a time, Jira first. Without JS they're all shown
-  // in order. #ex-greenhouse etc. open a tab directly.
+  // in order. #ex-workday etc. open a tab directly.
   for (const box of document.querySelectorAll(".examples")) {
     const panels = [...box.querySelectorAll(":scope > .example")];
     const list = Object.assign(document.createElement("div"), { className: "ex-tabs" });
