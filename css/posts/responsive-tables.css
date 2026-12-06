@@ -236,6 +236,53 @@
   text-decoration: none;
 }
 
+/* ---- Before: the Jira table, approximating Atlassian's look ---- */
+.demo-frame.jira-look {
+  background: #fff;
+  color: #172b4d;
+  border-color: #dfe1e6;
+}
+.jira-look .classic {
+  font-size: 14px;
+}
+.jira-look .classic th {
+  color: #626f86;
+  font-weight: 600;
+  border-bottom: 2px solid #dfe1e6;
+  white-space: nowrap;
+}
+.jira-look .classic td {
+  border-bottom-color: #dfe1e6;
+}
+.jira-look .classic a {
+  color: #0c66e4;
+}
+.jira-look .lozenge {
+  font-size: 11px;
+  border-radius: 3px;
+  padding: 0 4px;
+  line-height: 16px;
+  color: #44546f;
+  background: #dfe1e6;
+}
+.jira-look .lozenge.blue {
+  color: #0055cc;
+  background: #cce0ff;
+}
+.jira-look .lozenge.green {
+  color: #216e4e;
+  background: #dcfff1;
+}
+.jira-look .type.story {
+  background: #63ba3c;
+}
+.jira-look .type.bug {
+  background: #e5493a;
+}
+.jira-look .type.task {
+  background: #4bade8;
+}
+
 /* ---- After: Jira issues as a row list ---- */
 .jira {
   list-style: none;

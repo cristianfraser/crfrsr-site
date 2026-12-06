@@ -5,36 +5,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Popular app tables — before</title>
     <!-- Working notes for the responsive-tables post: the column layouts of
-         well-known app tables, recreated with invented data and generic styling.
-         Not part of the site (see .eleventyignore). -->
+         well-known app tables, recreated with invented data. Each one
+         approximates its app's look (density, headers, badges, colours) with
+         system fonts and no logos. Not part of the site (see .eleventyignore). -->
     <style>
       :root {
         color-scheme: light dark;
         --fg: #0f172a;
         --muted: #475569;
         --border: #cbd5e1;
-        --card: #f8fafc;
         --accent: #2563eb;
-        --ok: #15803d;
-        --ok-bg: #dcfce7;
-        --bad: #b91c1c;
-        --bad-bg: #fee2e2;
-        --warn: #a16207;
-        --warn-bg: #fef3c7;
       }
       @media (prefers-color-scheme: dark) {
         :root {
           --fg: #e2e8f0;
           --muted: #94a3b8;
           --border: #334155;
-          --card: #1e293b;
           --accent: #60a5fa;
-          --ok: #86efac;
-          --ok-bg: #14532d;
-          --bad: #fca5a5;
-          --bad-bg: #7f1d1d;
-          --warn: #fde68a;
-          --warn-bg: #713f12;
         }
       }
       body {
@@ -55,7 +42,7 @@
         max-width: 44rem;
       }
       section {
-        margin: 0 0 2.5rem;
+        margin: 0 0 2.75rem;
       }
       .head {
         display: flex;
@@ -77,6 +64,7 @@
         padding: 0.05rem 0.55rem;
         margin-left: 0.5rem;
         font-weight: 400;
+        white-space: nowrap;
       }
       .widths {
         display: flex;
@@ -95,6 +83,7 @@
         color: var(--accent);
         border-color: var(--accent);
       }
+      /* The demo frame (ours); the app's own look starts inside it. */
       .frame {
         position: relative;
         width: 34rem;
@@ -105,65 +94,15 @@
         box-sizing: border-box;
         border: 1px solid var(--border);
         border-radius: 0.6rem;
-        padding: 0.6rem 0.8rem;
-        font-size: 0.82rem;
       }
-      table {
+      .frame table {
         border-collapse: collapse;
         width: 100%;
       }
-      th {
-        text-align: left;
-        font-weight: 600;
+      .recreation {
+        font-size: 0.72rem;
         color: var(--muted);
-        padding: 0.3rem 0.7rem 0.45rem 0;
-        border-bottom: 1px solid var(--border);
-        white-space: nowrap;
-        vertical-align: bottom;
-      }
-      td {
-        padding: 0.45rem 0.7rem 0.45rem 0;
-        border-bottom: 1px solid var(--border);
-        vertical-align: top;
-      }
-      a {
-        color: var(--accent);
-        text-decoration: none;
-      }
-      .mono {
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.78rem;
-      }
-      .sub {
-        display: block;
-        color: var(--muted);
-        font-size: 0.75rem;
-      }
-      .muted {
-        color: var(--muted);
-      }
-      .pill {
-        display: inline-block;
-        font-size: 0.7rem;
-        font-weight: 600;
-        border-radius: 0.3rem;
-        padding: 0.05rem 0.4rem;
-        white-space: nowrap;
-        color: var(--ok);
-        background: var(--ok-bg);
-      }
-      .pill.bad {
-        color: var(--bad);
-        background: var(--bad-bg);
-      }
-      .pill.warn {
-        color: var(--warn);
-        background: var(--warn-bg);
-      }
-      .pill.grey {
-        color: var(--muted);
-        background: var(--card);
-        border: 1px solid var(--border);
+        margin: 0.35rem 0 0;
       }
       .notes {
         margin: 0.5rem 0 0;
@@ -182,13 +121,13 @@
         translate: 0 -50%;
         padding: 0.2rem 0.6rem;
         border-radius: 999px;
-        background: var(--accent);
+        background: #2563eb;
         color: #fff;
-        font-size: 0.75rem;
-        font-weight: 600;
+        font: 600 0.75rem system-ui, sans-serif;
         pointer-events: none;
-        box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.25);
         animation: nudge 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+        z-index: 2;
       }
       .nudge[hidden] {
         display: none;
@@ -204,26 +143,704 @@
           animation: none;
         }
       }
+      .ico {
+        display: inline-block;
+        vertical-align: -0.15em;
+      }
+
+      /* ---- Jira (Atlassian) ---- */
+      .jira {
+        background: #fff;
+        color: #172b4d;
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      .jira th {
+        text-align: left;
+        color: #626f86;
+        font-weight: 600;
+        padding: 8px 10px 8px 0;
+        border-bottom: 2px solid #dfe1e6;
+        white-space: nowrap;
+      }
+      .jira td {
+        padding: 8px 10px 8px 0;
+        border-bottom: 1px solid #dfe1e6;
+        vertical-align: top;
+      }
+      .jira a {
+        color: #0c66e4;
+        text-decoration: none;
+      }
+      .jira .type {
+        display: inline-grid;
+        place-items: center;
+        width: 16px;
+        height: 16px;
+        border-radius: 3px;
+        color: #fff;
+        font: 700 10px system-ui, sans-serif;
+      }
+      .jira .story { background: #63ba3c; }
+      .jira .bug { background: #e5493a; }
+      .jira .lozenge {
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        border-radius: 3px;
+        padding: 0 4px;
+        line-height: 16px;
+        white-space: nowrap;
+      }
+      .jira .inprogress { background: #cce0ff; color: #0055cc; }
+      .jira .todo { background: #dfe1e6; color: #44546f; }
+      .jira .done { background: #dcfff1; color: #216e4e; }
+
+      /* ---- Stripe dashboard ---- */
+      .stripe {
+        background: #fff;
+        color: #414552;
+        font-size: 14px;
+        padding: 4px 16px 8px;
+      }
+      .stripe th {
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #687385;
+        padding: 10px 14px 8px 0;
+        border-bottom: 1px solid #ebeef1;
+        white-space: nowrap;
+      }
+      .stripe td {
+        padding: 12px 14px 12px 0;
+        border-bottom: 1px solid #ebeef1;
+        white-space: nowrap;
+      }
+      .stripe .amt {
+        font-weight: 600;
+        color: #30313d;
+        font-variant-numeric: tabular-nums;
+      }
+      .stripe .cur {
+        color: #687385;
+        font-size: 12px;
+        text-transform: uppercase;
+      }
+      .stripe .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 12px;
+        font-weight: 600;
+        border-radius: 4px;
+        padding: 1px 6px;
+      }
+      .stripe .ok { background: #d7f7c2; color: #05690d; }
+      .stripe .fail { background: #ffe7f2; color: #b3093c; }
+      .stripe .grey { background: #ebeef1; color: #545969; }
+      .stripe .card {
+        display: inline-block;
+        width: 22px;
+        height: 14px;
+        border-radius: 2px;
+        background: #1a1f71;
+        vertical-align: -2px;
+        margin-right: 6px;
+      }
+      .stripe .card.mc { background: #eb001b; }
+      .stripe .faint { color: #a3acba; }
+
+      /* ---- AWS console (Cloudscape-like) ---- */
+      .aws {
+        background: #fff;
+        color: #000716;
+        font-size: 14px;
+      }
+      .aws th {
+        text-align: left;
+        font-weight: 700;
+        padding: 8px 14px;
+        border-bottom: 1px solid #c6c6cd;
+        white-space: nowrap;
+        position: relative;
+      }
+      .aws th + th::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 25%;
+        height: 50%;
+        border-left: 1px solid #c6c6cd;
+      }
+      .aws th .sort {
+        color: #5f6b7a;
+        font-size: 10px;
+        margin-left: 4px;
+      }
+      .aws td {
+        padding: 8px 14px;
+        border-bottom: 1px solid #e9ebed;
+        white-space: nowrap;
+      }
+      .aws a {
+        color: #0972d3;
+        text-decoration: none;
+      }
+      .aws .running { color: #037f0c; }
+      .aws .stopping { color: #5f6b7a; }
+      .aws .alarm { color: #d91515; }
+      .aws .cb {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 2px solid #7d8998;
+        border-radius: 3px;
+        vertical-align: -3px;
+      }
+      .aws .bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 14px;
+        font-weight: 700;
+        font-size: 16px;
+        border-bottom: 1px solid #e9ebed;
+        white-space: nowrap;
+      }
+      .aws .bar span {
+        font-weight: 400;
+        color: #5f6b7a;
+        font-size: 14px;
+      }
+
+      /* ---- Kubernetes: a terminal ---- */
+      .term {
+        background: #1d1f21;
+        color: #c5c8c6;
+        font: 13px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+        padding: 10px 14px;
+      }
+      .term .prompt {
+        color: #b5bd68;
+        white-space: nowrap;
+      }
+      .term th {
+        text-align: left;
+        font-weight: 400;
+        padding: 0 24px 0 0;
+        white-space: nowrap;
+      }
+      .term td {
+        padding: 0 24px 0 0;
+        white-space: nowrap;
+      }
+      .term .red { color: #cc6666; }
+
+      /* ---- Spotify desktop ---- */
+      .spotify {
+        background: #121212;
+        color: #b3b3b3;
+        font-size: 14px;
+        padding: 8px 12px;
+      }
+      .spotify th {
+        text-align: left;
+        font-weight: 400;
+        font-size: 13px;
+        padding: 6px 12px 8px 0;
+        border-bottom: 1px solid rgb(255 255 255 / 0.1);
+        white-space: nowrap;
+      }
+      .spotify td {
+        padding: 6px 12px 6px 0;
+        vertical-align: middle;
+      }
+      .spotify tr:hover td {
+        background: rgb(255 255 255 / 0.07);
+      }
+      .spotify .num {
+        text-align: right;
+        width: 1.5rem;
+        padding-right: 16px;
+      }
+      .spotify .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .spotify .art {
+        flex: none;
+        width: 40px;
+        height: 40px;
+        border-radius: 4px;
+        background: linear-gradient(135deg, #3d5a80, #98c1d9);
+      }
+      .spotify .art.b { background: linear-gradient(135deg, #6d597a, #e56b6f); }
+      .spotify .art.c { background: linear-gradient(135deg, #2a9d8f, #e9c46a); }
+      .spotify .name {
+        color: #fff;
+        font-size: 15px;
+        display: block;
+      }
+      .spotify .dur {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ---- Salesforce Lightning ---- */
+      .sf {
+        background: #fff;
+        color: #181818;
+        font-size: 13px;
+      }
+      .sf .bar {
+        padding: 10px 12px;
+        background: #f3f3f3;
+        border-bottom: 1px solid #e5e5e5;
+        font-size: 16px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+      .sf .bar span {
+        display: block;
+        font-size: 12px;
+        font-weight: 400;
+        color: #444;
+      }
+      .sf th {
+        text-align: left;
+        font-weight: 400;
+        color: #444;
+        background: #fafaf9;
+        padding: 6px 10px;
+        border-bottom: 1px solid #e5e5e5;
+        border-right: 1px solid #e5e5e5;
+        white-space: nowrap;
+      }
+      .sf th::after {
+        content: " ▾";
+        color: #747474;
+        font-size: 10px;
+      }
+      .sf th.no::after {
+        content: "";
+      }
+      .sf td {
+        padding: 7px 10px;
+        border-bottom: 1px solid #e5e5e5;
+        white-space: nowrap;
+      }
+      .sf a {
+        color: #0176d3;
+        text-decoration: none;
+      }
+      .sf .rn {
+        color: #747474;
+        text-align: right;
+      }
+      .sf .right {
+        text-align: right;
+      }
+      .sf .menu {
+        display: inline-grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border: 1px solid #c9c9c9;
+        border-radius: 4px;
+        color: #747474;
+        font-size: 10px;
+      }
+
+      /* ---- GitHub (Primer-like) ---- */
+      .gh {
+        background: #fff;
+        color: #1f2328;
+        font-size: 14px;
+        padding: 12px;
+      }
+      .gh .box {
+        border: 1px solid #d1d9e0;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .gh .latest {
+        background: #f6f8fa;
+        padding: 10px 14px;
+        border-bottom: 1px solid #d1d9e0;
+        color: #59636e;
+        font-size: 13px;
+      }
+      .gh .latest b {
+        color: #1f2328;
+        font-weight: 600;
+      }
+      .gh .av {
+        display: inline-block;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: #8250df;
+        vertical-align: -5px;
+        margin-right: 6px;
+      }
+      .gh td {
+        padding: 8px 14px;
+        border-bottom: 1px solid #d1d9e0;
+      }
+      .gh tr:last-child td {
+        border-bottom: 0;
+      }
+      .gh .file {
+        white-space: nowrap;
+      }
+      .gh .file a {
+        color: #1f2328;
+        text-decoration: none;
+      }
+      .gh .msg {
+        color: #59636e;
+      }
+      .gh .date {
+        color: #59636e;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .gh .folder { color: #54aeff; }
+      .gh .doc { color: #59636e; }
+
+      /* ---- Shopify admin (Polaris-like) ---- */
+      .shopify {
+        background: #f1f1f1;
+        color: #303030;
+        font-size: 13px;
+        padding: 12px;
+      }
+      .shopify .card {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 1px 0 rgb(26 26 26 / 0.07), 0 0 0 1px rgb(26 26 26 / 0.06);
+        overflow: hidden;
+      }
+      .shopify th {
+        text-align: left;
+        font-size: 12px;
+        font-weight: 600;
+        color: #616161;
+        background: #f7f7f7;
+        padding: 8px 10px;
+        border-bottom: 1px solid #ebebeb;
+        white-space: nowrap;
+      }
+      .shopify td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #ebebeb;
+        white-space: nowrap;
+      }
+      .shopify .order {
+        font-weight: 600;
+      }
+      .shopify .right {
+        text-align: right;
+      }
+      .shopify .b {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        border-radius: 8px;
+        padding: 2px 8px;
+        font-size: 12px;
+        font-weight: 500;
+        background: #e3e3e3;
+        color: #303030;
+      }
+      .shopify .b::before {
+        content: "";
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        border: 1.5px solid currentColor;
+      }
+      .shopify .b.fill::before {
+        background: currentColor;
+      }
+      .shopify .b.yellow { background: #ffeb78; color: #4f4700; }
+      .shopify .cb {
+        display: inline-block;
+        width: 14px;
+        height: 14px;
+        border: 1px solid #8a8a8a;
+        border-radius: 4px;
+        vertical-align: -3px;
+        background: #fff;
+      }
+
+      /* ---- Group headings ---- */
+      .group {
+        font-size: 1.2rem;
+        margin: 3.5rem 0 0.4rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border);
+      }
+      .group + .intro {
+        margin-bottom: 1.75rem;
+      }
+
+      /* ---- Greenhouse ---- */
+      .gr {
+        background: #fff;
+        color: #15372c;
+        font-size: 13px;
+        padding: 10px 12px;
+      }
+      .gr .count {
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      .gr th {
+        text-align: left;
+        font-size: 12px;
+        font-weight: 400;
+        color: #6b7672;
+        background: #f6f7f6;
+        padding: 8px 12px;
+        border-bottom: 1px solid #e3e6e5;
+        white-space: nowrap;
+      }
+      .gr td {
+        padding: 12px;
+        border-bottom: 1px solid #e3e6e5;
+        vertical-align: top;
+        white-space: nowrap;
+        color: #4a5652;
+      }
+      .gr .job {
+        font-weight: 600;
+        color: #15372c;
+      }
+      .gr .tmpl {
+        display: block;
+        width: max-content;
+        margin-top: 2px;
+        font-size: 9px;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #138a63;
+        background: #e3f5ee;
+        border-radius: 2px;
+        padding: 0 4px;
+      }
+      .gr .trunc {
+        max-width: 9rem;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .gr .cb {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border: 1px solid #9aa5a1;
+        border-radius: 2px;
+        vertical-align: -2px;
+        background: #fff;
+      }
+
+      /* ---- Workday ---- */
+      .wd {
+        background: #fff;
+        color: #333;
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+      .wd .bar {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        padding: 6px 8px;
+        background: #f0f1f2;
+        color: #666;
+        white-space: nowrap;
+      }
+      .wd .tabs {
+        display: flex;
+        gap: 1.25rem;
+        margin: 0 auto;
+        color: #333;
+      }
+      .wd .tabs b {
+        color: #0875e1;
+        font-weight: 400;
+        border-bottom: 2px solid #0875e1;
+      }
+      .wd th {
+        text-align: left;
+        font-weight: 400;
+        color: #333;
+        padding: 6px 8px;
+        border: 1px solid #ced3d9;
+        border-top: 0;
+        vertical-align: bottom;
+        white-space: nowrap;
+        line-height: 1.25;
+      }
+      .wd td {
+        padding: 6px 8px;
+        border: 1px solid #e3e6ea;
+        vertical-align: top;
+        white-space: nowrap;
+      }
+      .wd a {
+        color: #0875e1;
+        font-weight: 600;
+        text-decoration: none;
+        line-height: 1.3;
+      }
+      .wd .n {
+        color: #0875e1;
+        text-align: center;
+      }
+      .wd .cbx {
+        display: inline-grid;
+        place-items: center;
+        width: 14px;
+        height: 14px;
+        border-radius: 3px;
+        background: #0875e1;
+        color: #fff;
+        font-size: 10px;
+      }
+      .wd .btn {
+        display: inline-block;
+        border: 1px solid #ced3d9;
+        border-radius: 999px;
+        padding: 2px 12px;
+        background: #f6f7f8;
+      }
+
+      /* ---- BambooHR ---- */
+      .bhr {
+        background: #fff;
+        color: #333;
+        font-size: 12px;
+      }
+      .bhr th {
+        text-align: left;
+        font-weight: 400;
+        color: #555;
+        background: #ededed;
+        padding: 8px 10px;
+        white-space: nowrap;
+        vertical-align: bottom;
+        line-height: 1.3;
+      }
+      .bhr td {
+        padding: 10px;
+        border-bottom: 1px solid #e6e6e6;
+        white-space: nowrap;
+        vertical-align: top;
+        line-height: 1.3;
+      }
+      .bhr .photo {
+        display: block;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #b9a38f;
+      }
+      .bhr .photo.b { background: #8f9eb9; }
+      .bhr .photo.c { background: #a3b98f; }
+      .bhr a {
+        color: #2e6ab3;
+        text-decoration: none;
+      }
+
+      /* ---- Gusto ---- */
+      .gusto {
+        background: #fff;
+        color: #1c1c1c;
+        font-size: 12px;
+        padding: 10px 12px;
+      }
+      .gusto .title {
+        font-size: 16px;
+        font-weight: 600;
+        margin-bottom: 8px;
+        white-space: nowrap;
+      }
+      .gusto .title span {
+        font-size: 12px;
+        font-weight: 400;
+        color: #6c6c72;
+        margin-left: 6px;
+      }
+      .gusto th {
+        text-align: left;
+        font-weight: 400;
+        color: #525257;
+        padding: 7px 10px;
+        border: 1px solid #e2e2dd;
+        white-space: nowrap;
+      }
+      .gusto td {
+        padding: 6px 10px;
+        border: 1px solid #ecece8;
+        white-space: nowrap;
+      }
+      .gusto a {
+        color: #0a7e79;
+        text-decoration: underline;
+      }
+      .gusto .in {
+        display: inline-block;
+        min-width: 3.5rem;
+        min-height: 1.1em;
+        border: 1px solid #c9c9c4;
+        border-radius: 4px;
+        padding: 2px 6px;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+      }
+      .gusto .na {
+        color: #9a9aa0;
+      }
+      .gusto .note {
+        color: #525257;
+      }
+      .gusto .cb {
+        display: inline-block;
+        width: 13px;
+        height: 13px;
+        border: 1px solid #8a8a8a;
+        border-radius: 3px;
+        vertical-align: -2px;
+      }
     </style>
   </head>
   <body>
     <h1>Popular app tables: before</h1>
     <p class="intro">
       The column layouts of well-known app tables, one column per field, to pick candidates
-      for the responsive-tables post. Data is invented and styling is generic. Each frame
-      starts at tablet width (34rem); use the buttons or drag the corner.
+      for the responsive-tables post. Each is a recreation with invented data that
+      approximates the app's look (density, headers, badges, colours) with system fonts and
+      no logos. Frames start at tablet width (34rem); use the buttons or drag the corner.
     </p>
 
     <section>
       <div class="head"><h2>Jira issues (and the Jira macro in Confluence)<span class="tag">11 columns · squeezes or scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked issues</th></tr>
-          <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td>Story</td><td>Nov 11, 2026</td><td>Dec 3, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td>High</td><td><span class="pill grey">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
-          <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td>Story</td><td>Nov 9, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td>Low</td><td><span class="pill">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
-          <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td>Bug</td><td>Oct 28, 2026</td><td>Dec 4, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td>High</td><td><span class="pill grey">In review</span></td><td>Unresolved</td><td></td></tr>
-        </table>
+        <div class="jira">
+          <table>
+            <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked Issues</th></tr>
+            <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
+            <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td style="color:#2684ff">⌄</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
+            <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td></tr>
+          </table>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of Atlassian's issue tables.</p>
       <ul class="notes">
         <li><b>Narrow:</b> squeezes every column; user fields with a minimum width force a sideways scroll instead. Atlassian has open reports of both.</li>
         <li><b>Status:</b> already refactored in the post.</li>
@@ -233,13 +850,16 @@
     <section>
       <div class="head"><h2>Stripe payments<span class="tag">9 columns · scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>Amount</th><th></th><th>Status</th><th>Payment method</th><th>Description</th><th>Customer</th><th>Date</th><th>Refunded date</th><th>Decline reason</th></tr>
-          <tr><td class="mono">$42.00</td><td class="muted">USD</td><td><span class="pill">Succeeded</span></td><td>Visa •••• 4242</td><td>Pro plan, monthly</td><td>ana@example.com</td><td>Dec 4, 10:12</td><td class="muted">—</td><td class="muted">—</td></tr>
-          <tr><td class="mono">$9.00</td><td class="muted">USD</td><td><span class="pill bad">Failed</span></td><td>MC •••• 5100</td><td>Starter plan</td><td>tom@example.com</td><td>Dec 4, 09:40</td><td class="muted">—</td><td>Insufficient funds</td></tr>
-          <tr><td class="mono">$120.00</td><td class="muted">USD</td><td><span class="pill grey">Refunded</span></td><td>Visa •••• 1881</td><td>Team plan, annual</td><td>lucia@example.com</td><td>Dec 3, 18:05</td><td>Dec 4</td><td class="muted">—</td></tr>
-        </table>
+        <div class="stripe">
+          <table>
+            <tr><th>Amount</th><th></th><th></th><th>Payment method</th><th>Description</th><th>Customer</th><th>Date</th><th>Refunded date</th><th>Decline reason</th></tr>
+            <tr><td class="amt">$42.00</td><td class="cur">usd</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card"></span>•••• 4242</td><td>Pro plan, monthly</td><td>ana@example.com</td><td>Dec 4, 10:12 AM</td><td class="faint">—</td><td class="faint">—</td></tr>
+            <tr><td class="amt">$9.00</td><td class="cur">usd</td><td><span class="badge fail">Failed ✕</span></td><td><span class="card mc"></span>•••• 5100</td><td>Starter plan</td><td>tom@example.com</td><td>Dec 4, 9:40 AM</td><td class="faint">—</td><td>Insufficient funds</td></tr>
+            <tr><td class="amt">$120.00</td><td class="cur">usd</td><td><span class="badge grey">Refunded ↺</span></td><td><span class="card"></span>•••• 1881</td><td>Team plan, annual</td><td>lucia@example.com</td><td>Dec 3, 6:05 PM</td><td>Dec 4</td><td class="faint">—</td></tr>
+          </table>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of Stripe's dashboard.</p>
       <ul class="notes">
         <li><b>Narrow:</b> horizontal scroll. Columns can be edited, but every row still pays for the rare ones.</li>
         <li><b>Refactor idea:</b> customer and description / card ••4242 · date / amount on the right, status badge; decline reason only on failed rows.</li>
@@ -249,30 +869,38 @@
     <section>
       <div class="head"><h2>AWS EC2 instances<span class="tag">15 columns · scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>Name</th><th>Instance ID</th><th>Instance state</th><th>Instance type</th><th>Status check</th><th>Alarm status</th><th>Availability zone</th><th>Public IPv4 DNS</th><th>Public IPv4</th><th>Elastic IP</th><th>Monitoring</th><th>Security group</th><th>Key name</th><th>Launch time</th></tr>
-          <tr><td>api-prod-1</td><td class="mono">i-0a1b2c3d4e5f60718</td><td><span class="pill">Running</span></td><td>t3.medium</td><td>2/2 passed</td><td class="muted">—</td><td>us-east-1a</td><td class="mono">ec2-54-12-8-20.compute-1…</td><td class="mono">54.12.8.20</td><td class="muted">—</td><td>disabled</td><td>web-sg</td><td>deploy</td><td>2026/11/02 09:14</td></tr>
-          <tr><td>worker-2</td><td class="mono">i-09f8e7d6c5b4a3921</td><td><span class="pill warn">Stopping</span></td><td>c6g.large</td><td class="muted">—</td><td>1 in alarm</td><td>us-east-1b</td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td>enabled</td><td>worker-sg</td><td>deploy</td><td>2026/10/18 16:40</td></tr>
-        </table>
+        <div class="aws">
+          <div class="bar">Instances (2) <span>⟳ &nbsp; Connect &nbsp; Instance state ▾ &nbsp; Actions ▾ &nbsp; ⚙</span></div>
+          <table>
+            <tr><th><span class="cb"></span></th><th>Name <span class="sort">▼</span></th><th>Instance ID <span class="sort">▽</span></th><th>Instance state <span class="sort">▽</span></th><th>Instance type <span class="sort">▽</span></th><th>Status check</th><th>Alarm status</th><th>Availability Zone <span class="sort">▽</span></th><th>Public IPv4 DNS <span class="sort">▽</span></th><th>Public IPv4 ... <span class="sort">▽</span></th><th>Elastic IP</th><th>Monitoring</th><th>Security group name</th><th>Key name</th><th>Launch time</th></tr>
+            <tr><td><span class="cb"></span></td><td>api-prod-1</td><td><a href="#">i-0a1b2c3d4e5f60718</a></td><td class="running">◉ Running ⊕⊖</td><td>t3.medium</td><td class="running">✓ 2/2 checks passed</td><td><a href="#">View alarms +</a></td><td>us-east-1a</td><td>ec2-54-12-8-20.compute-1.amazonaws.com</td><td>54.12.8.20</td><td>–</td><td>disabled</td><td>web-sg</td><td>deploy</td><td>2026/11/02 09:14 GMT-3</td></tr>
+            <tr><td><span class="cb"></span></td><td>worker-2</td><td><a href="#">i-09f8e7d6c5b4a3921</a></td><td class="stopping">◔ Stopping ⊕⊖</td><td>c6g.large</td><td>–</td><td class="alarm">⊗ 1/1 in alarm</td><td>us-east-1b</td><td>–</td><td>–</td><td>–</td><td>enabled</td><td>worker-sg</td><td>deploy</td><td>2026/10/18 16:40 GMT-3</td></tr>
+          </table>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of the AWS console.</p>
       <ul class="notes">
         <li><b>Narrow:</b> horizontal scroll; a settings gear hides columns, wraps lines or pins the first column.</li>
-        <li><b>Refactor idea:</b> name with a state dot / <span class="mono">t3.medium · us-east-1a · i-0a1b… · 54.12.8.20</span> / status checks and age on the right; alarm badge only when in alarm.</li>
+        <li><b>Refactor idea:</b> name with a state dot / <code>t3.medium · us-east-1a · i-0a1b… · 54.12.8.20</code> / status checks and age on the right; alarm badge only when in alarm.</li>
       </ul>
     </section>
 
     <section>
       <div class="head"><h2>Kubernetes pods<span class="tag">9 columns · overflows</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table class="mono">
-          <tr><th>NAME</th><th>READY</th><th>STATUS</th><th>RESTARTS</th><th>AGE</th><th>IP</th><th>NODE</th><th>NOMINATED NODE</th><th>READINESS GATES</th></tr>
-          <tr><td>api-7d9f8c6b5-x2kqp</td><td>2/2</td><td>Running</td><td>0</td><td>4h</td><td>10.2.4.17</td><td>node-3</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
-          <tr><td>worker-5c4b8d9f7-mz8lt</td><td>0/1</td><td><span class="pill bad">CrashLoopBackOff</span></td><td>7 (2m ago)</td><td>2h</td><td>10.2.1.9</td><td>node-1</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
-          <tr><td>cron-cleanup-29012-4hq7d</td><td>0/1</td><td>Completed</td><td>0</td><td>35m</td><td>10.2.2.44</td><td>node-2</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
-        </table>
+        <div class="term">
+          <div class="prompt">$ kubectl get pods -o wide</div>
+          <table>
+            <tr><th>NAME</th><th>READY</th><th>STATUS</th><th>RESTARTS</th><th>AGE</th><th>IP</th><th>NODE</th><th>NOMINATED NODE</th><th>READINESS GATES</th></tr>
+            <tr><td>api-7d9f8c6b5-x2kqp</td><td>2/2</td><td>Running</td><td>0</td><td>4h</td><td>10.2.4.17</td><td>node-3</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+            <tr><td>worker-5c4b8d9f7-mz8lt</td><td>0/1</td><td class="red">CrashLoopBackOff</td><td>7 (2m ago)</td><td>2h</td><td>10.2.1.9</td><td>node-1</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+            <tr><td>cron-cleanup-29012-4hq7d</td><td>0/1</td><td>Completed</td><td>0</td><td>35m</td><td>10.2.2.44</td><td>node-2</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+          </table>
+        </div>
       </div>
+      <p class="recreation">Terminal output (red only where a colourised terminal would add it).</p>
       <ul class="notes">
-        <li><b>Narrow:</b> <span class="mono">kubectl get pods -o wide</span> wraps in the terminal; dashboards scroll. Long generated names eat the width.</li>
+        <li><b>Narrow:</b> <code>kubectl get pods -o wide</code> wraps in the terminal; dashboards scroll. Long generated names eat the width.</li>
         <li><b>Refactor idea:</b> name with the hash suffix muted / node · IP · age / READY 2/2 on the right; red status badge and ↻ restarts only when not normal.</li>
       </ul>
     </section>
@@ -280,13 +908,16 @@
     <section>
       <div class="head"><h2>Spotify desktop track list<span class="tag">6 columns · hides</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>#</th><th>Title</th><th>Album</th><th>Date added</th><th></th><th>⏱</th></tr>
-          <tr><td class="muted">1</td><td>Night drive<span class="sub">Some artist</span></td><td>Coastlines</td><td>3 days ago</td><td class="muted">♡</td><td class="mono">3:41</td></tr>
-          <tr><td class="muted">2</td><td>Low tide<span class="sub">Another band</span></td><td>Harbor lights</td><td>Nov 2, 2026</td><td class="muted">♡</td><td class="mono">4:05</td></tr>
-          <tr><td class="muted">3</td><td>Paper boats<span class="sub">Some artist, A guest</span></td><td>Coastlines</td><td>Oct 21, 2026</td><td class="muted">♡</td><td class="mono">2:58</td></tr>
-        </table>
+        <div class="spotify">
+          <table>
+            <tr><th class="num">#</th><th>Title</th><th>Album</th><th>Date added</th><th></th><th class="dur">◷</th></tr>
+            <tr><td class="num">1</td><td><span class="title"><span class="art"></span><span><span class="name">Night drive</span>Some artist</span></span></td><td>Coastlines</td><td>3 days ago</td><td>♡</td><td class="dur">3:41</td></tr>
+            <tr><td class="num">2</td><td><span class="title"><span class="art b"></span><span><span class="name">Low tide</span>Another band</span></span></td><td>Harbor lights</td><td>Nov 2, 2026</td><td>♡</td><td class="dur">4:05</td></tr>
+            <tr><td class="num">3</td><td><span class="title"><span class="art c"></span><span><span class="name">Paper boats</span>Some artist, A guest</span></span></td><td>Coastlines</td><td>Oct 21, 2026</td><td>♡</td><td class="dur">2:58</td></tr>
+          </table>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of Spotify's desktop app.</p>
       <ul class="notes">
         <li><b>Narrow:</b> Date added disappears first, then Album. The data is gone, though you can still sort by it.</li>
         <li><b>Refactor idea:</b> keep the title line; line 2 becomes <i>artist · album · added 3d ago</i>; duration on the right.</li>
@@ -296,12 +927,16 @@
     <section>
       <div class="head"><h2>Salesforce opportunities (list view)<span class="tag">6+ columns · scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>Opportunity name</th><th>Account name</th><th>Amount</th><th>Close date</th><th>Stage</th><th>Opportunity owner alias</th></tr>
-          <tr><td><a href="#">Annual renewal 2027</a></td><td><a href="#">Northwind Traders</a></td><td class="mono">$48,000.00</td><td>1/15/2027</td><td>Negotiation/Review</td><td>arojas</td></tr>
-          <tr><td><a href="#">Expansion, EU team</a></td><td><a href="#">Contoso Ltd</a></td><td class="mono">$12,500.00</td><td>2/28/2027</td><td>Proposal/Price Quote</td><td>tvidal</td></tr>
-        </table>
+        <div class="sf">
+          <div class="bar"><span>Opportunities</span>All Opportunities ▾</div>
+          <table>
+            <tr><th class="no"></th><th>Opportunity Name</th><th>Account Name</th><th>Amount</th><th>Close Date</th><th>Stage</th><th>Opportunity Owner Alias</th><th class="no"></th></tr>
+            <tr><td class="rn">1</td><td><a href="#">Annual renewal 2027</a></td><td><a href="#">Northwind Traders</a></td><td class="right">$48,000.00</td><td>1/15/2027</td><td>Negotiation/Review</td><td>arojas</td><td><span class="menu">▾</span></td></tr>
+            <tr><td class="rn">2</td><td><a href="#">Expansion, EU team</a></td><td><a href="#">Contoso Ltd</a></td><td class="right">$12,500.00</td><td>2/28/2027</td><td>Proposal/Price Quote</td><td>tvidal</td><td><span class="menu">▾</span></td></tr>
+          </table>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of Salesforce Lightning list views.</p>
       <ul class="notes">
         <li><b>Narrow:</b> scrolls on desktop; the datatable isn't supported on mobile, where the app uses a separate compact layout.</li>
         <li><b>Refactor idea:</b> name / account · owner · closes Jan 15 / amount on the right, stage as a badge.</li>
@@ -309,31 +944,20 @@
     </section>
 
     <section>
-      <div class="head"><h2>Notion / Airtable table view<span class="tag">user-defined · scrolls</span></h2><span class="widths"></span></div>
-      <div class="frame">
-        <table>
-          <tr><th>Name</th><th>Status</th><th>Owner</th><th>Due</th><th>Priority</th><th>Tags</th><th>Estimate</th><th>Created</th></tr>
-          <tr><td>Write launch post</td><td><span class="pill warn">In progress</span></td><td>Ana R.</td><td>Dec 12</td><td>High</td><td>marketing, blog</td><td>3 pts</td><td>Nov 28</td></tr>
-          <tr><td>Fix signup email</td><td><span class="pill">Done</span></td><td>Lucía P.</td><td>Dec 2</td><td>Medium</td><td>bug</td><td>1 pt</td><td>Nov 30</td></tr>
-          <tr><td>Plan Q1 roadmap</td><td><span class="pill grey">Not started</span></td><td>Tomás V.</td><td>Jan 9</td><td>Low</td><td>planning</td><td>5 pts</td><td>Dec 1</td></tr>
-        </table>
-      </div>
-      <ul class="notes">
-        <li><b>Narrow:</b> a horizontal scrollbar under the table; the usual advice is full-width pages or hiding properties.</li>
-        <li><b>Refactor idea:</b> title / first few properties as small <i>label: value</i> chips / date on the right, picked by width instead of by switching to List view.</li>
-      </ul>
-    </section>
-
-    <section>
       <div class="head"><h2>GitHub file browser<span class="tag">3 columns · hides</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>Name</th><th>Last commit message</th><th>Last commit date</th></tr>
-          <tr><td><a href="#">src</a></td><td class="muted">Rows re-stack under a container query</td><td class="muted">2 days ago</td></tr>
-          <tr><td><a href="#">posts</a></td><td class="muted">Responsive tables post: before tables for the examples</td><td class="muted">yesterday</td></tr>
-          <tr><td><a href="#">README.md</a></td><td class="muted">Document the build and the Pages settings</td><td class="muted">last week</td></tr>
-        </table>
+        <div class="gh">
+          <div class="box">
+            <div class="latest"><span class="av"></span><b>someone</b> Responsive tables post: before tables… · 2 days ago</div>
+            <table>
+              <tr><td class="file"><span class="folder">▬</span> <a href="#">src</a></td><td class="msg">Rows re-stack under a container query</td><td class="date">2 days ago</td></tr>
+              <tr><td class="file"><span class="folder">▬</span> <a href="#">posts</a></td><td class="msg">Responsive tables post: before tables for the examples</td><td class="date">yesterday</td></tr>
+              <tr><td class="file"><span class="doc">▯</span> <a href="#">README.md</a></td><td class="msg">Document the build and the Pages settings</td><td class="date">last week</td></tr>
+            </table>
+          </div>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of GitHub's repository file list.</p>
       <ul class="notes">
         <li><b>Narrow:</b> the commit message column is hidden entirely.</li>
         <li><b>Refactor idea:</b> commit message as a muted line 2 under the file name, date on the right. Small and simple.</li>
@@ -343,15 +967,109 @@
     <section>
       <div class="head"><h2>Shopify admin orders<span class="tag">11 columns · scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
-        <table>
-          <tr><th>Order</th><th>Date</th><th>Customer</th><th>Channel</th><th>Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th></tr>
-          <tr><td><a href="#">#1042</a></td><td>Dec 4 at 10:12</td><td>Ana Rojas</td><td>Online store</td><td class="mono">$86.00</td><td><span class="pill">Paid</span></td><td><span class="pill warn">Unfulfilled</span></td><td>3 items</td><td class="muted">—</td><td>Standard</td><td class="muted">—</td></tr>
-          <tr><td><a href="#">#1041</a></td><td>Dec 3 at 18:40</td><td>Tomás Vidal</td><td>Point of Sale</td><td class="mono">$24.50</td><td><span class="pill">Paid</span></td><td><span class="pill">Fulfilled</span></td><td>1 item</td><td class="muted">—</td><td>Pickup</td><td>vip</td></tr>
-        </table>
+        <div class="shopify">
+          <div class="card">
+            <table>
+              <tr><th><span class="cb"></span></th><th>Order</th><th>Date</th><th>Customer</th><th>Channel</th><th class="right">Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th></tr>
+              <tr><td><span class="cb"></span></td><td class="order">#1042</td><td>Dec 4 at 10:12 am</td><td>Ana Rojas</td><td>Online Store</td><td class="right">$86.00</td><td><span class="b fill">Paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>3 items</td><td></td><td>Standard</td><td></td></tr>
+              <tr><td><span class="cb"></span></td><td class="order">#1041</td><td>Dec 3 at 6:40 pm</td><td>Tomás Vidal</td><td>Point of Sale</td><td class="right">$24.50</td><td><span class="b fill">Paid</span></td><td><span class="b fill">Fulfilled</span></td><td>1 item</td><td></td><td>Pickup</td><td>vip</td></tr>
+            </table>
+          </div>
+        </div>
       </div>
+      <p class="recreation">Recreation in the style of Shopify's admin.</p>
       <ul class="notes">
         <li><b>Narrow:</b> scrolls in the classic admin; Shopify's newer table component can already switch to a list on narrow screens.</li>
         <li><b>Use in the post:</b> better as proof the idea works (each column declares its place in the list row) than as a refactor.</li>
+      </ul>
+    </section>
+
+    <h2 class="group">Recruiting and HR</h2>
+    <p class="intro">
+      Tables recruiters and HR teams use daily, checked against screenshots from each
+      vendor's own help centre or site. None of them documents what the tables do at narrow
+      widths. A pattern across all four: column pickers on desktop, while their own phone
+      apps already use stacked rows.
+    </p>
+
+    <section>
+      <div class="head"><h2>Greenhouse jobs<span class="tag">8 columns · truncates</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <div class="gr">
+          <div class="count">17 Jobs</div>
+          <table>
+            <tr><th><span class="cb"></span></th><th>Job</th><th>Req ID</th><th>Department</th><th>Office</th><th>Candidates</th><th>New</th><th>Days Open</th></tr>
+            <tr><td><span class="cb"></span></td><td class="job">Staff Frontend Engineer<span class="tmpl">Template job</span></td><td>14</td><td class="trunc">Engineering and Platf…</td><td class="trunc">Distributed - Latin Am…</td><td>9</td><td>2</td><td>18</td></tr>
+            <tr><td><span class="cb"></span></td><td class="job">Senior Product Designer</td><td>5</td><td class="trunc">Design</td><td class="trunc">Santiago, Buenos Aires…</td><td>6</td><td>0</td><td>48</td></tr>
+            <tr><td><span class="cb"></span></td><td class="job">Talent Partner</td><td>7</td><td class="trunc">People and Talent</td><td class="trunc">Remote</td><td>7</td><td>1</td><td>48</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="recreation">Recreation of Greenhouse's All Jobs list, checked against a screenshot in Greenhouse's help centre.</p>
+      <ul class="notes">
+        <li><b>In the real one:</b> Department and Office are cut off with "…" even on a wide screen; three small numbers each get a column.</li>
+        <li><b>Counter-example in the same app:</b> Greenhouse's All Candidates list is already a row hierarchy: two columns, name with "title at company" under it, job with the next step under it.</li>
+        <li><b>Refactor idea:</b> job title (and template badge) / department · office · req 14 / candidates with "+2 new" on the right, days open muted.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Workday Recruiting candidate grid<span class="tag">10+ columns · scrolls in a side pane</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <div class="wd">
+          <div class="bar">49 items &nbsp;·&nbsp; All 49 selected <span class="tabs"><b>Overview</b> Experience Contact</span></div>
+          <table>
+            <tr><th><span class="cbx">✓</span></th><th>Job<br>Application</th><th>Step / Disposition</th><th>Awaiting<br>Action</th><th>Awaiting Me</th><th>Date Applied</th><th>Resume / CV</th><th>Resume / CV Text</th><th>No<br>Show</th><th>Source</th></tr>
+            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Marta<br>Soto</a></td><td>Background Check</td><td class="n">1</td><td><span class="btn">Background</span></td><td>11/20/2026</td><td></td><td></td><td></td><td>Referral</td></tr>
+            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Diego<br>Ramírez<br>(Referral)</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Employee Referral</td></tr>
+            <tr><td><span class="cbx">✓</span></td><td><a href="#">• Sofía<br>Méndez</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Career Site</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="recreation">Recreation of Workday's candidate grid, checked against a screenshot on Workday's own site.</p>
+      <ul class="notes">
+        <li><b>In the real one:</b> the grid sits in a pane beside a list of job postings, so names wrap to two or three lines while columns run off the right edge mid-word. Overview / Experience / Contact tabs swap whole column sets.</li>
+        <li><b>Refactor idea:</b> name (referral badge) / step · applied Nov 20 / the "Awaiting me" action as the row's button on the right.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>BambooHR people list<span class="tag">8 columns · wraps</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <div class="bhr">
+          <table>
+            <tr><th>Employee<br>Photo</th><th>Last Name,<br>First Name</th><th>Hire Date</th><th>Employment<br>Status</th><th>Department</th><th>Location</th><th>Job Title</th><th>Reporting<br>To</th></tr>
+            <tr><td><span class="photo"></span></td><td><a href="#">Rojas,<br>Ana</a></td><td>03/14/2022</td><td>Full Time</td><td>People</td><td>Santiago,<br>Chile</td><td>Talent Partner</td><td>Tomás<br>Vidal</td></tr>
+            <tr><td><span class="photo b"></span></td><td><a href="#">Paz, Lucía</a></td><td>08/01/2024</td><td>Contractor</td><td>People</td><td>Remote</td><td>Recruiting<br>Coordinator</td><td>Ana Rojas</td></tr>
+            <tr><td><span class="photo c"></span></td><td><a href="#">Vidal,<br>Tomás</a></td><td>01/10/2020</td><td>Full Time</td><td>People</td><td>Santiago,<br>Chile</td><td>Head of People</td><td></td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="recreation">Recreation of BambooHR's People list, checked against a screenshot in BambooHR's product updates.</p>
+      <ul class="notes">
+        <li><b>In the real one:</b> with the filter panel open, headers and names wrap onto two lines; every row is as tall as the photo.</li>
+        <li><b>Counter-example in the same product:</b> the phone app's directory shows photo, name and job title, stacked.</li>
+        <li><b>Refactor idea:</b> photo, name, job title under it / department · location · since 2022 / reports to on the right; status badge only when not full time.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Gusto payroll spreadsheet<span class="tag">8+ columns · runs off the edge</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <div class="gusto">
+          <div class="title">Regular biweekly payroll <span>Dec 1–15, 2026</span></div>
+          <table>
+            <tr><th><span class="cb"></span></th><th>Employee ⌄</th><th>Total pay ⌄</th><th>Rate ⌄</th><th>Regular hrs ⌄</th><th>PTO hrs ⌄</th><th>Commission ⌄</th><th>Personal note ⌄</th></tr>
+            <tr><td><span class="cb"></span></td><td><a href="#">Rojas, Ana</a></td><td>$2,600.00</td><td>$62,400/yr</td><td class="na">N/A</td><td><span class="in">8.00</span></td><td><span class="in"></span></td><td></td></tr>
+            <tr><td><span class="cb"></span></td><td><a href="#">Paz, Lucía</a></td><td>$2,240.00</td><td>$28.00/hr</td><td><span class="in">80.00</span></td><td><span class="in"></span></td><td><span class="in">150.00</span></td><td class="note">Holiday bonus</td></tr>
+          </table>
+        </div>
+      </div>
+      <p class="recreation">Recreation of Gusto's payroll spreadsheet, checked against an image in Gusto's help centre.</p>
+      <ul class="notes">
+        <li><b>In the real one:</b> even Gusto's own marketing image cuts the table off at the right ("Persona…"). Every header has a sort menu.</li>
+        <li><b>Counter-example in the same product:</b> Gusto's phone app runs payroll as stacked rows: avatar, name and role, hours on the right.</li>
+        <li><b>Refactor idea (review step):</b> employee, total pay on the right / rate · 80 reg · 8 PTO / badges for commission or a note; keep the grid for typing numbers in.</li>
       </ul>
     </section>
 
