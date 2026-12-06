@@ -838,6 +838,70 @@
         border-radius: 3px;
         vertical-align: -2px;
       }
+
+      /* ---- Counter-examples (same products, already row hierarchies) ---- */
+      .counter {
+        margin-top: 1.25rem;
+        padding-left: 0.9rem;
+        border-left: 3px solid #16a34a;
+      }
+      .counter-label {
+        font-size: 0.8rem;
+        font-weight: 650;
+        color: #15803d;
+        margin-bottom: 0.5rem;
+      }
+      .cframe {
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        overflow: hidden;
+        max-width: 100%;
+      }
+      .cframe.wide { width: 34rem; }
+      .cframe.phone { width: 20rem; border-radius: 1.4rem; }
+      /* Greenhouse All Candidates */
+      .grc { background: #fff; color: #15372c; font-size: 13px; padding: 12px 14px; }
+      .grc .h { font: 400 22px Georgia, serif; margin-bottom: 8px; }
+      .grc .showing { border: 2px solid #f6a623; border-radius: 4px; padding: 6px 8px; margin-bottom: 8px; line-height: 2; }
+      .grc .chip { display: inline-block; border: 1px solid #c9d0cd; border-radius: 999px; padding: 0 8px; margin-left: 6px; line-height: 1.6; font-size: 12px; }
+      .grc table { width: 100%; border-collapse: collapse; }
+      .grc th { text-align: left; font-weight: 400; font-size: 12px; color: #6b7672; background: #f6f7f6; padding: 6px 10px; border-bottom: 1px solid #e3e6e5; }
+      .grc td { padding: 10px; border-bottom: 1px solid #e3e6e5; vertical-align: top; }
+      .grc a { color: #15372c; text-decoration: underline; }
+      .grc .sub { display: block; font-size: 11px; color: #6b7672; margin-top: 2px; }
+      .grc .step u { color: #6b7672; }
+      .grc .rej { color: #c0392b; font-weight: 600; }
+      /* BambooHR phone People list */
+      .bhrp { position: relative; background: #f5f4f1; color: #222; font-size: 13px; padding: 14px 22px 16px 14px; }
+      .bhrp .top { text-align: center; font-weight: 700; font-size: 15px; margin-bottom: 10px; }
+      .bhrp .filter { position: absolute; right: 16px; color: #555; }
+      .bhrp .search { background: #e9e8e4; border-radius: 8px; padding: 6px 10px; color: #777; margin-bottom: 8px; }
+      .bhrp .letter { color: #2e7d32; font: 700 14px Georgia, serif; margin: 10px 0 6px; }
+      .bhrp .card { display: flex; align-items: center; gap: 10px; background: #fff; border: 1px solid #e1dfda; border-radius: 10px; padding: 8px 10px; margin-bottom: 6px; }
+      .bhrp .card b { display: block; font-weight: 600; }
+      .bhrp .card span:last-child { color: #777; font-size: 12px; }
+      .bhrp .ph, .gusp .ph { position: relative; flex: none; width: 34px; height: 34px; border-radius: 8px; background: #b8a07e; }
+      .bhrp .ph.b, .gusp .ph.b { background: #8e9bb8; }
+      .bhrp .ph.c, .gusp .ph.c { background: #9bb88e; }
+      .bhrp .badge { position: absolute; right: -4px; bottom: -4px; width: 16px; height: 16px; border-radius: 50%; background: #2e7d32; color: #fff; font-size: 9px; display: grid; place-items: center; border: 2px solid #fff; }
+      .bhrp .az { position: absolute; right: 6px; top: 96px; font-size: 8px; line-height: 1.4; color: #2e7d32; text-align: center; }
+      /* Gusto phone Run payroll */
+      .gusp { background: #fff; color: #1c1c1c; font-size: 13px; padding: 14px 16px 0; }
+      .gusp .logo { color: #f45d48; font-weight: 800; font-size: 16px; margin-bottom: 10px; }
+      .gusp .t { font-size: 18px; font-weight: 600; display: flex; justify-content: space-between; align-items: baseline; }
+      .gusp .t span { font-size: 11px; font-weight: 400; color: #555; }
+      .gusp .bar { height: 4px; background: #e5e5e5; border-radius: 2px; margin: 8px 0 4px; }
+      .gusp .bar i { display: block; width: 75%; height: 100%; background: #f45d48; border-radius: 2px; }
+      .gusp .step { font-size: 10px; color: #555; }
+      .gusp .tabs { display: flex; gap: 16px; border-bottom: 1px solid #e5e5e5; margin: 8px 0 0; font-size: 12px; color: #555; }
+      .gusp .tabs b { font-weight: 500; color: #1c1c1c; border-bottom: 2px solid #f45d48; padding-bottom: 4px; }
+      .gusp .row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid #eee; }
+      .gusp .ph { border-radius: 50%; }
+      .gusp .who { flex: 1; font-size: 11px; color: #555; }
+      .gusp .who b { display: block; font-size: 12px; font-weight: 600; color: #1c1c1c; }
+      .gusp .hrs { text-align: right; font-size: 9px; color: #777; }
+      .gusp .box { display: block; border: 1px solid #ccc; border-radius: 3px; padding: 2px 6px; font-size: 11px; color: #1c1c1c; margin-bottom: 2px; }
+      .gusp .submit { margin: 12px -16px 0; background: #0a8080; color: #fff; text-align: center; font-weight: 600; padding: 12px; }
     </style>
   </head>
   <body>
@@ -1001,6 +1065,22 @@
         <li><b>Counter-example in the same app:</b> Greenhouse's All Candidates list is already a row hierarchy: two columns, name with "title at company" under it, job with the next step under it.</li>
         <li><b>Refactor idea:</b> job title (and template badge) / department · office · req 14 / candidates with "+2 new" on the right, days open muted.</li>
       </ul>
+      <div class="counter">
+        <div class="counter-label">Counter-example in the same app: All Candidates</div>
+        <div class="cframe wide">
+          <div class="grc">
+            <div class="h">All Candidates</div>
+            <div class="showing">Showing <b>34</b> candidate applications <span class="chip">Active ✕</span><span class="chip">Rejected ✕</span><span class="chip">Open Jobs ✕</span></div>
+            <table>
+              <tr><th>Name</th><th>Job/Status</th></tr>
+              <tr><td><a href="#">Marta Soto</a><span class="sub">Frontend Engineer at Northwind</span></td><td>Staff Frontend Engineer (9)<span class="sub step">↓ <u>Interview to schedule for Preliminary Phone Screen</u></span></td></tr>
+              <tr><td><a href="#">Diego Ramírez</a><span class="sub">Product Designer at Contoso</span></td><td>Senior Product Designer (6)<span class="sub step">↓ <u>Collect feedback in Application Review</u></span></td></tr>
+              <tr><td><a href="#">Sofía Méndez</a><span class="sub">Recruiter at Self-Employed</span></td><td>Talent Partner (7)<span class="sub"><span class="rej">Rejected</span> Nov 25, 2026</span></td></tr>
+            </table>
+          </div>
+        </div>
+        <p class="recreation">Recreation of Greenhouse's All Candidates list, checked against a screenshot in Greenhouse's help centre. Two columns, each a name over a muted second line.</p>
+      </div>
     </section>
 
     <section>
@@ -1041,26 +1121,64 @@
         <li><b>Counter-example in the same product:</b> the phone app's directory shows photo, name and job title, stacked.</li>
         <li><b>Refactor idea:</b> photo, name, job title under it / department · location · since 2022 / reports to on the right; status badge only when not full time.</li>
       </ul>
+      <div class="counter">
+        <div class="counter-label">Counter-example in the same product: the phone app's People list</div>
+        <div class="cframe phone">
+          <div class="bhrp">
+            <div class="top">People <span class="filter">⏷</span></div>
+            <div class="search">⌕ Search</div>
+            <div class="list">
+              <div class="letter">P</div>
+              <div class="card"><span class="ph b"></span><span><b>Paz, Lucía</b>Payroll Specialist</span></div>
+              <div class="letter">R</div>
+              <div class="card"><span class="ph a"><span class="badge">✈</span></span><span><b>Rojas, Ana</b>People Partner</span></div>
+              <div class="letter">V</div>
+              <div class="card"><span class="ph c"></span><span><b>Vidal, Tomás</b>VP of Engineering</span></div>
+            </div>
+            <div class="az">A<br>B<br>C<br>…<br>P<br>R<br>V<br>Z</div>
+          </div>
+        </div>
+        <p class="recreation">Recreation of BambooHR's mobile People list, checked against BambooHR's own app screenshots: photo, name over job title, letter headings and an A–Z index; a badge on the photo for time off.</p>
+      </div>
     </section>
 
     <section>
-      <div class="head"><h2>Gusto payroll spreadsheet<span class="tag">8+ columns · runs off the edge</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>Gusto payroll spreadsheet<span class="tag">20 columns · runs off the edge</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="gusto">
           <div class="title">Regular biweekly payroll <span>Dec 1–15, 2026</span></div>
           <table>
-            <tr><th><span class="cb"></span></th><th>Employee ⌄</th><th>Total pay ⌄</th><th>Rate ⌄</th><th>Regular hrs ⌄</th><th>PTO hrs ⌄</th><th>Commission ⌄</th><th>Personal note ⌄</th></tr>
-            <tr><td><span class="cb"></span></td><td><a href="#">Rojas, Ana</a></td><td>$2,600.00</td><td>$62,400/yr</td><td class="na">N/A</td><td><span class="in">8.00</span></td><td><span class="in"></span></td><td></td></tr>
-            <tr><td><span class="cb"></span></td><td><a href="#">Paz, Lucía</a></td><td>$2,240.00</td><td>$28.00/hr</td><td><span class="in">80.00</span></td><td><span class="in"></span></td><td><span class="in">150.00</span></td><td class="note">Holiday bonus</td></tr>
+            <tr><th><span class="cb"></span></th><th>Employee ⌄</th><th>Total pay ⌄</th><th>Rate ⌄</th><th>Regular hrs ⌄</th><th>Overtime hrs ⌄</th><th>Double overtime ⌄</th><th>PTO hrs ⌄</th><th>Sick hrs ⌄</th><th>Other time off ⌄</th><th>Bonus ⌄</th><th>Cash tips ⌄</th><th>Paycheck tips ⌄</th><th>Commission ⌄</th><th>Correction payment ⌄</th><th>Reimbursements ⌄</th><th>Deductions ⌄</th><th>Personal note ⌄</th><th>Payment type ⌄</th><th></th></tr>
+            <tr><td><span class="cb"></span></td><td><a href="#">Rojas, Ana</a></td><td>$2,600.00</td><td>$62,400/yr</td><td class="na">N/A</td><td class="na">N/A</td><td class="na">N/A</td><td><span class="in">8.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td>$184.20</td><td></td><td>Direct deposit</td><td class="na">⋮</td></tr>
+            <tr><td><span class="cb"></span></td><td><a href="#">Paz, Lucía</a></td><td>$2,390.00</td><td>$28.00/hr</td><td><span class="in">80.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td class="na">N/A</td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in">150.00</span></td><td><span class="in"></span></td><td><span class="in">42.00</span></td><td>$96.10</td><td class="note">Holiday bonus</td><td>Check</td><td class="na">⋮</td></tr>
           </table>
         </div>
       </div>
-      <p class="recreation">Recreation of Gusto's payroll spreadsheet, checked against an image in Gusto's help centre.</p>
+      <p class="recreation">Recreation of Gusto's payroll spreadsheet, checked against an image in Gusto's help centre; the columns are the default set from Gusto's own "Spreadsheet column descriptions".</p>
       <ul class="notes">
-        <li><b>In the real one:</b> even Gusto's own marketing image cuts the table off at the right ("Persona…"). Every header has a sort menu.</li>
-        <li><b>Counter-example in the same product:</b> Gusto's phone app runs payroll as stacked rows: avatar, name and role, hours on the right.</li>
-        <li><b>Refactor idea (review step):</b> employee, total pay on the right / rate · 80 reg · 8 PTO / badges for commission or a note; keep the grid for typing numbers in.</li>
+        <li><b>In the real one:</b> Gusto's own marketing image cuts the table off at "Persona…", 8 columns in. Its help centre lists the rest: after Employee come Total pay, Rate, Regular, Overtime and Double overtime hours, PTO, Sick and Other time off, Bonus, Cash tips, Paycheck tips, Commission, Correction payment, Reimbursements, Deductions, Personal note, Payment type and an Actions (⋮) column. That's 20 columns with the checkbox.</li>
+        <li><b>And conditional ones:</b> Break premium hours (in states that require it), Holiday hours (only when a holiday falls in the pay period), Custom earnings and Owner's draw (if set up). Admins can hide, reorder, resize and pin columns; only the checkbox and Employee stay put.</li>
+        <li><b>Mostly empty:</b> most cells in a typical row are blank inputs or N/A (no overtime for salaried staff, no policy for sick time). Every row pays for every earning type.</li>
+        <li><b>Counter-example in the same product:</b> Gusto's phone app runs payroll as a list of people with an Edit button per person, which opens Hours, Earnings and a note as sections.</li>
+        <li><b>Refactor idea (review step):</b> employee, total pay on the right / rate · 80 reg · 8 PTO / only the earnings that have a value, as labelled chips (Commission $150, note). Keep the grid for typing numbers in, but show only the columns with any value this pay period.</li>
       </ul>
+      <div class="counter">
+        <div class="counter-label">Counter-example in the same product: running payroll on the phone</div>
+        <div class="cframe phone">
+          <div class="gusp">
+            <div class="logo">gusto</div>
+            <div class="t">Run payroll <span>Dec 1–15</span></div>
+            <div class="bar"><i></i></div>
+            <div class="step">Review &amp; Submit</div>
+            <div class="tabs"><b>Overview</b><span>Employees</span><span>History</span></div>
+            <div class="row"><span class="ph a"></span><span class="who"><b>Ana R.</b>People Partner</span><span class="hrs"><span class="box">80 hrs</span>Salaried</span></div>
+            <div class="row"><span class="ph b"></span><span class="who"><b>Lucía P.</b>Payroll Specialist</span><span class="hrs"><span class="box">80 hrs</span>Hourly</span></div>
+            <div class="row"><span class="ph c"></span><span class="who"><b>Tomás V.</b>VP of Engineering</span><span class="hrs"><span class="box">80 hrs</span>Salaried</span></div>
+            <div class="submit">Submit payroll</div>
+          </div>
+        </div>
+        <p class="recreation">Recreation of Gusto's mobile Run payroll screen, checked against Gusto's app screenshots: one row per person, hours as the editable figure on the right; everything else is behind Edit.</p>
+      </div>
     </section>
 
     <script>
