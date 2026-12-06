@@ -498,9 +498,6 @@ stays the same.
 
 Some details that took a while to find:
 
-- **Pick breakpoints per list, not per site.** A list with long names breaks sooner
-  than one with short ones. I measure the narrowest width where the one-line
-  version fits (in both languages), add 10%, and round up to a rem.
 - **Figures:** monospace or `tabular-nums`, right-aligned, `nowrap`. Names may
   wrap (`overflow-wrap: anywhere`); numbers never do.
 - **Keep the header, trimmed.** Narrow, it still names the list and whatever still
