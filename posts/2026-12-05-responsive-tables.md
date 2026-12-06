@@ -523,6 +523,13 @@ A few go further:
       const open = btn.getAttribute("aria-expanded") !== "true";
       btn.setAttribute("aria-expanded", String(open));
       panel.hidden = !open;
+      // Opening a capped preview near the bottom of the screen: scroll the page just
+      // enough to show the row and all of its preview (never past the row's top).
+      if (open && panel.closest(".jall")) {
+        const r = btn.closest("li").getBoundingClientRect();
+        const over = r.bottom + 16 - innerHeight;
+        if (over > 0) scrollBy({ top: Math.min(over, r.top - 16), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }
     });
   }
   // Columns picker: ticking a field shows it on the card or its group's page; a group

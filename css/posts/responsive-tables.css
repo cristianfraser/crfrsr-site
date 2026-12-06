@@ -846,14 +846,30 @@
   box-sizing: border-box;
   margin: 0 0 0.6rem;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
-  gap: 0.8rem 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 0.3rem 1.25rem;
+  /* A preview, not the issue page: it scrolls inside, so the row's card stays
+     right above it, in view. A shadow at the bottom says there's more. */
+  max-height: min(20rem, 55vh);
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  padding-top: 0;
+  background:
+    linear-gradient(transparent, var(--card) 70%) bottom / 100% 1.5rem no-repeat local,
+    radial-gradient(farthest-side at 50% 100%, rgb(0 0 0 / 0.2), transparent) bottom / 100% 0.6rem no-repeat scroll,
+    var(--card);
 }
 .jall .extra[hidden] {
   display: none;
 }
+/* Each group's name stays at the top of the preview while its fields scroll. */
 .jall .extra h4 {
-  margin: 0 0 0.3rem;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--card);
+  padding: 0.6rem 0 0.3rem;
+  margin: 0;
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -904,7 +920,7 @@
 @container demo (max-width: 24rem) {
   .jall .extra {
     grid-template-columns: minmax(0, 1fr);
-    gap: 0.9rem;
+    gap: 0.3rem;
   }
   .jall .extra dl {
     grid-template-columns: repeat(2, minmax(0, 1fr));
