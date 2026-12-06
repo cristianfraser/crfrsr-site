@@ -11,6 +11,18 @@ point, a header over each column, every row the same shape. That made sense on p
 and on a 1280px monitor showing nothing else. It breaks the moment the table lands
 in a phone, a side panel, or a ticket description, and the usual fixes make it worse.
 
+So why are they still drawn that way? Partly because the column model still works:
+one header per field is quick to build, easy to extend, and good enough on the
+screen it was designed for. And partly because the alternative costs more. A table
+with its own hierarchy has to be designed list by list. Every new field needs a place
+in the row, not just one more column, and every layout needs checking at every width,
+again each time the data changes. Next to everything else a team has to ship, a table
+that scrolls sideways on a phone rarely makes the cut.
+
+Does it still have to cost that much? What changes when writing and maintaining
+those layouts, and checking them at every width, is work you can hand to an
+LLM-assisted workflow?
+
 While building [nw-tracker](https://nw-demo.crfrsr.io/?src=blog) I ended up
 rewriting nearly every table in it. These are the rules I came out with.
 
@@ -559,6 +571,32 @@ A few go further:
 - Merge, iconify or drop columns before you squeeze them.
 - Let rows be a table while they fit, and a stacked hierarchy when they don't.
 - Break on the container, not the window.
+
+## Why now
+
+None of this needs new CSS. Subgrid and container queries have worked in every
+major browser since 2023. What kept tables in columns was the cost, not the tools:
+each list needs its own decisions, each new field needs a place in the hierarchy,
+and each layout has to be rechecked at every width whenever the data changes. Most
+teams have better things to spend that on, and a table that scrolls still mostly
+works.
+
+LLM-assisted coding changes the cost side. The examples in this post were built that
+way, and the split was clear:
+
+- **The decisions stayed mine.** What a Jira row is about, which nine fields stay in
+  the card, that Resolution mostly repeats Status, that Updated keeps a column and
+  Created doesn't. No model picked those.
+- **The legwork didn't.** Recreating each "before" at its real column count, laying
+  out 46 Jira fields in seven groups, and checking `scrollWidth` against
+  `clientWidth` at every width after each change was the fast part.
+- **Upkeep gets cheaper too.** When a list gains a field, the question is where it
+  goes in the row. Once that's answered, rewriting the grid areas and rechecking
+  every width is exactly the kind of work that's now cheap to delegate.
+
+So "columns, because they're cheap" doesn't hold the way it used to. A table that
+reads well on a phone, in a side panel and on a wide monitor is now mostly a design
+decision: what each row is about. That part was always the interesting one.
 
 <script>
   // Examples as tabs: one example at a time, Jira first. Without JS they're all shown
