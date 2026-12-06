@@ -132,6 +132,93 @@ What went, and why:
   about a list. They go behind ⋯, in a panel under the row, so they're one click away
   without costing every row a column. (Resolution mostly repeats Status anyway.)
 
+## Example: recruiting tables
+
+Recruiting software is full of tables like this, and they're used all day, often in a
+pane next to something else. Two examples, from Greenhouse and Workday.
+
+### Greenhouse: all jobs
+
+The jobs list gives eight columns to a job title, two text fields that are cut off
+with "…" even on a wide screen, and three small numbers:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame gr-look">
+    <div class="app-bar">17 Jobs</div>
+    <table class="classic">
+      <thead><tr><th><span class="cb"></span></th><th>Job</th><th>Req ID</th><th>Department</th><th>Office</th><th>Candidates</th><th>New</th><th>Days Open</th></tr></thead>
+      <tbody>
+        <tr><td><span class="cb"></span></td><td class="job">Staff Frontend Engineer<span class="tmpl">Template job</span></td><td>14</td><td class="trunc">Engineering and Platform</td><td class="trunc">Distributed – Latin America</td><td>9</td><td>2</td><td>18</td></tr>
+        <tr><td><span class="cb"></span></td><td class="job">Senior Product Designer</td><td>5</td><td class="trunc">Design</td><td class="trunc">Santiago, Buenos Aires, Remote</td><td>6</td><td>0</td><td>48</td></tr>
+        <tr><td><span class="cb"></span></td><td class="job">Talent Partner</td><td>7</td><td class="trunc">People and Talent</td><td class="trunc">Remote</td><td>7</td><td>1</td><td>48</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>A recreation of Greenhouse's All Jobs list with invented data. Department and office are truncated while three numbers each hold a column.</figcaption>
+</figure>
+
+As rows, department and office become line 2 of the job, so they never need
+truncating. "New" becomes a badge on the candidate count, and the template label sits
+next to the title:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <ul class="jobs">
+      <li class="head" aria-hidden="true"><span>Job</span><span>Req ID</span><span>Candidates</span><span>Open</span></li>
+      <li><span class="job"><a href="#">Staff Frontend Engineer</a><span class="tmpl">Template</span></span><span class="where">Engineering and Platform · Distributed – Latin America</span><span class="req"><span class="label">Req </span>14</span><span class="cands num"><span class="new">+2 new</span>9<span class="label"> candidates</span></span><span class="open num">18<span class="label">d open</span></span></li>
+      <li><span class="job"><a href="#">Senior Product Designer</a></span><span class="where">Design · Santiago, Buenos Aires, Remote</span><span class="req"><span class="label">Req </span>5</span><span class="cands num">6<span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
+      <li><span class="job"><a href="#">Talent Partner</a></span><span class="where">People and Talent · Remote</span><span class="req"><span class="label">Req </span>7</span><span class="cands num"><span class="new">+1 new</span>7<span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
+    </ul>
+  </div>
+  <figcaption>Wide: job over department · office, then Req, Candidates (new ones as a badge before the count) and Days open. Narrow: candidates stay on the right of line 1; req and days open, labelled, join line 2.</figcaption>
+</figure>
+
+### Workday: candidates in a side pane
+
+Workday's candidate grid opens in a pane beside the list of job postings, so it is a
+narrow container on any screen. In the real one, names wrap onto two or three lines
+while columns run off the right edge mid-word:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame wd-look">
+    <div class="app-bar">49 items · All 49 selected <span class="tabs"><b>Overview</b> Experience Contact</span></div>
+    <table class="classic">
+      <thead><tr><th><span class="cbx">✓</span></th><th>Job<br>Application</th><th>Step / Disposition</th><th>Awaiting<br>Action</th><th>Awaiting Me</th><th>Date Applied</th><th>Resume / CV</th><th>Resume / CV Text</th><th>No<br>Show</th><th>Source</th></tr></thead>
+      <tbody>
+        <tr><td><span class="cbx">✓</span></td><td><a href="#">• Marta<br>Soto</a></td><td>Background Check</td><td class="n">1</td><td><span class="btn">Background</span></td><td>11/20/2026</td><td><a href="#">marta-soto.pdf</a></td><td></td><td></td><td>Career Site</td></tr>
+        <tr><td><span class="cbx">✓</span></td><td><a href="#">• Diego<br>Ramírez<br>(Referral)</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td><a href="#">cv-dramirez.pdf</a></td><td></td><td></td><td>Employee Referral</td></tr>
+        <tr><td><span class="cbx">✓</span></td><td><a href="#">• Sofía<br>Méndez</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>LinkedIn</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>A recreation of Workday's candidate grid with invented data. The action you came for, "Awaiting Me", is the fifth column, and at this width it's already off screen.</figcaption>
+</figure>
+
+The row version leads with the person and puts the action on the right, where it
+stays at every width:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <ul class="cands">
+      <li class="head" aria-hidden="true"><span>Candidate</span><span>Step</span><span>Applied</span><span>Awaiting me</span><span></span></li>
+      <li><span class="who"><a class="name" href="#">Marta Soto</a></span><span class="meta"><span class="step">Background check</span><span class="applied"><span class="label">applied </span>Nov 20</span><span class="source">Career site</span></span><button class="action" type="button">Background</button><button class="expand" type="button" aria-expanded="false" aria-controls="x-wd-1" aria-label="More about Marta Soto"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-wd-1" hidden><dl><div><dt>Date applied</dt><dd>Nov 20, 2026</dd></div><div><dt>Source</dt><dd>Career site</dd></div><div><dt>Awaiting action</dt><dd>1</dd></div><div><dt>Resume / CV</dt><dd><a href="#">marta-soto.pdf</a></dd></div><div><dt>No show</dt><dd>—</dd></div></dl></div></li>
+      <li><span class="who"><a class="name" href="#">Diego Ramírez</a><span class="badge">Referral</span></span><span class="meta"><span class="step">Interview</span><span class="applied"><span class="label">applied </span>Nov 22</span><span class="source">Employee referral</span></span><button class="action" type="button">Schedule</button><button class="expand" type="button" aria-expanded="false" aria-controls="x-wd-2" aria-label="More about Diego Ramírez"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-wd-2" hidden><dl><div><dt>Date applied</dt><dd>Nov 22, 2026</dd></div><div><dt>Source</dt><dd>Employee referral</dd></div><div><dt>Awaiting action</dt><dd>1</dd></div><div><dt>Resume / CV</dt><dd><a href="#">cv-dramirez.pdf</a></dd></div><div><dt>No show</dt><dd>—</dd></div></dl></div></li>
+      <li><span class="who"><a class="name" href="#">Sofía Méndez</a></span><span class="meta"><span class="step">Interview</span><span class="applied"><span class="label">applied </span>Nov 22</span><span class="source">LinkedIn</span></span><button class="action" type="button">Schedule</button><button class="expand" type="button" aria-expanded="false" aria-controls="x-wd-3" aria-label="More about Sofía Méndez"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button><div class="extra" id="x-wd-3" hidden><dl><div><dt>Date applied</dt><dd>Nov 22, 2026</dd></div><div><dt>Source</dt><dd>LinkedIn</dd></div><div><dt>Awaiting action</dt><dd>1</dd></div><div><dt>Resume / CV</dt><dd><span class="muted">None</span></dd></div><div><dt>No show</dt><dd>—</dd></div></dl></div></li>
+    </ul>
+  </div>
+  <figcaption>Wide: name over source, then step, applied, and the action. Narrow: step · applied · source become line 2 and the action button stays on the right. The referral is a badge, not "(Referral)" inside the name. ⋯ opens the CV and the rest.</figcaption>
+</figure>
+
+- **The action is the point of the row.** "Awaiting me" is why a recruiter opens
+  this grid, so it's a button on the right at every width, not column five.
+- **Awaiting action** was always 1. A count that doesn't vary doesn't need a column.
+- **Resume / CV Text** and **No show** are empty for almost everyone. They go
+  behind ⋯ with the CV link.
+
 ## Examples from nw-tracker
 
 ### Expense lines: two lines at every width
@@ -297,9 +384,6 @@ line 2 / right side:
 - **Kubernetes pods** (`kubectl get pods -o wide`): pod name with the hash suffix
   muted / node · IP · age / ready `2/2`, with a red badge for `CrashLoopBackOff` and
   restarts only when there are any.
-- **Spotify's desktop track list** hides Album and Date added as the window shrinks.
-  Line 2 could be `artist · album · added 3d ago` instead. The mobile app already does
-  half of this.
 - **Salesforce opportunities:** name / account · owner · closes Jan 15 / amount,
   with stage as a badge.
 - **GitHub's file browser** hides the last-commit message when narrow. It could be a
