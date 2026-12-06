@@ -653,6 +653,28 @@
         background: #fff;
       }
 
+      .shopify .stag { display: inline-block; background: #e3e3e3; border-radius: 8px; padding: 2px 8px; font-size: 12px; }
+      .shopify .olist { display: none; }
+      .shopify .olist > div {
+        padding: 10px 12px;
+        border-bottom: 1px solid #ebebeb;
+        display: grid;
+        grid-template-columns: 14px 1fr auto;
+        column-gap: 10px;
+        row-gap: 4px;
+      }
+      .shopify .olist > div > * { grid-column: 2; }
+      .shopify .olist .cb { grid-column: 1; grid-row: 1 / span 2; align-self: end; }
+      .shopify .olist .when { font-size: 12px; color: #616161; }
+      .shopify .olist .total { grid-column: 3; grid-row: 2; font-weight: 600; }
+      .shopify .olist .badges { display: flex; gap: 6px; }
+      .frame:has(> .shopify) { container-type: inline-size; }
+      @container (max-width: 24rem) {
+        .frame > .shopify { width: auto; }
+        .shopify table, .shopify .tabs { display: none; }
+        .shopify .olist { display: block; }
+      }
+
       /* ---- Group headings ---- */
       .group {
         font-size: 1.2rem;
@@ -1094,7 +1116,7 @@
     </section>
 
                 <section>
-      <div class="head"><h2>Shopify admin orders<span class="tag">13 columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>Shopify admin orders<span class="tag">13 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="shopify">
           <div class="card">
@@ -1105,15 +1127,20 @@
               <tr><td><span class="cb"></span></td><td class="order">#1041</td><td>Dec 3 at 6:40 pm</td><td>Tomás Vidal</td><td>Online Store</td><td class="right">$124.50</td><td><span class="b orange">Partially paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>2 items</td><td></td><td>Shipping</td><td></td></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1040</td><td>Dec 3 at 9:05 am</td><td>Lucía Paz</td><td>Point of Sale</td><td class="right">$24.50</td><td><span class="b fill">Paid</span></td><td><span class="b fill">Fulfilled</span></td><td>1 item</td><td></td><td>Pickup</td><td>vip</td></tr>
             </table>
+            <div class="olist" role="list">
+              <div role="listitem"><span class="cb"></span><span class="when">Dec 4 at 10:12 am</span><b>#1042</b><span class="total">$86.00</span><span class="badges"><span class="b fill">Paid</span><span class="b yellow">Unfulfilled</span></span><span>Ana Rojas • 3 items</span><span>Online Store</span><span>Standard</span></div>
+              <div role="listitem"><span class="cb"></span><span class="when">Dec 3 at 6:40 pm</span><b>#1041</b><span class="total">$124.50</span><span class="badges"><span class="b orange">Partially paid</span><span class="b yellow">Unfulfilled</span></span><span>Tomás Vidal • 2 items</span><span>Online Store</span><span>Shipping</span></div>
+              <div role="listitem"><span class="cb"></span><span class="when">Dec 3 at 9:05 am</span><b>#1040</b><span class="total">$24.50</span><span class="badges"><span class="b fill">Paid</span><span class="b fill">Fulfilled</span></span><span>Lucía Paz • 1 item</span><span>Point of Sale</span><span>Pickup</span><span><span class="stag">vip</span></span></div>
+            </div>
           </div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Shopify's admin, checked against the Orders list in a dev store.</p>
+      <p class="recreation">Recreation in the style of Shopify's admin, checked against the Orders list in a dev store. The table scrolls sideways above phone width; at the Phone preset it switches to Shopify's own stacked order list.</p>
       <ul class="notes">
-        <li><b>Narrow:</b> scrolls in the classic admin; Shopify's newer table component can already switch to a list on narrow screens.</li>
+        <li><b>Narrow:</b> scrolls at every width down to tablet; only phone widths get the list.</li>
         <li><b>Use in the post:</b> better as proof the idea works (each column declares its place in the list row) than as a refactor.</li>
         <li class="phone"><b>On a phone:</b> The Shopify app has a native Orders list (long-press for bulk actions); its layout isn't documented. The admin is supported in phone browsers. Shopify's table component for apps inside the admin always becomes a list on phones, with each column saying where it goes: primary, secondary, kicker, inline or labeled. <a class="src" href="https://shopify.dev/docs/api/app-home/polaris-web-components/layout-and-structure/table">source</a></li>
-        <li class="phone"><b>Phone browser, tested in a dev store:</b> Supported (Safari for iOS and Chrome for Android are listed). <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> The page around the table is responsive: at 606px the sidebar becomes a bottom bar and the header buttons fold into ⋯. The Orders table isn't: it keeps all 13 default columns (checkbox, Order, Date, Customer, Fulfill by, Channel, Total, Payment status, Fulfillment status, Items, Delivery status, Delivery method, Tags), about 1290px wide, scrolling sideways with Order pinned. It scrolls even in a 1295px window.</li>
+        <li class="phone"><b>Phone browser, tested in a dev store:</b> Supported (Safari for iOS and Chrome for Android are listed). <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> The page around the table is responsive: at 606px the sidebar becomes a bottom bar and the header buttons fold into ⋯. The Orders table isn't: it keeps all 13 default columns (checkbox, Order, Date, Customer, Fulfill by, Channel, Total, Payment status, Fulfillment status, Items, Delivery status, Delivery method, Tags), about 1290px wide, scrolling sideways with Order pinned. It scrolls even in a 1295px window. At 375px (iPhone SE emulation) it becomes a stacked list instead, one card per order: date; order number and total; payment and fulfillment badges; customer • items; channel; delivery method; tags. Only Fulfill by and Delivery status are dropped. So the phone layout keeps nearly everything; the problem is the widths in between, where a tablet or a split-screen window still gets the full scrolling table. (A Download the Shopify app promo covers the page on first load.)</li>
       </ul>
     </section>
 
