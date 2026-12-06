@@ -2,6 +2,9 @@
 title: Hello, world
 description: Placeholder post. The blog is up and running.
 date: 2026-11-20
+# Draft: not built, not listed, not in the feed.
+permalink: false
+eleventyExcludeFromCollections: true
 ---
 
 *This is a placeholder post, to be replaced.*

@@ -2,6 +2,9 @@
 title: Notes on building nw-tracker
 description: Placeholder post. How a daily net-worth snapshot comes together.
 date: 2026-12-05
+# Draft: not built, not listed, not in the feed.
+permalink: false
+eleventyExcludeFromCollections: true
 ---
 
 *This is a placeholder post, to be replaced.*
