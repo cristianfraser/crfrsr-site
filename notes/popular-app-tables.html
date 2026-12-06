@@ -912,7 +912,7 @@
       The column layouts of well-known app tables, one column per field, to pick candidates
       for the responsive-tables post. Each is a recreation with invented data that
       approximates the app's look (density, headers, badges, colours) with system fonts and
-      no logos. Frames start at tablet width (34rem); use the buttons or drag the corner. Each section ends with "On a phone": what the vendor's app or a phone browser shows instead, from vendor docs and app store screenshots.
+      no logos. Frames start at tablet width (34rem); use the buttons or drag the corner. Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
     </p>
 
     <section>
@@ -934,6 +934,7 @@
         <li><b>Narrow:</b> squeezes every column; user fields with a minimum width force a sideways scroll instead. Atlassian has open reports of both.</li>
         <li><b>Status:</b> already refactored in the post.</li>
         <li class="phone"><b>On a phone:</b> Jira's phone app has its own issue search, a list whose layout isn't documented. In Confluence's phone app the Jira macro is cut to three columns (Key, Summary, Status) with a "View all issues" link, ignoring the page's column setup. <a class="src" href="https://community.atlassian.com/forums/Confluence-articles/Jira-Macro-Support-on-Confluence-Mobile/ba-p/2249235">source</a> Phone browsers are supported; how the issue table renders there isn't documented.</li>
+        <li class="phone"><b>Phone browser:</b> <b>Tested at 375px.</b> Atlassian's public Jira (jira.atlassian.com, the self-hosted Data Center edition, not Cloud) shows the desktop site: the page needs 990px, so the phone zooms out, and the 12-column issue table is 1430px wide inside that, so it also scrolls sideways. On Atlassian's public docs (Confluence), an embedded Jira macro (T, Key, Summary, Status, Security Level) squeezes Summary to a few letters per line and clips Status and Security Level off the right edge, with no way to scroll to them. <a class="src" href="https://confluence.atlassian.com/jirasoftware/issues-resolved-in-10-3-28-1904017509.html">page tested</a></li>
       </ul>
     </section>
 
@@ -955,6 +956,7 @@
         <li><b>Narrow:</b> horizontal scroll. Columns can be edited, but every row still pays for the rare ones.</li>
         <li><b>Refactor idea:</b> customer and description / card ••4242 · date / amount on the right, status badge; decline reason only on failed rows.</li>
         <li class="phone"><b>On a phone:</b> The Dashboard app's Payments tab is stacked rows: a status icon, a bold "$12.00 succeeded", then email, payment ID and date underneath, with filter chips on top. <a class="src" href="https://apps.apple.com/us/app/stripe-dashboard/id978516833">source</a> Stripe points phone users to the app; nothing on the table in a phone browser.</li>
+        <li class="phone"><b>Phone browser:</b> No current evidence. Stripe's docs list only desktop browsers; <a class="src" href="https://docs.stripe.com/dashboard/basics">source</a> the only first-hand report found is from 2015, before several redesigns.</li>
       </ul>
     </section>
 
@@ -976,6 +978,7 @@
         <li><b>Narrow:</b> horizontal scroll; a settings gear hides columns, wraps lines or pins the first column. Even the toolbar runs off the edge.</li>
         <li><b>Refactor idea:</b> name with a state dot / <code>t3.medium · us-east-1a · i-0a1b… · 54.12.8.20</code> / status checks and age on the right; alarm badge only when in alarm.</li>
         <li class="phone"><b>On a phone:</b> AWS's docs say a phone needs the Console Mobile App, not the browser. <a class="src" href="https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html">source</a> The app lists instances with filter and search. Its other lists (Resource Explorer) are stacked rows: bold name, then labelled service · type · region under it. EC2 likely the same; not confirmed.</li>
+        <li class="phone"><b>Phone browser:</b> Not confirmed. The docs say phones must use the app, yet since October 2024 the app itself opens unsupported services in an in-app browser showing the web console, <a class="src" href="https://aws.amazon.com/about-aws/whats-new/2024/10/aws-seamless-link-experience-console-mobile-app">source</a> so the web console does end up on phones. Nothing on how the instances table looks there.</li>
       </ul>
     </section>
 
@@ -997,6 +1000,7 @@
         <li><b>Narrow:</b> <code>kubectl get pods -o wide</code> wraps in the terminal; dashboards scroll. Long generated names eat the width.</li>
         <li><b>Refactor idea:</b> name with the hash suffix muted / node · IP · age / READY 2/2 on the right; red status badge and ↻ restarts only when not normal.</li>
         <li class="phone"><b>On a phone:</b> kubectl has no phone version, and the Kubernetes Dashboard has been archived in favour of Headlamp. <a class="src" href="https://kubernetes.io/blog/2026/06/01/dashboard-to-headlamp/">source</a> The third-party kubenav app shows pods as cards: bold name, then labelled Namespace, Ready, Status, Restarts, Age, CPU and Memory lines, with a green status dot. <a class="src" href="https://apps.apple.com/us/app/kubenav-kubernetes-dashboard/id1494512160">source</a></li>
+        <li class="phone"><b>Phone browser:</b> n/a for kubectl. The Dashboard's successor, Headlamp, wasn't checked.</li>
       </ul>
     </section>
 
@@ -1020,6 +1024,7 @@
         <li><b>Narrow:</b> column headers truncate first ("Billing St…", "Accou…"), then the table scrolls; opening the Filters panel squeezes it further. The datatable isn't supported on mobile, where the app uses a separate compact layout.</li>
         <li><b>Refactor idea:</b> name / account · owner · closes Jan 15 / amount on the right, stage as a badge.</li>
         <li class="phone"><b>On a phone:</b> Lightning isn't available in phone browsers at all; phones get the Salesforce app, where a list view is rows of records (fields from the compact layout, up to four) with no inline editing or mass actions. <a class="src" href="https://help.salesforce.com/s/articleView?id=sf.limits_mobile_sf1_data.htm&type=5">source</a> Salesforce's own datatable component "was never designed for mobile use".</li>
+        <li class="phone"><b>Phone browser:</b> Blocked: the old "Salesforce mobile web" was retired in Summer '20, and a phone browser now gets a page pushing the app, or a blocking message; only users who also have Classic can get into Classic, which Salesforce calls unsupported. <a class="src" href="https://help.salesforce.com/s/articleView?id=000380219">source</a></li>
       </ul>
     </section>
 
@@ -1043,6 +1048,7 @@
         <li><b>Narrow:</b> scrolls in the classic admin; Shopify's newer table component can already switch to a list on narrow screens.</li>
         <li><b>Use in the post:</b> better as proof the idea works (each column declares its place in the list row) than as a refactor.</li>
         <li class="phone"><b>On a phone:</b> The Shopify app has a native Orders list (long-press for bulk actions); its layout isn't documented. The admin is supported in phone browsers. Shopify's table component for apps inside the admin always becomes a list on phones, with each column saying where it goes: primary, secondary, kicker, inline or labeled. <a class="src" href="https://shopify.dev/docs/api/app-home/polaris-web-components/layout-and-structure/table">source</a></li>
+        <li class="phone"><b>Phone browser:</b> Supported and responsive (Safari for iOS and Chrome for Android are listed; navigation moves into a ≡ menu), <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> but nothing found on how the Orders list itself renders.</li>
       </ul>
     </section>
 
@@ -1073,6 +1079,7 @@
         <li><b>Counter-example in the same app:</b> Greenhouse's All Candidates list is already a row hierarchy: two columns, name with "title at company" under it, job with the next step under it.</li>
         <li><b>Refactor idea:</b> job title (and template badge) / department · office · req 14 / candidates with "+2 new" on the right, days open muted.</li>
         <li class="phone"><b>On a phone:</b> The phone app is task-first: Applications to review (one at a time: reject, advance or skip), Interview kits, Approvals and Open jobs. Open jobs is a list that opens each job's pipeline; there's no All Candidates list, but search opens a profile. <a class="src" href="https://support.greenhouse.io/hc/en-us/articles/360000397992-Greenhouse-Recruiting-mobile-app">source</a> Greenhouse lists only desktop browsers as supported.</li>
+        <li class="phone"><b>Phone browser:</b> A cut-down mobile site, per App Store reviews from 2023: it shows upcoming interviews and scorecards, and users switch to "desktop mode" for anything else, which gives the desktop tables zoomed out. <a class="src" href="https://apps.apple.com/us/app/greenhouse-recruiting/id1112028249?see-all=reviews&platform=iphone">reviews</a></li>
       </ul>
       <div class="counter">
         <div class="counter-label">Counter-example in the same app: All Candidates</div>
@@ -1110,6 +1117,7 @@
         <li><b>In the real one:</b> the grid sits in a pane beside a list of job postings, so names wrap to two or three lines while columns run off the right edge mid-word. Overview / Experience / Contact tabs swap whole column sets.</li>
         <li><b>Refactor idea:</b> name (referral badge) / step · applied Nov 20 / the "Awaiting me" action as the row's button on the right.</li>
         <li class="phone"><b>On a phone:</b> The phone app has Job Requisitions (the requisition workspace) and Candidates (a report of your active candidates), and you can review résumés and advance candidates there. <a class="src" href="https://doc.workday.com/workday-education/en-us/course-manuals/recruiting-for-administrators/introduction-to-workday-recruiting.html">source</a> Phone browsers are supported too; how the grid renders in either isn't documented.</li>
+        <li class="phone"><b>Phone browser:</b> It loads, but universities tell staff not to use it: the University of Washington says the experience "is not optimal". <a class="src" href="https://workday.uw.edu/basics/accessing/">source</a> Nothing on how a grid looks.</li>
       </ul>
     </section>
 
@@ -1131,6 +1139,7 @@
         <li><b>Counter-example in the same product:</b> the phone app's directory shows photo, name and job title, stacked.</li>
         <li><b>Refactor idea:</b> photo, name, job title under it / department · location · since 2022 / reports to on the right; status badge only when not full time.</li>
         <li class="phone"><b>On a phone:</b> The phone app's People tab is a directory (if the company turns it on): search, group by department, location or division; each person has photo, title and one-tap call, text or email, and people who are out are greyed out with their dates. <a class="src" href="https://apps.apple.com/us/app/-/id587244049">source</a> Nothing found on the desktop list in a phone browser.</li>
+        <li class="phone"><b>Phone browser:</b> Not blocked: BambooHR's help centre sends people to the phone browser for things the app lacks. Nothing found on how the People list renders.</li>
       </ul>
       <div class="counter">
         <div class="counter-label">Counter-example in the same product: the phone app's People list</div>
@@ -1173,6 +1182,7 @@
         <li><b>Counter-example in the same product:</b> Gusto's phone app runs payroll as a list of people with an Edit button per person, which opens Hours, Earnings and a note as sections.</li>
         <li><b>Refactor idea (review step):</b> employee, total pay on the right / rate · 80 reg · 8 PTO / only the earnings that have a value, as labelled chips (Commission $150, note). Keep the grid for typing numbers in, but show only the columns with any value this pay period.</li>
         <li class="phone"><b>On a phone:</b> The phone app runs payroll as a list of employees, each with Edit for hours and earnings. <a class="src" href="https://support.gusto.com/article/999754831000000/run-a-regular-payroll-for-admins">source</a> In a phone browser it's unclear: Gusto calls its site "mobile optimized", and one App Store review says the browser redirected to the app.</li>
+        <li class="phone"><b>Phone browser:</b> Unverified: Gusto has called its site "mobile optimized" (its pages refused automated fetches), and third-party reviews disagree on whether payroll is usable in a phone browser.</li>
       </ul>
       <div class="counter">
         <div class="counter-label">Counter-example in the same product: running payroll on the phone</div>
