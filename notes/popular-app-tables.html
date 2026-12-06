@@ -281,6 +281,61 @@
         white-space: nowrap;
       }
       .stripe .foot b { color: #30313d; }
+      /* Stripe swaps the table for a stacked list at phone width. */
+      .frame:has(> .stripe) {
+        container-type: inline-size;
+      }
+      .stripe td {
+        padding-right: 40px;
+      }
+      .stripe .plist {
+        display: none;
+      }
+      .stripe .pfilter {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 600;
+        color: #30313d;
+        border: 1px solid #d5dbe1;
+        border-radius: 6px;
+        padding: 3px 10px;
+        margin: 10px 0 6px;
+      }
+      .stripe .prow {
+        padding: 10px 0;
+        border-bottom: 1px solid #ebeef1;
+      }
+      .stripe .prow .l1 {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .stripe .prow .dots {
+        margin-left: auto;
+      }
+      .stripe .prow .l2 {
+        color: #687385;
+        font-size: 13px;
+        margin-top: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      @container (max-width: 24rem) {
+        .frame > .stripe {
+          width: auto;
+        }
+        .stripe table {
+          display: none;
+        }
+        .stripe .plist {
+          display: block;
+        }
+        .stripe .foot {
+          flex-wrap: wrap;
+          gap: 8px;
+        }
+      }
       .stripe button {
         font: inherit;
         font-weight: 600;
@@ -921,10 +976,10 @@
         <div class="jira">
           <table>
             <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked Issues</th></tr>
-            <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
+            <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td></td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
             <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td style="color:#2684ff">⌄</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
-            <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td></tr>
-            <tr><td><a href="#">WEB-128</a></td><td><a href="#">Audit log misses bulk edits</a></td><td><span class="type bug">B</span></td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>Tomás Vidal</td><td>Lucía Paz</td><td style="color:#e5493a">⌃</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td></td></tr>
+            <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td></td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td></tr>
+            <tr><td><a href="#">WEB-128</a></td><td><a href="#">Audit log misses bulk edits</a></td><td><span class="type bug">B</span></td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>Tomás Vidal</td><td></td><td>Lucía Paz</td><td style="color:#e5493a">⌃</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td></td></tr>
           </table>
           <div class="foot">4 issues <a href="#">⟳ Refresh</a></div>
         </div>
@@ -943,15 +998,25 @@
       <div class="frame">
         <div class="stripe">
           <table>
-            <tr><th><span class="cb"></span></th><th>Amount</th><th></th><th></th><th>Description</th><th>Customer</th><th>Date</th><th></th></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$42.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td>Pro plan, monthly</td><td>ana@example.com</td><td class="faint">Dec 4, 2026, 10:12 AM</td><td class="dots">⋯</td></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$9.00</td><td class="cur">USD</td><td><span class="badge fail">Failed ✕</span></td><td>Starter plan</td><td>tom@example.com</td><td class="faint">Dec 4, 2026, 9:40 AM</td><td class="dots">⋯</td></tr>
-            <tr><td><span class="cb"></span></td><td class="amt">$120.00</td><td class="cur">USD</td><td><span class="badge grey">Refunded ↺</span></td><td>Team plan, annual</td><td>lucia@example.com</td><td class="faint">Dec 3, 2026, 6:05 PM</td><td class="dots">⋯</td></tr>
+            <tr><th><span class="cb"></span></th><th>Amount</th><th></th><th></th><th>Payment method</th><th>Wallet</th><th>Date</th><th>Description</th><th>Customer name</th><th>Customer email</th><th>Billing name</th><th>Billing email</th><th>ID</th><th></th></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$120.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 5, 4:12 PM</td><td>Team plan, annual</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td class="faint">pi_3QxK8sLk2Yb1A9Zc0fR2nT7e</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$42.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card mc"></span>•••• 4444</td><td class="faint">—</td><td class="faint">Dec 5, 10:03 AM</td><td>Pro plan, monthly</td><td>Ana Rojas</td><td>ana@example.com</td><td>Ana Rojas</td><td>billing@northwind.example.com</td><td class="faint">pi_3QxJ2aLk2Yb1A9Zc1hW4pQ9m</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$9.00</td><td class="cur">USD</td><td><span class="badge fail">Failed ✕</span></td><td><span class="card"></span>•••• 0341</td><td class="faint">—</td><td class="faint">Dec 4, 9:40 PM</td><td>Starter plan</td><td>Tomás Vidal</td><td>tom@example.com</td><td>Tomás Vidal</td><td>tom@example.com</td><td class="faint">pi_3QxH7dLk2Yb1A9Zc0bN8sK1v</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$64.00</td><td class="cur">USD</td><td><span class="badge grey">Refunded ↺</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 4, 6:05 PM</td><td>Pro plan, 2 seats</td><td>Lucía Paz</td><td>lucia@example.com</td><td>Contoso Ltd</td><td>ap@contoso.example.com</td><td class="faint">pi_3QxG1fLk2Yb1A9Zc2mT6rD3x</td><td class="dots">⋯</td></tr>
+            <tr><td><span class="cb"></span></td><td class="amt">$250.00</td><td class="cur">USD</td><td><span class="badge grey">Incomplete ◷</span></td><td><span class="card"></span>•••• 3155</td><td class="faint">—</td><td class="faint">Dec 3, 11:48 AM</td><td>Enterprise onboarding, 12 seats and setup fee</td><td>Diego Ramírez</td><td>diego@example.com</td><td>Diego Ramírez</td><td>diego@example.com</td><td class="faint">pi_3QxF5gLk2Yb1A9Zc1aV0wE8y</td><td class="dots">⋯</td></tr>
           </table>
-          <div class="foot"><span>Viewing 1–3 of 844 results</span><span><button>Previous</button> <button>Next</button></span></div>
+          <div class="plist" role="list">
+            <div class="pfilter">All ▾</div>
+            <div class="prow" role="listitem"><div class="l1"><span class="amt">$120.00</span><span class="cur">USD</span><span class="badge ok">Succeeded ✓</span><span class="dots">⋯</span></div><div class="l2">Jenny Rosen | Team plan, annual</div></div>
+            <div class="prow" role="listitem"><div class="l1"><span class="amt">$42.00</span><span class="cur">USD</span><span class="badge ok">Succeeded ✓</span><span class="dots">⋯</span></div><div class="l2">Ana Rojas | Pro plan, monthly</div></div>
+            <div class="prow" role="listitem"><div class="l1"><span class="amt">$9.00</span><span class="cur">USD</span><span class="badge fail">Failed ✕</span><span class="dots">⋯</span></div><div class="l2">Tomás Vidal | Starter plan</div></div>
+            <div class="prow" role="listitem"><div class="l1"><span class="amt">$64.00</span><span class="cur">USD</span><span class="badge grey">Refunded ↺</span><span class="dots">⋯</span></div><div class="l2">Lucía Paz | Pro plan, 2 seats</div></div>
+            <div class="prow" role="listitem"><div class="l1"><span class="amt">$250.00</span><span class="cur">USD</span><span class="badge grey">Incomplete ◷</span><span class="dots">⋯</span></div><div class="l2">Diego Ramírez | Enterprise onboarding, 12 seats and setup fee</div></div>
+          </div>
+          <div class="foot"><span>Viewing 1–5 of 844 results</span><span><button>Previous</button> <button>Next</button></span></div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Stripe's dashboard, checked against a screenshot of the Payments list. A new sandbox account's default columns are wider still: Amount, Status, Payment method, Wallet, Date, Description, Customer name, Customer email, Billing name, Billing email, ID.</p>
+      <p class="recreation">Recreation in the style of Stripe's dashboard, checked against a screenshot of the Payments list and a sandbox account. Above phone width it's the sandbox's default 14 columns (checkbox, Amount, currency, Status, Payment method, Wallet, Date, Description, Customer name, Customer email, Billing name, Billing email, ID, ⋯), scrolling sideways; at phone width it switches to Stripe's own stacked list.</p>
       <ul class="notes">
         <li><b>Narrow:</b> horizontal scroll. Columns can be edited, but every row still pays for the rare ones.</li>
         <li><b>Refactor idea:</b> customer and description / card ••4242 · date / amount on the right, status badge; decline reason only on failed rows.</li>
@@ -1029,13 +1094,13 @@
     </section>
 
                 <section>
-      <div class="head"><h2>Shopify admin orders<span class="tag">11 columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>Shopify admin orders<span class="tag">13 columns · scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="shopify">
           <div class="card">
             <div class="tabs"><span><b>All</b> Unfulfilled Unpaid Open Archived +</span><span>⌕ ☰ &nbsp;▥ &nbsp;⇅</span></div>
             <table>
-              <tr><th><span class="cb"></span></th><th>Order</th><th>Date</th><th>Customer</th><th>Channel</th><th class="right">Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th></tr>
+              <tr><th><span class="cb"></span></th><th>Order</th><th>Date</th><th>Customer</th><th>Fulfill by</th><th>Channel</th><th class="right">Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1042</td><td>Dec 4 at 10:12 am</td><td>Ana Rojas</td><td>Online Store</td><td class="right">$86.00</td><td><span class="b fill">Paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>3 items</td><td></td><td>Standard</td><td></td></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1041</td><td>Dec 3 at 6:40 pm</td><td>Tomás Vidal</td><td>Online Store</td><td class="right">$124.50</td><td><span class="b orange">Partially paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>2 items</td><td></td><td>Shipping</td><td></td></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1040</td><td>Dec 3 at 9:05 am</td><td>Lucía Paz</td><td>Point of Sale</td><td class="right">$24.50</td><td><span class="b fill">Paid</span></td><td><span class="b fill">Fulfilled</span></td><td>1 item</td><td></td><td>Pickup</td><td>vip</td></tr>
@@ -1043,12 +1108,12 @@
           </div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Shopify's admin, checked against a screenshot of the Orders list.</p>
+      <p class="recreation">Recreation in the style of Shopify's admin, checked against the Orders list in a dev store.</p>
       <ul class="notes">
         <li><b>Narrow:</b> scrolls in the classic admin; Shopify's newer table component can already switch to a list on narrow screens.</li>
         <li><b>Use in the post:</b> better as proof the idea works (each column declares its place in the list row) than as a refactor.</li>
         <li class="phone"><b>On a phone:</b> The Shopify app has a native Orders list (long-press for bulk actions); its layout isn't documented. The admin is supported in phone browsers. Shopify's table component for apps inside the admin always becomes a list on phones, with each column saying where it goes: primary, secondary, kicker, inline or labeled. <a class="src" href="https://shopify.dev/docs/api/app-home/polaris-web-components/layout-and-structure/table">source</a></li>
-        <li class="phone"><b>Phone browser:</b> Supported and responsive (Safari for iOS and Chrome for Android are listed; navigation moves into a ≡ menu), <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> but nothing found on how the Orders list itself renders.</li>
+        <li class="phone"><b>Phone browser, tested in a dev store:</b> Supported (Safari for iOS and Chrome for Android are listed). <a class="src" href="https://help.shopify.com/en/manual/shopify-admin/supported-browsers">source</a> The page around the table is responsive: at 606px the sidebar becomes a bottom bar and the header buttons fold into ⋯. The Orders table isn't: it keeps all 13 default columns (checkbox, Order, Date, Customer, Fulfill by, Channel, Total, Payment status, Fulfillment status, Items, Delivery status, Delivery method, Tags), about 1290px wide, scrolling sideways with Order pinned. It scrolls even in a 1295px window.</li>
       </ul>
     </section>
 
