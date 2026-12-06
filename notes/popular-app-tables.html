@@ -479,9 +479,10 @@
       }
       .sf .top {
         display: flex;
+        flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 24px;
+        gap: 8px 24px;
       }
       .sf .top + .top { margin-top: 8px; }
       .sf .title { font-size: 18px; font-weight: 700; }
@@ -547,6 +548,23 @@
         padding: 7px 10px;
         border-bottom: 1px solid #e5e5e5;
         white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      /* Tested in a Trailhead Playground: the list never scrolls sideways.
+         It's a fixed 100%-wide table, so values truncate with "…" when wide,
+         and wrap mid-word when the window gets narrow. */
+      .frame:has(> .sf) { container-type: inline-size; }
+      .frame > .sf { width: auto; }
+      .sf table { width: 100%; table-layout: fixed; }
+      .sf th { max-width: none; }
+      .sf th.no { width: 1.6rem; }
+      .sf th.no:last-child { width: 2.2rem; }
+      @container (max-width: 40rem) {
+        .sf td { white-space: normal; word-break: break-all; }
+        .sf .bar { white-space: normal; }
+        .sf .top, .sf .btns { flex-wrap: wrap; gap: 8px; }
+        .sf .title { word-break: break-all; }
       }
       .sf a {
         color: #0176d3;
@@ -1092,23 +1110,24 @@
     </section>
 
             <section>
-      <div class="head"><h2>Salesforce opportunities (list view)<span class="tag">7+ columns · truncates, then scrolls</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>Salesforce opportunities (list view)<span class="tag">6 columns · truncates, then wraps mid-word</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="sf">
           <div class="bar">
-            <div class="top"><span class="title"><span class="crumb">Opportunities</span>All Opportunities ▾ <span class="pin">📌</span></span><span class="btns"><button>New</button><button>Import</button><button>Printable View</button><button>Assign Label</button></span></div>
-            <div class="top"><span class="meta">2 items • Sorted by Opportunity Name • Updated a few seconds ago</span><span class="btns"><span class="search">⌕ Search this list...</span><button>⚙ ▾</button><button>▦ ▾</button><button>⟳</button><button>✎</button><button>⏷</button></span></div>
+            <div class="top"><span class="title"><span class="crumb">Opportunities</span>All Opportunities ▾ <span class="pin">📌</span></span><span class="btns"><button>New</button><button>Printable View</button><button>Assign Label</button></span></div>
+            <div class="top"><span class="meta">31 items • Sorted by Opportunity Name • Updated a few seconds ago</span><span class="btns"><span class="search">⌕ Search this list...</span><button>⚙ ▾</button><button>▦ ▾</button><button>⟳</button><button>✎</button><button>⏷</button></span></div>
           </div>
           <table>
             <tr><th class="no"></th><th class="no"><span class="cb"></span></th><th>Opportunity Name ↑</th><th>Account Name</th><th class="right">Amount</th><th>Close Date</th><th>Stage</th><th>Opportunity Owner Alias</th><th class="no"></th></tr>
-            <tr><td class="rn">1</td><td><span class="cb"></span></td><td><a href="#">Annual renewal 2027</a></td><td><a href="#">Northwind Traders</a></td><td class="right">$48,000.00</td><td>1/15/2027</td><td>Negotiation/Review</td><td>arojas</td><td><span class="menu">▾</span></td></tr>
-            <tr><td class="rn">2</td><td><span class="cb"></span></td><td><a href="#">Expansion, EU team</a></td><td><a href="#">Contoso Ltd</a></td><td class="right">$12,500.00</td><td>2/28/2027</td><td>Proposal/Price Quote</td><td>tvidal</td><td><span class="menu">▾</span></td></tr>
+            <tr><td class="rn">1</td><td><span class="cb"></span></td><td><a href="#">Burlington Textiles Weaving Plant Generator</a></td><td><a href="#">Burlington Textiles Corp of America</a></td><td class="right">$235,000.00</td><td>14/11/2026</td><td>Closed Won</td><td><a href="#">CFras</a></td><td><span class="menu">▾</span></td></tr>
+            <tr><td class="rn">2</td><td><span class="cb"></span></td><td><a href="#">Dickenson Mobile Generators</a></td><td><a href="#">Dickenson plc</a></td><td class="right">$15,000.00</td><td>14/11/2026</td><td>Qualification</td><td><a href="#">CFras</a></td><td><span class="menu">▾</span></td></tr>
+            <tr><td class="rn">3</td><td><span class="cb"></span></td><td><a href="#">Express Logistics Portable Truck Generators</a></td><td><a href="#">Express Logistics and Transport</a></td><td class="right">$80,000.00</td><td>14/11/2026</td><td>Value Proposition</td><td><a href="#">CFras</a></td><td><span class="menu">▾</span></td></tr>
           </table>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Salesforce Lightning list views, checked against a screenshot from Salesforce Help: headers truncate with "…" before the table starts to scroll.</p>
+      <p class="recreation">Recreation in the style of Salesforce Lightning list views, checked against All Opportunities in a Trailhead Playground (its sample data): the table always fits the window, so values truncate with "…" when wide and wrap mid-word when narrow.</p>
       <ul class="notes">
-        <li><b>Narrow:</b> column headers truncate first ("Billing St…", "Accou…"), then the table scrolls; opening the Filters panel squeezes it further. The datatable isn't supported on mobile, where the app uses a separate compact layout.</li>
+        <li><b>Narrow, tested in a Trailhead Playground:</b> it never scrolls sideways. At 1161px it already cuts values ("$235…", "14-11-2…") and headers ("Amo…", "Opp…"). At 606px headers shrink to "S…" and "Cl…", Stage values to "C…", and the other cells wrap mid-word ("$23 / 5.00 / 0", "Burling / ton / Textile / s Corp"); the page title breaks too ("Opportuniti / es"). Opening the Filters panel squeezes it further.</li>
         <li><b>Refactor idea:</b> name / account · owner · closes Jan 15 / amount on the right, stage as a badge.</li>
         <li class="phone"><b>On a phone:</b> Lightning isn't available in phone browsers at all; phones get the Salesforce app, where a list view is rows of records (fields from the compact layout, up to four) with no inline editing or mass actions. <a class="src" href="https://help.salesforce.com/s/articleView?id=sf.limits_mobile_sf1_data.htm&type=5">source</a> Salesforce's own datatable component "was never designed for mobile use".</li>
         <li class="phone"><b>Phone browser:</b> Blocked: the old "Salesforce mobile web" was retired in Summer '20, and a phone browser now gets a page pushing the app, or a blocking message; only users who also have Classic can get into Classic, which Salesforce calls unsupported. <a class="src" href="https://help.salesforce.com/s/articleView?id=000380219">source</a></li>
