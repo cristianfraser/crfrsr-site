@@ -930,12 +930,21 @@
     width: auto;
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
-    padding-bottom: 0.3rem;
+    padding-bottom: 0;
+    overflow: clip; /* rounds the bands' corners; not a scroll box */
+  }
+  .jall .extra section {
+    padding-bottom: 0.5rem;
   }
   .jall .extra section + section {
-    margin: 0.4rem -0.75rem 0;
-    padding: 0 0.75rem;
+    margin: 0 -0.75rem;
+    padding-inline: 0.75rem;
     border-top: 1px solid var(--border);
+  }
+  /* Alternating bands too: every other group a shade darker, its name with it. */
+  .jall .extra section:nth-child(even),
+  .jall .extra section:nth-child(even) h4 {
+    background: color-mix(in srgb, var(--card), var(--fg) 5%);
   }
 }
 /* Very narrow: every group takes the full width and splits its own fields into
