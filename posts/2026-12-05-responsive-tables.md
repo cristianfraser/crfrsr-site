@@ -68,10 +68,10 @@ Use the buttons, or drag the frame's corner.
     <table class="classic">
       <thead><tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked issues</th></tr></thead>
       <tbody>
-        <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 3, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td><span class="prio high">⌃</span></td><td><span class="lozenge blue">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
-        <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 9, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td><span class="prio low">⌄</span></td><td><span class="lozenge green">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
-        <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 4, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td><span class="prio high">⌃</span></td><td><span class="lozenge">In review</span></td><td>Unresolved</td><td></td></tr>
-        <tr><td><a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="type task">T</span></td><td>Oct 20, 2026</td><td>Nov 18, 2026</td><td>Unassigned</td><td>Lucía Paz</td><td><span class="prio low">⌄</span></td><td><span class="lozenge">Done</span></td><td>Done</td><td></td></tr>
+        <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 3, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td><span class="prio high" title="High priority" role="img"></span></td><td><span class="lozenge blue">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
+        <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 9, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td><span class="prio low" title="Low priority" role="img"></span></td><td><span class="lozenge green">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
+        <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 4, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td><span class="prio high" title="High priority" role="img"></span></td><td><span class="lozenge">In review</span></td><td>Unresolved</td><td></td></tr>
+        <tr><td><a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="type task">T</span></td><td>Oct 20, 2026</td><td>Nov 18, 2026</td><td>Unassigned</td><td>Lucía Paz</td><td><span class="prio low" title="Low priority" role="img"></span></td><td><span class="lozenge">Done</span></td><td>Done</td><td></td></tr>
       </tbody>
     </table>
   </div>
@@ -86,28 +86,28 @@ The refactor keeps the rows, decides what each one is about, and orders the rest
     <ul class="jira">
       <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Dates</span><span></span></li>
       <li>
-        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority">⌃</span><span class="lozenge blue">In progress</span></span></span>
+        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge blue">In progress</span></span></span>
         <a class="summary" href="#">Let users move between workspaces</a>
         <span class="meta"><span class="who"><span class="avatar">AR</span>Ana Rojas</span><span class="dates"><span class="created" title="Created Nov 11, 2026"><span class="label">created </span>Nov 11</span><span class="updated" title="Updated"><span class="label">updated </span>2d ago</span></span></span>
         <button class="more" type="button" aria-expanded="false" aria-controls="x-web-142" aria-label="More about WEB-142"><span aria-hidden="true">⌄</span></button>
         <div class="extra" id="x-web-142" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Created</dt><dd>Nov 11, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></dd></div></dl></div>
       </li>
       <li>
-        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-139</span><span class="status"><span class="prio low" title="Low priority">⌄</span><span class="lozenge green">To do</span></span></span>
+        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-139</span><span class="status"><span class="prio low" title="Low priority" role="img"></span><span class="lozenge green">To do</span></span></span>
         <a class="summary" href="#">Detect unused attachments</a>
         <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Nov 9, 2026"><span class="label">created </span>Nov 9</span><span class="updated" title="Updated"><span class="label">updated </span>5d ago</span></span></span>
         <button class="more" type="button" aria-expanded="false" aria-controls="x-web-139" aria-label="More about WEB-139"><span aria-hidden="true">⌄</span></button>
         <div class="extra" id="x-web-139" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Created</dt><dd>Nov 9, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>Low</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><a href="#">OPS-5</a></dd></div></dl></div>
       </li>
       <li>
-        <span class="issue"><span class="key"><span class="type bug" title="Bug">B</span> WEB-131</span><span class="status"><span class="prio high" title="High priority">⌃</span><span class="lozenge">In review</span></span></span>
+        <span class="issue"><span class="key"><span class="type bug" title="Bug">B</span> WEB-131</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge">In review</span></span></span>
         <a class="summary" href="#">Export fails for reports over 10 MB</a>
         <span class="meta"><span class="who"><span class="avatar">LP</span>Lucía Paz</span><span class="dates"><span class="created" title="Created Oct 28, 2026"><span class="label">created </span>Oct 28</span><span class="updated" title="Updated"><span class="label">updated </span>1d ago</span></span></span>
         <button class="more" type="button" aria-expanded="false" aria-controls="x-web-131" aria-label="More about WEB-131"><span aria-hidden="true">⌄</span></button>
         <div class="extra" id="x-web-131" hidden><dl><div><dt>Reporter</dt><dd>Ana Rojas</dd></div><div><dt>Created</dt><dd>Oct 28, 2026</dd></div><div><dt>Type</dt><dd>Bug</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><span class="muted">None</span></dd></div></dl></div>
       </li>
       <li>
-        <span class="issue"><span class="key"><span class="type task" title="Task">T</span> WEB-127</span><span class="status"><span class="prio low" title="Low priority">⌄</span><span class="lozenge">Done</span></span></span>
+        <span class="issue"><span class="key"><span class="type task" title="Task">T</span> WEB-127</span><span class="status"><span class="prio low" title="Low priority" role="img"></span><span class="lozenge">Done</span></span></span>
         <a class="summary" href="#">Hide "last updated by" on public pages</a>
         <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Oct 20, 2026"><span class="label">created </span>Oct 20</span><span class="updated" title="Updated"><span class="label">updated </span>17d ago</span></span></span>
         <button class="more" type="button" aria-expanded="false" aria-controls="x-web-127" aria-label="More about WEB-127"><span aria-hidden="true">⌄</span></button>
