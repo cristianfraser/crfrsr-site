@@ -342,21 +342,45 @@ A few go further:
 
 <script>
   // Width presets for the demo frames (dragging the corner works on desktop too).
+  // "Before" tables (a plain <table>) start at tablet width, where they no longer fit.
   for (const demo of document.querySelectorAll(".demo")) {
     const frame = demo.querySelector(".demo-frame");
     const bar = demo.querySelector(".demo-widths");
     const presets = [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]];
+    const start = frame.querySelector(":scope > table") ? "34rem" : "100%";
+    frame.style.width = start;
     for (const [label, width] of presets) {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
-      b.setAttribute("aria-pressed", String(width === "100%"));
+      b.setAttribute("aria-pressed", String(width === start));
       b.addEventListener("click", () => {
         frame.style.width = width;
         for (const o of bar.children) o.setAttribute("aria-pressed", String(o === b));
       });
       bar.append(b);
     }
+  }
+  // A bouncing "Scroll →" on frames that scroll sideways, until the reader scrolls one.
+  for (const frame of document.querySelectorAll(".demo-frame")) {
+    if (!frame.querySelector(":scope > table")) continue;
+    const nudge = document.createElement("span");
+    nudge.className = "scroll-nudge";
+    nudge.setAttribute("aria-hidden", "true");
+    nudge.textContent = "Scroll →";
+    frame.append(nudge);
+    let scrolled = false;
+    const update = () => {
+      nudge.hidden = scrolled || frame.scrollWidth <= frame.clientWidth + 1;
+    };
+    frame.addEventListener("scroll", () => {
+      if (frame.scrollLeft > 4) {
+        scrolled = true;
+        update();
+      }
+    }, { passive: true });
+    new ResizeObserver(update).observe(frame);
+    update();
   }
   // ⋯ opens the panel with the fields left out of the list.
   for (const btn of document.querySelectorAll(".expand")) {

@@ -53,6 +53,40 @@
   font-size: 0.85rem;
   line-height: 1.4;
 }
+/* Bouncing hint on "before" tables that scroll sideways; gone once scrolled. */
+.demo-frame {
+  position: relative;
+}
+.scroll-nudge {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  translate: 0 -50%;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+  animation: nudge 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+}
+.scroll-nudge[hidden] {
+  display: none;
+}
+@keyframes nudge {
+  0%, 55%, 100% { transform: translateX(0); }
+  20% { transform: translateX(7px); }
+  35% { transform: translateX(-2px); }
+  45% { transform: translateX(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-nudge {
+    animation: none;
+  }
+}
 .demo figcaption {
   margin-top: 0.45rem;
   font-size: 0.78rem;

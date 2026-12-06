@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Popular app tables — before</title>
+    <!-- Working notes for the responsive-tables post: the column layouts of
+         well-known app tables, recreated with invented data and generic styling.
+         Not part of the site (see .eleventyignore). -->
+    <style>
+      :root {
+        color-scheme: light dark;
+        --fg: #0f172a;
+        --muted: #475569;
+        --border: #cbd5e1;
+        --card: #f8fafc;
+        --accent: #2563eb;
+        --ok: #15803d;
+        --ok-bg: #dcfce7;
+        --bad: #b91c1c;
+        --bad-bg: #fee2e2;
+        --warn: #a16207;
+        --warn-bg: #fef3c7;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --fg: #e2e8f0;
+          --muted: #94a3b8;
+          --border: #334155;
+          --card: #1e293b;
+          --accent: #60a5fa;
+          --ok: #86efac;
+          --ok-bg: #14532d;
+          --bad: #fca5a5;
+          --bad-bg: #7f1d1d;
+          --warn: #fde68a;
+          --warn-bg: #713f12;
+        }
+      }
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        line-height: 1.5;
+        max-width: 64rem;
+        margin: 0 auto;
+        padding: 3rem 1.25rem;
+        color: var(--fg);
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin: 0 0 0.3rem;
+      }
+      .intro {
+        color: var(--muted);
+        margin: 0 0 2rem;
+        max-width: 44rem;
+      }
+      section {
+        margin: 0 0 2.5rem;
+      }
+      .head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.4rem 1rem;
+        margin-bottom: 0.5rem;
+      }
+      h2 {
+        font-size: 1.05rem;
+        margin: 0;
+      }
+      .tag {
+        font-size: 0.75rem;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.05rem 0.55rem;
+        margin-left: 0.5rem;
+        font-weight: 400;
+      }
+      .widths {
+        display: flex;
+        gap: 0.3rem;
+      }
+      .widths button {
+        font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--muted);
+        background: none;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0.1rem 0.55rem;
+        cursor: pointer;
+      }
+      .widths button[aria-pressed="true"] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .frame {
+        position: relative;
+        width: 34rem;
+        max-width: 100%;
+        min-width: 15rem;
+        resize: horizontal;
+        overflow: auto;
+        box-sizing: border-box;
+        border: 1px solid var(--border);
+        border-radius: 0.6rem;
+        padding: 0.6rem 0.8rem;
+        font-size: 0.82rem;
+      }
+      table {
+        border-collapse: collapse;
+        width: 100%;
+      }
+      th {
+        text-align: left;
+        font-weight: 600;
+        color: var(--muted);
+        padding: 0.3rem 0.7rem 0.45rem 0;
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+        vertical-align: bottom;
+      }
+      td {
+        padding: 0.45rem 0.7rem 0.45rem 0;
+        border-bottom: 1px solid var(--border);
+        vertical-align: top;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      .mono {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.78rem;
+      }
+      .sub {
+        display: block;
+        color: var(--muted);
+        font-size: 0.75rem;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .pill {
+        display: inline-block;
+        font-size: 0.7rem;
+        font-weight: 600;
+        border-radius: 0.3rem;
+        padding: 0.05rem 0.4rem;
+        white-space: nowrap;
+        color: var(--ok);
+        background: var(--ok-bg);
+      }
+      .pill.bad {
+        color: var(--bad);
+        background: var(--bad-bg);
+      }
+      .pill.warn {
+        color: var(--warn);
+        background: var(--warn-bg);
+      }
+      .pill.grey {
+        color: var(--muted);
+        background: var(--card);
+        border: 1px solid var(--border);
+      }
+      .notes {
+        margin: 0.5rem 0 0;
+        padding-left: 1.1rem;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+      .notes b {
+        color: var(--fg);
+        font-weight: 600;
+      }
+      .nudge {
+        position: absolute;
+        top: 50%;
+        right: 0.75rem;
+        translate: 0 -50%;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        background: var(--accent);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        pointer-events: none;
+        box-shadow: 0 2px 8px rgb(0 0 0 / 0.18);
+        animation: nudge 1.4s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
+      }
+      .nudge[hidden] {
+        display: none;
+      }
+      @keyframes nudge {
+        0%, 55%, 100% { transform: translateX(0); }
+        20% { transform: translateX(7px); }
+        35% { transform: translateX(-2px); }
+        45% { transform: translateX(3px); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .nudge {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Popular app tables: before</h1>
+    <p class="intro">
+      The column layouts of well-known app tables, one column per field, to pick candidates
+      for the responsive-tables post. Data is invented and styling is generic. Each frame
+      starts at tablet width (34rem); use the buttons or drag the corner.
+    </p>
+
+    <section>
+      <div class="head"><h2>Jira issues (and the Jira macro in Confluence)<span class="tag">11 columns · squeezes or scrolls</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked issues</th></tr>
+          <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td>Story</td><td>Nov 11, 2026</td><td>Dec 3, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td>High</td><td><span class="pill grey">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
+          <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td>Story</td><td>Nov 9, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td>Low</td><td><span class="pill">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
+          <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td>Bug</td><td>Oct 28, 2026</td><td>Dec 4, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td>High</td><td><span class="pill grey">In review</span></td><td>Unresolved</td><td></td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> squeezes every column; user fields with a minimum width force a sideways scroll instead. Atlassian has open reports of both.</li>
+        <li><b>Status:</b> already refactored in the post.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Stripe payments<span class="tag">9 columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Amount</th><th></th><th>Status</th><th>Payment method</th><th>Description</th><th>Customer</th><th>Date</th><th>Refunded date</th><th>Decline reason</th></tr>
+          <tr><td class="mono">$42.00</td><td class="muted">USD</td><td><span class="pill">Succeeded</span></td><td>Visa •••• 4242</td><td>Pro plan, monthly</td><td>ana@example.com</td><td>Dec 4, 10:12</td><td class="muted">—</td><td class="muted">—</td></tr>
+          <tr><td class="mono">$9.00</td><td class="muted">USD</td><td><span class="pill bad">Failed</span></td><td>MC •••• 5100</td><td>Starter plan</td><td>tom@example.com</td><td>Dec 4, 09:40</td><td class="muted">—</td><td>Insufficient funds</td></tr>
+          <tr><td class="mono">$120.00</td><td class="muted">USD</td><td><span class="pill grey">Refunded</span></td><td>Visa •••• 1881</td><td>Team plan, annual</td><td>lucia@example.com</td><td>Dec 3, 18:05</td><td>Dec 4</td><td class="muted">—</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> horizontal scroll. Columns can be edited, but every row still pays for the rare ones.</li>
+        <li><b>Refactor idea:</b> customer and description / card ••4242 · date / amount on the right, status badge; decline reason only on failed rows.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>AWS EC2 instances<span class="tag">15 columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Name</th><th>Instance ID</th><th>Instance state</th><th>Instance type</th><th>Status check</th><th>Alarm status</th><th>Availability zone</th><th>Public IPv4 DNS</th><th>Public IPv4</th><th>Elastic IP</th><th>Monitoring</th><th>Security group</th><th>Key name</th><th>Launch time</th></tr>
+          <tr><td>api-prod-1</td><td class="mono">i-0a1b2c3d4e5f60718</td><td><span class="pill">Running</span></td><td>t3.medium</td><td>2/2 passed</td><td class="muted">—</td><td>us-east-1a</td><td class="mono">ec2-54-12-8-20.compute-1…</td><td class="mono">54.12.8.20</td><td class="muted">—</td><td>disabled</td><td>web-sg</td><td>deploy</td><td>2026/11/02 09:14</td></tr>
+          <tr><td>worker-2</td><td class="mono">i-09f8e7d6c5b4a3921</td><td><span class="pill warn">Stopping</span></td><td>c6g.large</td><td class="muted">—</td><td>1 in alarm</td><td>us-east-1b</td><td class="muted">—</td><td class="muted">—</td><td class="muted">—</td><td>enabled</td><td>worker-sg</td><td>deploy</td><td>2026/10/18 16:40</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> horizontal scroll; a settings gear hides columns, wraps lines or pins the first column.</li>
+        <li><b>Refactor idea:</b> name with a state dot / <span class="mono">t3.medium · us-east-1a · i-0a1b… · 54.12.8.20</span> / status checks and age on the right; alarm badge only when in alarm.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Kubernetes pods<span class="tag">9 columns · overflows</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table class="mono">
+          <tr><th>NAME</th><th>READY</th><th>STATUS</th><th>RESTARTS</th><th>AGE</th><th>IP</th><th>NODE</th><th>NOMINATED NODE</th><th>READINESS GATES</th></tr>
+          <tr><td>api-7d9f8c6b5-x2kqp</td><td>2/2</td><td>Running</td><td>0</td><td>4h</td><td>10.2.4.17</td><td>node-3</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+          <tr><td>worker-5c4b8d9f7-mz8lt</td><td>0/1</td><td><span class="pill bad">CrashLoopBackOff</span></td><td>7 (2m ago)</td><td>2h</td><td>10.2.1.9</td><td>node-1</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+          <tr><td>cron-cleanup-29012-4hq7d</td><td>0/1</td><td>Completed</td><td>0</td><td>35m</td><td>10.2.2.44</td><td>node-2</td><td>&lt;none&gt;</td><td>&lt;none&gt;</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> <span class="mono">kubectl get pods -o wide</span> wraps in the terminal; dashboards scroll. Long generated names eat the width.</li>
+        <li><b>Refactor idea:</b> name with the hash suffix muted / node · IP · age / READY 2/2 on the right; red status badge and ↻ restarts only when not normal.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Spotify desktop track list<span class="tag">6 columns · hides</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>#</th><th>Title</th><th>Album</th><th>Date added</th><th></th><th>⏱</th></tr>
+          <tr><td class="muted">1</td><td>Night drive<span class="sub">Some artist</span></td><td>Coastlines</td><td>3 days ago</td><td class="muted">♡</td><td class="mono">3:41</td></tr>
+          <tr><td class="muted">2</td><td>Low tide<span class="sub">Another band</span></td><td>Harbor lights</td><td>Nov 2, 2026</td><td class="muted">♡</td><td class="mono">4:05</td></tr>
+          <tr><td class="muted">3</td><td>Paper boats<span class="sub">Some artist, A guest</span></td><td>Coastlines</td><td>Oct 21, 2026</td><td class="muted">♡</td><td class="mono">2:58</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> Date added disappears first, then Album. The data is gone, though you can still sort by it.</li>
+        <li><b>Refactor idea:</b> keep the title line; line 2 becomes <i>artist · album · added 3d ago</i>; duration on the right.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Salesforce opportunities (list view)<span class="tag">6+ columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Opportunity name</th><th>Account name</th><th>Amount</th><th>Close date</th><th>Stage</th><th>Opportunity owner alias</th></tr>
+          <tr><td><a href="#">Annual renewal 2027</a></td><td><a href="#">Northwind Traders</a></td><td class="mono">$48,000.00</td><td>1/15/2027</td><td>Negotiation/Review</td><td>arojas</td></tr>
+          <tr><td><a href="#">Expansion, EU team</a></td><td><a href="#">Contoso Ltd</a></td><td class="mono">$12,500.00</td><td>2/28/2027</td><td>Proposal/Price Quote</td><td>tvidal</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> scrolls on desktop; the datatable isn't supported on mobile, where the app uses a separate compact layout.</li>
+        <li><b>Refactor idea:</b> name / account · owner · closes Jan 15 / amount on the right, stage as a badge.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Notion / Airtable table view<span class="tag">user-defined · scrolls</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Name</th><th>Status</th><th>Owner</th><th>Due</th><th>Priority</th><th>Tags</th><th>Estimate</th><th>Created</th></tr>
+          <tr><td>Write launch post</td><td><span class="pill warn">In progress</span></td><td>Ana R.</td><td>Dec 12</td><td>High</td><td>marketing, blog</td><td>3 pts</td><td>Nov 28</td></tr>
+          <tr><td>Fix signup email</td><td><span class="pill">Done</span></td><td>Lucía P.</td><td>Dec 2</td><td>Medium</td><td>bug</td><td>1 pt</td><td>Nov 30</td></tr>
+          <tr><td>Plan Q1 roadmap</td><td><span class="pill grey">Not started</span></td><td>Tomás V.</td><td>Jan 9</td><td>Low</td><td>planning</td><td>5 pts</td><td>Dec 1</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> a horizontal scrollbar under the table; the usual advice is full-width pages or hiding properties.</li>
+        <li><b>Refactor idea:</b> title / first few properties as small <i>label: value</i> chips / date on the right, picked by width instead of by switching to List view.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>GitHub file browser<span class="tag">3 columns · hides</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Name</th><th>Last commit message</th><th>Last commit date</th></tr>
+          <tr><td><a href="#">src</a></td><td class="muted">Rows re-stack under a container query</td><td class="muted">2 days ago</td></tr>
+          <tr><td><a href="#">posts</a></td><td class="muted">Responsive tables post: before tables for the examples</td><td class="muted">yesterday</td></tr>
+          <tr><td><a href="#">README.md</a></td><td class="muted">Document the build and the Pages settings</td><td class="muted">last week</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> the commit message column is hidden entirely.</li>
+        <li><b>Refactor idea:</b> commit message as a muted line 2 under the file name, date on the right. Small and simple.</li>
+      </ul>
+    </section>
+
+    <section>
+      <div class="head"><h2>Shopify admin orders<span class="tag">11 columns · scrolls</span></h2><span class="widths"></span></div>
+      <div class="frame">
+        <table>
+          <tr><th>Order</th><th>Date</th><th>Customer</th><th>Channel</th><th>Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th></tr>
+          <tr><td><a href="#">#1042</a></td><td>Dec 4 at 10:12</td><td>Ana Rojas</td><td>Online store</td><td class="mono">$86.00</td><td><span class="pill">Paid</span></td><td><span class="pill warn">Unfulfilled</span></td><td>3 items</td><td class="muted">—</td><td>Standard</td><td class="muted">—</td></tr>
+          <tr><td><a href="#">#1041</a></td><td>Dec 3 at 18:40</td><td>Tomás Vidal</td><td>Point of Sale</td><td class="mono">$24.50</td><td><span class="pill">Paid</span></td><td><span class="pill">Fulfilled</span></td><td>1 item</td><td class="muted">—</td><td>Pickup</td><td>vip</td></tr>
+        </table>
+      </div>
+      <ul class="notes">
+        <li><b>Narrow:</b> scrolls in the classic admin; Shopify's newer table component can already switch to a list on narrow screens.</li>
+        <li><b>Use in the post:</b> better as proof the idea works (each column declares its place in the list row) than as a refactor.</li>
+      </ul>
+    </section>
+
+    <script>
+      for (const section of document.querySelectorAll("section")) {
+        const frame = section.querySelector(".frame");
+        const bar = section.querySelector(".widths");
+        for (const [label, width] of [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]]) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.textContent = label;
+          b.setAttribute("aria-pressed", String(width === "34rem"));
+          b.addEventListener("click", () => {
+            frame.style.width = width;
+            for (const o of bar.children) o.setAttribute("aria-pressed", String(o === b));
+          });
+          bar.append(b);
+        }
+        const nudge = document.createElement("span");
+        nudge.className = "nudge";
+        nudge.setAttribute("aria-hidden", "true");
+        nudge.textContent = "Scroll →";
+        frame.append(nudge);
+        let scrolled = false;
+        const update = () => (nudge.hidden = scrolled || frame.scrollWidth <= frame.clientWidth + 1);
+        frame.addEventListener("scroll", () => {
+          if (frame.scrollLeft > 4) {
+            scrolled = true;
+            update();
+          }
+        }, { passive: true });
+        new ResizeObserver(update).observe(frame);
+        update();
+      }
+    </script>
+  </body>
+</html>
