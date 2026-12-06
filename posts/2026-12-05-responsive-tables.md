@@ -581,18 +581,19 @@ and each layout has to be rechecked at every width whenever the data changes. Mo
 teams have better things to spend that on, and a table that scrolls still mostly
 works.
 
-LLM-assisted coding changes the cost side. The examples in this post were built that
-way, and the split was clear:
+LLM-assisted coding changes the cost side, and mostly where it was highest:
 
-- **The decisions stayed mine.** What a Jira row is about, which nine fields stay in
-  the card, that Resolution mostly repeats Status, that Updated keeps a column and
-  Created doesn't. No model picked those.
-- **The legwork didn't.** Recreating each "before" at its real column count, laying
-  out 46 Jira fields in seven groups, and checking `scrollWidth` against
-  `clientWidth` at every width after each change was the fast part.
-- **Upkeep gets cheaper too.** When a list gains a field, the question is where it
-  goes in the row. Once that's answered, rewriting the grid areas and rechecking
-  every width is exactly the kind of work that's now cheap to delegate.
+- **The decisions are still yours.** What a row is about, which fields stay in it,
+  what goes behind ⋯. In the Jira example: Updated keeps a column and Created moves
+  under the summary; Resolution goes behind ⋯, since it mostly repeats Status.
+  No model should pick those for you.
+- **The layout work gets cheap.** Once the hierarchy is decided, the grid areas for
+  each width, and the grouped layout for when someone turns on all 46 Jira fields,
+  are quick to write and easy to review.
+- **So does the upkeep.** When a list gains a field, the question is where it goes in
+  the row. Once that's answered, updating the layouts and checking that `scrollWidth`
+  equals `clientWidth` at every width is work you can hand off, and run on every
+  change.
 
 So "columns, because they're cheap" doesn't hold the way it used to. A table that
 reads well on a phone, in a side panel and on a wide monitor is now mostly a design
