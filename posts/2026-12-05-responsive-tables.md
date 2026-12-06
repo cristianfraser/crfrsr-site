@@ -495,20 +495,24 @@ Other tables in nw-tracker went the same way:
 There's no `<table>` in the "after" versions. It's a list, and three CSS features do the work.
 
 **Subgrid** keeps columns aligned down the list while rows fit on one line. The list
-defines the columns, and each row borrows them:
+defines the columns, and each row borrows them. Here's the Jira list from the top of
+the post, trimmed:
 
 ```css
-.pl {
+.jira {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
+  /* issue | summary | assignee | updated | ⋯ */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content 2.75rem;
 }
-.pl li {
+.jira li {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
-  grid-template-areas: "name month ytd cum";
+  grid-template-areas:
+    "issue summary who updated more"
+    "issue created who updated more";
 }
-.pl .meta { display: contents; } /* month + ytd sit in their own columns */
+.jira .meta { display: contents; } /* assignee and dates sit in their own columns */
 ```
 
 **Container queries** decide when to re-stack, based on the width of the list's
@@ -516,13 +520,17 @@ container, not the window's. That's what makes it work in a side panel or an
 embedded macro:
 
 ```css
-.frame { container: pl / inline-size; }
+.frame { container: demo / inline-size; }
 
-@container pl (max-width: 34rem) {
-  .pl { grid-template-columns: minmax(0, 1fr) max-content; }
-  .pl .head { display: none; }
-  .pl li { grid-template-areas: "name cum" "meta meta"; }
-  .pl .meta { grid-area: meta; display: flex; justify-content: space-between; }
+@container demo (max-width: 40rem) {
+  .jira { grid-template-columns: max-content minmax(0, 1fr) 1.6rem; }
+  .jira .head { display: none; }
+  .jira li {
+    grid-template-areas:
+      "issue summary more"
+      "issue meta    more";
+  }
+  .jira .meta { grid-area: meta; display: flex; gap: 0.75rem; }
 }
 ```
 
@@ -532,8 +540,8 @@ stays the same.
 
 Some details that took a while to find:
 
-- **Pick breakpoints per list, not per site.** A list with long account names breaks
-  sooner than one with short ones. I measure the narrowest width where the one-line
+- **Pick breakpoints per list, not per site.** A list with long names breaks sooner
+  than one with short ones. I measure the narrowest width where the one-line
   version fits (in both languages), add 10%, and round up to a rem.
 - **Figures:** monospace or `tabular-nums`, right-aligned, `nowrap`. Names may
   wrap (`overflow-wrap: anywhere`); numbers never do.
