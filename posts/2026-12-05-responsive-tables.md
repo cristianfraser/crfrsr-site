@@ -56,7 +56,72 @@ While the container is wide, the same rows line up under a header and look like 
 table. When it narrows, each row re-stacks into its hierarchy. Same markup, no
 second "mobile" rendering.
 
-## Example: a Jira issues table
+The smallest version of the idea: five columns from a Jira issues list, then the same
+four issues as rows. Use the buttons, or drag the frame's corner.
+
+<figure class="demo mini" data-app="1200">
+  <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame jira-look">
+    <table class="classic">
+      <thead><tr><th>Key</th><th>Summary</th><th>Status</th><th>Assignee</th><th>Updated</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="lozenge blue">In progress</span></td><td>Ana Rojas</td><td>Dec 3, 2026</td></tr>
+        <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="lozenge">To do</span></td><td>Unassigned</td><td>Nov 30, 2026</td></tr>
+        <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="lozenge blue">In review</span></td><td>Lucía Paz</td><td>Dec 4, 2026</td></tr>
+        <tr><td><a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="lozenge green">Done</span></td><td>Unassigned</td><td>Nov 18, 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Five columns of equal weight. Narrow, the summary wraps to a word per line, or the table scrolls.</figcaption>
+</figure>
+
+<figure class="demo mini" data-app="1200">
+  <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <ul class="jira">
+      <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Updated</span><span></span></li>
+      <li>
+        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge blue">In progress</span></span></span>
+        <a class="summary" href="#">Let users move between workspaces</a>
+        <span class="meta"><span class="who"><span class="avatar">AR</span>Ana Rojas</span><span class="dates"><span class="created" title="Created Nov 11, 2026"><span class="label">created </span>Nov 11</span><span class="updated" title="Updated"><span class="label">updated </span>2d ago</span></span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="m-web-142" aria-label="More about WEB-142"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
+        <div class="extra" id="m-web-142" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Due date</dt><dd>Dec 12, 2026</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Created</dt><dd>Nov 11, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>High</dd></div></dl></div>
+      </li>
+      <li>
+        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-139</span><span class="status"><span class="prio low" title="Low priority" role="img"></span><span class="lozenge">To do</span></span></span>
+        <a class="summary" href="#">Detect unused attachments</a>
+        <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Nov 9, 2026"><span class="label">created </span>Nov 9</span><span class="updated" title="Updated"><span class="label">updated </span>5d ago</span></span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="m-web-139" aria-label="More about WEB-139"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
+        <div class="extra" id="m-web-139" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Due date</dt><dd><span class="muted">None</span></dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Created</dt><dd>Nov 9, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>Low</dd></div></dl></div>
+      </li>
+      <li>
+        <span class="issue"><span class="key"><span class="type bug" title="Bug">B</span> WEB-131</span><span class="status"><span class="prio high" title="High priority" role="img"></span><span class="lozenge blue">In review</span></span></span>
+        <a class="summary" href="#">Export fails for reports over 10 MB</a>
+        <span class="meta"><span class="who"><span class="avatar">LP</span>Lucía Paz</span><span class="dates"><span class="created" title="Created Oct 28, 2026"><span class="label">created </span>Oct 28</span><span class="updated" title="Updated"><span class="label">updated </span>1d ago</span></span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="m-web-131" aria-label="More about WEB-131"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
+        <div class="extra" id="m-web-131" hidden><dl><div><dt>Reporter</dt><dd>Ana Rojas</dd></div><div><dt>Due date</dt><dd>Dec 8, 2026</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Created</dt><dd>Oct 28, 2026</dd></div><div><dt>Type</dt><dd>Bug</dd></div><div><dt>Priority</dt><dd>High</dd></div></dl></div>
+      </li>
+      <li>
+        <span class="issue"><span class="key"><span class="type task" title="Task">T</span> WEB-127</span><span class="status"><span class="prio low" title="Low priority" role="img"></span><span class="lozenge green">Done</span></span></span>
+        <a class="summary" href="#">Hide &quot;last updated by&quot; on public pages</a>
+        <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Oct 20, 2026"><span class="label">created </span>Oct 20</span><span class="updated" title="Updated"><span class="label">updated </span>17d ago</span></span></span>
+        <button class="expand" type="button" aria-expanded="false" aria-controls="m-web-127" aria-label="More about WEB-127"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><circle cx="3" cy="8" r="1.5"/><circle cx="8" cy="8" r="1.5"/><circle cx="13" cy="8" r="1.5"/></svg></button>
+        <div class="extra" id="m-web-127" hidden><dl><div><dt>Reporter</dt><dd>Lucía Paz</dd></div><div><dt>Due date</dt><dd><span class="muted">None</span></dd></div><div><dt>Resolution</dt><dd>Done</dd></div><div><dt>Created</dt><dd>Oct 20, 2026</dd></div><div><dt>Type</dt><dd>Task</dd></div><div><dt>Priority</dt><dd>Low</dd></div></dl></div>
+      </li>
+    </ul>
+  </div>
+  <figcaption>Status goes under the key, the created date under the summary, and ⋯ holds what you only need for one issue. Narrow, each row re-stacks; nothing scrolls.</figcaption>
+</figure>
+
+## Examples
+
+Five real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs.
+
+<div class="examples">
+
+<section class="example" id="ex-jira" data-tab="Jira">
+
+### Jira: issues list
 
 Here's the issues table from Jira, the kind that also gets embedded in a Confluence
 page or a ticket's description. That's a narrow container even on a wide monitor.
@@ -238,7 +303,7 @@ What went, and why:
   a list. They go behind ⋯, in a panel under the row, so they're one click away
   without costing every row a column. (Resolution mostly repeats Status anyway.)
 
-### Edge case: every column turned on
+#### Edge case: every column turned on
 
 Jira lets you pick your own columns: a brand-new site offers 46, and real sites add
 custom fields on top. Even the default 12 make an 1840px table in Jira's own list
@@ -263,12 +328,14 @@ whole group for the next, so you never see half a column or line up 46 headers. 
 open row stays pinned to the top while you read through its groups. Below tablet width the pages go: the
 card is the row, and ⋯ holds the groups.
 
-## Example: recruiting tables
+</section>
+
+<section class="example" id="ex-greenhouse" data-tab="Greenhouse">
+
+### Greenhouse: all jobs
 
 Recruiting software is full of tables like this, and they're used all day, often in a
 pane next to something else. Two examples, from Greenhouse and Workday.
-
-### Greenhouse: all jobs
 
 The jobs list gives eight columns to a job title, two text fields that are cut off
 with "…" even on a wide screen, and three small numbers:
@@ -305,6 +372,10 @@ after the candidate count, and the template label sits next to the title:
   </div>
   <figcaption>Wide: muted req number and job over department · office, then Candidates (new ones as a pill after the count) and Days open. Narrow: candidates stay on the right of line 1; days open, labelled, joins line 2.</figcaption>
 </figure>
+
+</section>
+
+<section class="example" id="ex-workday" data-tab="Workday">
 
 ### Workday: candidates in a side pane
 
@@ -350,7 +421,9 @@ stays at every width:
 - **Resume / CV Text** and **No show** are empty for almost everyone. They go
   behind ⋯ with the CV link.
 
-## Examples from nw-tracker
+</section>
+
+<section class="example" id="ex-expenses" data-tab="Expense lines">
 
 ### Expense lines: two lines at every width
 
@@ -397,6 +470,10 @@ The columns didn't disappear. They merged into the row:
 - actions and the note editor moved behind a `⋯` that opens a panel under the row;
 - statement close was dropped. It's on the statement, not the line.
 
+</section>
+
+<section class="example" id="ex-pl" data-tab="P/L per account">
+
 ### P/L per account: a table while it fits
 
 This was a plain four-column table: account, this month, year to date, cumulative.
@@ -433,7 +510,7 @@ number that matters most on line 1, and the other two figures, now labelled, on 
   <figcaption>Wide: aligned columns under a header. Narrow: account and cumulative on line 1; month and YTD, labelled, on line 2.</figcaption>
 </figure>
 
-Other tables in the app went the same way:
+Other tables in nw-tracker went the same way:
 
 - **Monthly performance** had nine columns (month, closing balance, contributions,
   P/L, % month, P/L YTD, accumulated…). Now it has no column labels at all: flows get
@@ -447,6 +524,10 @@ Other tables in the app went the same way:
 - **Mortgage payments** once had 41 columns, a spreadsheet pasted into a page. Each
   pair of currency columns became one cell (UF on top, pesos muted underneath), and
   the diagnostic columns went. Nine were left.
+
+</section>
+
+</div>
 
 ## How it's built
 
@@ -554,6 +635,41 @@ A few go further:
 - Break on the container, not the window.
 
 <script>
+  // Examples as tabs: one example at a time, Jira first. Without JS they're all shown
+  // in order. #ex-greenhouse etc. open a tab directly.
+  for (const box of document.querySelectorAll(".examples")) {
+    const panels = [...box.querySelectorAll(":scope > .example")];
+    const list = Object.assign(document.createElement("div"), { className: "ex-tabs" });
+    list.setAttribute("role", "tablist");
+    list.setAttribute("aria-label", "Examples");
+    const tabs = panels.map((panel, i) => {
+      const t = document.createElement("button");
+      t.type = "button";
+      t.id = `${panel.id}-tab`;
+      t.textContent = panel.dataset.tab;
+      t.setAttribute("role", "tab");
+      t.setAttribute("aria-controls", panel.id);
+      panel.setAttribute("role", "tabpanel");
+      panel.setAttribute("aria-labelledby", t.id);
+      panel.tabIndex = 0;
+      t.addEventListener("click", () => select(i, true));
+      t.addEventListener("keydown", (e) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+        if (step) { select((i + step + panels.length) % panels.length, true); tabs[(i + step + panels.length) % panels.length].focus(); }
+      });
+      list.append(t);
+      return t;
+    });
+    const select = (n, push) => {
+      panels.forEach((p, i) => { p.hidden = i !== n; });
+      tabs.forEach((t, i) => { t.setAttribute("aria-selected", String(i === n)); t.tabIndex = i === n ? 0 : -1; });
+      if (push) history.replaceState(null, "", n ? `#${panels[n].id}` : location.pathname);
+    };
+    box.prepend(list);
+    box.classList.add("tabbed");
+    const fromHash = panels.findIndex((p) => `#${p.id}` === location.hash);
+    select(Math.max(fromHash, 0), false);
+  }
   // Width presets for the demo frames (dragging the corner works on desktop too).
   // "Before" tables (a plain <table>) start at tablet width, where they no longer fit.
   for (const demo of document.querySelectorAll(".demo")) {

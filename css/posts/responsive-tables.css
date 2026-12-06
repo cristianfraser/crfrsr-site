@@ -1712,3 +1712,38 @@
     display: inline;
   }
 }
+
+/* The examples, one at a time behind tabs (built by the script). */
+.ex-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 1.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.ex-tabs button {
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+.ex-tabs button:hover {
+  color: var(--fg);
+}
+.ex-tabs button[aria-selected="true"] {
+  color: var(--fg);
+  font-weight: 650;
+  border-bottom-color: var(--accent, currentColor);
+}
+.examples .example:focus-visible {
+  outline: 2px solid var(--accent, currentColor);
+  outline-offset: 4px;
+}
+.examples.tabbed .example > h3:first-child {
+  margin-top: 0;
+}
