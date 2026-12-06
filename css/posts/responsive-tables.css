@@ -1114,9 +1114,9 @@
   margin: 0;
   padding: 0;
   display: grid;
-  /* #req job (over department · office) | count | (+N new) | days open.
-     Count and "new" get their own columns so the counts line up. */
-  grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
+  /* #req | job (over department · office) | count | +N new | days open.
+     The req, the count and "new" get their own columns so titles and counts line up. */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content;
   column-gap: 1.25rem;
 }
 .jobs li {
@@ -1124,8 +1124,8 @@
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
   grid-template-areas:
-    "job   cands cands open"
-    "where cands cands open";
+    "req   job   cands cands open"
+    "where where cands cands open";
   align-items: baseline;
   row-gap: 0.15rem;
   padding: 0.5rem 0;
@@ -1140,8 +1140,11 @@
 .jobs .head span:not(:first-child) {
   text-align: right;
 }
-.jobs .head span:nth-child(2) {
+.jobs .head span {
   grid-column: span 2;
+}
+.jobs .head span:last-child {
+  grid-column: span 1;
 }
 .jobs .job {
   grid-area: job;
@@ -1152,6 +1155,8 @@
   font-weight: 600;
 }
 .jobs .req {
+  grid-area: req;
+  margin-right: -0.75rem; /* leaves 0.5rem of the column gap: close to its title */
   color: var(--muted);
   font-weight: 400;
   font-variant-numeric: tabular-nums;
@@ -1196,7 +1201,7 @@
 }
 @container demo (max-width: 34rem) {
   .jobs {
-    grid-template-columns: minmax(0, 1fr) max-content max-content;
+    grid-template-columns: max-content minmax(0, 1fr) max-content max-content;
     column-gap: 0.75rem;
   }
   .jobs .head {
@@ -1204,8 +1209,8 @@
   }
   .jobs li {
     grid-template-areas:
-      "job   cands cands"
-      "where open  open";
+      "req   job   cands cands"
+      "where where open  open";
   }
   .jobs .open {
     font-size: 0.78rem;
@@ -1213,13 +1218,16 @@
   .jobs .open .label {
     display: inline;
   }
+  .jobs .req {
+    margin-right: -0.25rem;
+  }
 }
 @container demo (max-width: 24rem) {
   .jobs li {
     grid-template-areas:
-      "job   cands cands"
-      "where where where"
-      "open  open  open";
+      "req   job   cands cands"
+      "where where where where"
+      "open  open  open  open";
   }
   .jobs .open {
     text-align: left;

@@ -250,9 +250,9 @@ after the candidate count, and the template label sits next to the title:
   <div class="demo-frame">
     <ul class="jobs">
       <li class="head" aria-hidden="true"><span>Job</span><span>Candidates</span><span>Open</span></li>
-      <li><span class="job"><span class="req">#14</span><a href="#">Staff Frontend Engineer</a><span class="tmpl">Template</span></span><span class="where">Engineering and Platform · Distributed – Latin America</span><span class="cands num">9<span class="new">+2 new</span><span class="label"> candidates</span></span><span class="open num">18<span class="label">d open</span></span></li>
-      <li><span class="job"><span class="req">#5</span><a href="#">Senior Product Designer</a></span><span class="where">Design · Santiago, Buenos Aires, Remote</span><span class="cands num">6<span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
-      <li><span class="job"><span class="req">#7</span><a href="#">Talent Partner</a></span><span class="where">People and Talent · Remote</span><span class="cands num">7<span class="new">+1 new</span><span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
+      <li><span class="req">#14</span><span class="job"><a href="#">Staff Frontend Engineer</a><span class="tmpl">Template</span></span><span class="where">Engineering and Platform · Distributed – Latin America</span><span class="cands num">9<span class="new">+2 new</span><span class="label"> candidates</span></span><span class="open num">18<span class="label">d open</span></span></li>
+      <li><span class="req">#5</span><span class="job"><a href="#">Senior Product Designer</a></span><span class="where">Design · Santiago, Buenos Aires, Remote</span><span class="cands num">6<span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
+      <li><span class="req">#7</span><span class="job"><a href="#">Talent Partner</a></span><span class="where">People and Talent · Remote</span><span class="cands num">7<span class="new">+1 new</span><span class="label"> candidates</span></span><span class="open num">48<span class="label">d open</span></span></li>
     </ul>
   </div>
   <figcaption>Wide: muted req number and job over department · office, then Candidates (new ones as a pill after the count) and Days open. Narrow: candidates stay on the right of line 1; days open, labelled, joins line 2.</figcaption>
