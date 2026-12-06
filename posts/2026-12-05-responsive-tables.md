@@ -562,17 +562,28 @@ A few go further:
     const presets = [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]];
     const start = frame.querySelector(":scope > table") ? "34rem" : "100%";
     frame.style.width = start;
-    for (const [label, width] of presets) {
+    const buttons = presets.map(([label, width]) => {
       const b = document.createElement("button");
       b.type = "button";
       b.textContent = label;
       b.setAttribute("aria-pressed", String(width === start));
-      b.addEventListener("click", () => {
-        frame.style.width = width;
-        for (const o of bar.children) o.setAttribute("aria-pressed", String(o === b));
-      });
+      b.addEventListener("click", () => { frame.style.width = width; });
       bar.append(b);
-    }
+      return b;
+    });
+    // The buttons follow the frame's width, dragged or not: a width that matches a
+    // preset (within 1px) presses it; any other presses none and shows the size.
+    const now = Object.assign(document.createElement("span"), { className: "now" });
+    bar.append(now);
+    const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
+    new ResizeObserver(() => {
+      const w = frame.offsetWidth;
+      const targets = [frame.parentElement.clientWidth, 34 * rem(), 22 * rem()];
+      let pressed = -1;
+      targets.forEach((t, i) => { if (pressed < 0 && Math.abs(w - t) <= 1) pressed = i; });
+      buttons.forEach((b, i) => b.setAttribute("aria-pressed", String(i === pressed)));
+      now.textContent = pressed < 0 ? `${w}px` : "";
+    }).observe(frame);
   }
   // A bouncing "Scroll →" on frames that scroll sideways, until the reader scrolls one.
   for (const frame of document.querySelectorAll(".demo-frame")) {

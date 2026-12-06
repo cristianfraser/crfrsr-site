@@ -34,6 +34,16 @@
   padding: 0.1rem 0.55rem;
   cursor: pointer;
 }
+/* A dragged width that matches no preset: shown instead of a pressed button. */
+.demo-widths .now {
+  align-self: center;
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+}
+.demo-widths .now:empty {
+  display: none;
+}
 .demo-widths button[aria-pressed="true"] {
   color: var(--accent);
   border-color: var(--accent);
@@ -498,7 +508,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.3rem;
-  margin-right: auto;
 }
 .demo-cols button {
   display: inline-flex;
