@@ -899,15 +899,45 @@
     width: auto;
   }
 }
-/* Very narrow: each label over its value. */
+/* Very narrow: every group takes the full width and splits its own fields into
+   two columns, each label over its value. */
 @container demo (max-width: 24rem) {
-  .jall .extra dl {
+  .jall .extra {
     grid-template-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .jall .extra dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 1rem;
     row-gap: 0;
+  }
+  .jall .extra dl > .span {
+    grid-column: 1 / -1;
+  }
+  /* The issue's own numbers on the left, Σ with sub-tasks on the right. */
+  .jall .extra section.time dl {
+    grid-template-rows: repeat(5, auto);
+    grid-auto-flow: column;
+  }
+  .jall .extra dl > div {
+    display: block;
   }
   .jall .extra dd {
     margin-bottom: 0.3rem;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
+  }
+  .jall .extra dd a {
+    white-space: nowrap;
+  }
+}
+/* Too narrow for two: one column again. */
+@container demo (max-width: 18rem) {
+  .jall .extra dl {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jall .extra section.time dl {
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
 }
 
