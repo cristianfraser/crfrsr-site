@@ -113,6 +113,14 @@
         width: fit-content;
         min-width: 100%;
       }
+      /* Full: the app's own content width in a 1440px window (minus its
+         sidebar, if it has one), breaking out of the page column, centred. */
+      .frame.full {
+        --w: min(var(--app-w, 1200px), calc(100vw - 2.5rem));
+        width: var(--w);
+        max-width: none;
+        margin-left: calc((100% - var(--w)) / 2);
+      }
       .frame table {
         border-collapse: collapse;
         width: 100%;
@@ -214,8 +222,35 @@
       .jira .inprogress { background: #cce0ff; color: #0055cc; }
       .jira .todo { background: #dcfff1; color: #216e4e; } /* green in the reference screenshot */
       .jira .open { background: #dfe1e6; color: #44546f; }
-      .jira .foot { padding: 10px 0 2px; color: #626f86; font-size: 13px; }
-      .jira .foot a { margin-left: 8px; }
+      /* Jira Cloud's list view: checkbox and Work stay put while the rest scrolls. */
+      .frame:has(> .jira) { container-type: inline-size; }
+      .jira td { white-space: nowrap; }
+      .jira .pin { position: sticky; z-index: 1; background: #fff; }
+      .jira .cbc { left: 0; width: 16px; min-width: 16px; padding-right: 4px; }
+      .jira .work {
+        left: 20px;
+        box-shadow: inset -1px 0 0 #dfe1e6;
+        max-width: min(22rem, calc(100cqw - 7rem));
+      }
+      .jira .wk { display: block; overflow: hidden; text-overflow: ellipsis; }
+      /* Cloud's columns have fixed widths (about 1840px for the default 12), so it scrolls even at 1200px. */
+      .jira th:not(.pin, .acts, .cfg) { min-width: 10rem; }
+      .jira .work { width: 22rem; }
+      .jira .wk .sum { color: #172b4d; }
+      .jira th.work { padding-left: 0; }
+      .jira td.work, .jira th.work, .jira .work + td, .jira .work + th { padding-right: 12px; }
+      .jira .work + td, .jira .work + th { padding-left: 12px; }
+      .jira .cb {
+        display: inline-block; width: 12px; height: 12px;
+        border: 1.5px solid #8590a2; border-radius: 3px; vertical-align: -2px;
+      }
+      .jira .who { display: inline-flex; align-items: center; gap: 6px; }
+      .jira .av {
+        display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%;
+        background: #6e5dc6; color: #fff; font: 700 8px system-ui, sans-serif;
+      }
+      .jira .av.un { background: #dfe1e6; }
+      .jira .acts, .jira .cfg { color: #626f86; width: 24px; text-align: center; }
       .jira .done { background: #dcfff1; color: #216e4e; }
 
       /* ---- Stripe dashboard ---- */
@@ -640,6 +675,13 @@
       .shopify .order {
         font-weight: 600;
       }
+      /* The dev store's 13 default columns came to about 1290px, so it scrolls even at 1200px. */
+      .shopify table { min-width: 1290px; }
+      /* Checkbox and Order stay pinned while the table scrolls. */
+      .shopify tr > :nth-child(-n + 2) { position: sticky; z-index: 1; background: #fff; }
+      .shopify tr > th:nth-child(-n + 2) { background: #f7f7f7; }
+      .shopify tr > :first-child { left: 0; width: 20px; }
+      .shopify tr > :nth-child(2) { left: 40px; box-shadow: inset -1px 0 0 #ebebeb; }
       .shopify .right {
         text-align: right;
       }
@@ -1039,27 +1081,26 @@
       The column layouts of well-known app tables, one column per field, to pick candidates
       for the responsive-tables post. Each is a recreation with invented data that
       approximates the app's look (density, headers, badges, colours) with system fonts and
-      no logos. Frames start at tablet width (34rem); use the buttons or drag the corner. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
+      no logos. Frames start at "Full": the app's own content width in a 1440px window (1200px where it has a sidebar, 1440px for top-nav apps, less for Workday's side pane), as far as your window allows. Use the buttons or drag the corner. Where the app has a column picker, "Default columns" shows what a new account sees and "All columns" turns on everything the picker offers; both are the "before". Each section ends with "On a phone" (the vendor's own app, from docs and app store screenshots) and "Phone browser" (the web app in a phone browser: tested where a public page exists, otherwise from vendor docs and user reports; most of these need a login, so the evidence is thin).
     </p>
 
     <section data-all="46">
-      <div class="head"><h2>Jira issues (and the Jira macro in Confluence)<span class="tag">11 of 46 columns · squeezes or scrolls</span></h2><span class="widths"></span></div>
+      <div class="head"><h2>Jira Cloud issues list<span class="tag">11 of 46 fields · scrolls, Work pinned</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="jira">
           <div class="tscroll"><table>
-            <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked Issues</th><th class="x">Affects versions</th><th class="x">Components</th><th class="x">Creator</th><th class="x">Description</th><th class="x">Due date</th><th class="x">Environment</th><th class="x">Fix versions</th><th class="x">Images</th><th class="x">Labels</th><th class="x">Last Viewed</th><th class="x">Original estimate</th><th class="x">Parent</th><th class="x">Progress</th><th class="x">Project</th><th class="x">Remaining Estimate</th><th class="x">Resolved</th><th class="x">Security Level</th><th class="x">Status category</th><th class="x">Status category changed</th><th class="x">Sub-tasks</th><th class="x">Time Spent</th><th class="x">Votes</th><th class="x">Watchers</th><th class="x">Work Ratio</th><th class="x">Σ Original Estimate</th><th class="x">Σ Progress</th><th class="x">Σ Remaining Estimate</th><th class="x">Σ Time Spent</th><th class="x">Agent Sessions</th><th class="x">Development</th><th class="x">Flagged</th><th class="x">Issue color</th><th class="x">Rank</th><th class="x">Start date</th><th class="x">Team</th></tr>
-            <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td><td class="x">2.4</td><td class="x">Web</td><td class="x">Tomás Vidal</td><td class="x">Users in several workspaces…</td><td class="x">Dec 12, 2026</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">workspaces</td><td class="x">Today 9:14</td><td class="x">3d</td><td class="x">WEB-100</td><td class="x">40%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">In progress</td><td class="x">Dec 01, 2026</td><td class="x">WEB-143, WEB-144</td><td class="x">1d</td><td class="x">4</td><td class="x">3</td><td class="x">33%</td><td class="x">5d</td><td class="x">30%</td><td class="x">3d 4h</td><td class="x">1d 4h</td><td class="x">—</td><td class="x">2 branches</td><td class="x">—</td><td class="x">purple</td><td class="x">0|i0001b:</td><td class="x">Nov 20, 2026</td><td class="x">Web core</td></tr>
-            <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td style="color:#2684ff">⌄</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td><td class="x">—</td><td class="x">Search</td><td class="x">Ana Rojas</td><td class="x">Flag files no page links to…</td><td class="x">—</td><td class="x">—</td><td class="x">2.6</td><td class="x">—</td><td class="x">storage</td><td class="x">Yesterday</td><td class="x">2d</td><td class="x">—</td><td class="x">0%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Nov 09, 2026</td><td class="x">—</td><td class="x">0m</td><td class="x">1</td><td class="x">1</td><td class="x">0%</td><td class="x">2d</td><td class="x">0%</td><td class="x">2d</td><td class="x">0m</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001c:</td><td class="x">—</td><td class="x">Platform</td></tr>
-            <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td><td class="x">2.3</td><td class="x">Reports</td><td class="x">Lucía Paz</td><td class="x">CSV export stops at 10 MB…</td><td class="x">Dec 08, 2026</td><td class="x">Chrome 141, macOS</td><td class="x">2.4.1</td><td class="x">1</td><td class="x">export, p1</td><td class="x">Today 8:02</td><td class="x">1d</td><td class="x">—</td><td class="x">100%</td><td class="x">Web</td><td class="x">0m</td><td class="x">Dec 04, 2026</td><td class="x">Internal</td><td class="x">Done</td><td class="x">Dec 04, 2026</td><td class="x">—</td><td class="x">1d</td><td class="x">9</td><td class="x">6</td><td class="x">100%</td><td class="x">1d</td><td class="x">100%</td><td class="x">0m</td><td class="x">1d</td><td class="x">—</td><td class="x">1 PR merged</td><td class="x">Impediment</td><td class="x">—</td><td class="x">0|i0001a:</td><td class="x">Nov 28, 2026</td><td class="x">Web core</td></tr>
-            <tr><td><a href="#">WEB-128</a></td><td><a href="#">Audit log misses bulk edits</a></td><td><span class="type bug">B</span></td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>Tomás Vidal</td><td>Lucía Paz</td><td style="color:#e5493a">⌃</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td></td><td class="x">—</td><td class="x">Admin</td><td class="x">Ana Rojas</td><td class="x">Bulk edits skip the audit…</td><td class="x">—</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">audit</td><td class="x">Dec 01</td><td class="x">4h</td><td class="x">WEB-90</td><td class="x">10%</td><td class="x">Web</td><td class="x">3h</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Oct 20, 2026</td><td class="x">—</td><td class="x">1h</td><td class="x">0</td><td class="x">2</td><td class="x">25%</td><td class="x">4h</td><td class="x">10%</td><td class="x">3h</td><td class="x">1h</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001d:</td><td class="x">—</td><td class="x">Platform</td></tr>
+            <tr><th class="pin cbc"><span class="cb"></span></th><th class="pin work">Work</th><th>Assignee</th><th>Reporter</th><th>Priority</th><th>Status</th><th>Resolution</th><th>Created</th><th>Updated</th><th>Due date</th><th class="x">Linked Issues</th><th class="x">Affects versions</th><th class="x">Components</th><th class="x">Creator</th><th class="x">Description</th><th class="x">Environment</th><th class="x">Fix versions</th><th class="x">Images</th><th class="x">Labels</th><th class="x">Last Viewed</th><th class="x">Original estimate</th><th class="x">Parent</th><th class="x">Progress</th><th class="x">Project</th><th class="x">Remaining Estimate</th><th class="x">Resolved</th><th class="x">Security Level</th><th class="x">Status category</th><th class="x">Status category changed</th><th class="x">Sub-tasks</th><th class="x">Time Spent</th><th class="x">Votes</th><th class="x">Watchers</th><th class="x">Work Ratio</th><th class="x">Σ Original Estimate</th><th class="x">Σ Progress</th><th class="x">Σ Remaining Estimate</th><th class="x">Σ Time Spent</th><th class="x">Agent Sessions</th><th class="x">Development</th><th class="x">Flagged</th><th class="x">Issue color</th><th class="x">Rank</th><th class="x">Start date</th><th class="x">Team</th><th class="acts"></th><th class="cfg">⊞</th></tr>
+            <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type story">S</span> <a href="#">WEB-142</a> <span class="sum">Let users move between workspaces</span></span></td><td><span class="who"><span class="av">AR</span>Ana Rojas</span></td><td><span class="who"><span class="av">TV</span>Tomás Vidal</span></td><td><span style="color:#e5493a">⌃</span> High</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Dec 12, 2026</td><td class="x"><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td><td class="x">2.4</td><td class="x">Web</td><td class="x">Tomás Vidal</td><td class="x">Users in several workspaces…</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">workspaces</td><td class="x">Today 9:14</td><td class="x">3d</td><td class="x">WEB-100</td><td class="x">40%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">In progress</td><td class="x">Dec 01, 2026</td><td class="x">WEB-143, WEB-144</td><td class="x">1d</td><td class="x">4</td><td class="x">3</td><td class="x">33%</td><td class="x">5d</td><td class="x">30%</td><td class="x">3d 4h</td><td class="x">1d 4h</td><td class="x">—</td><td class="x">2 branches</td><td class="x">—</td><td class="x">purple</td><td class="x">0|i0001b:</td><td class="x">Nov 20, 2026</td><td class="x">Web core</td><td class="acts">⋯</td><td class="cfg"></td></tr>
+            <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type story">S</span> <a href="#">WEB-139</a> <span class="sum">Detect unused attachments</span></span></td><td><span class="who"><span class="av un"></span>Unassigned</span></td><td><span class="who"><span class="av">TV</span>Tomás Vidal</span></td><td><span style="color:#2684ff">⌄</span> Low</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>—</td><td class="x"><a href="#">OPS-5</a></td><td class="x">—</td><td class="x">Search</td><td class="x">Ana Rojas</td><td class="x">Flag files no page links to…</td><td class="x">—</td><td class="x">2.6</td><td class="x">—</td><td class="x">storage</td><td class="x">Yesterday</td><td class="x">2d</td><td class="x">—</td><td class="x">0%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Nov 09, 2026</td><td class="x">—</td><td class="x">0m</td><td class="x">1</td><td class="x">1</td><td class="x">0%</td><td class="x">2d</td><td class="x">0%</td><td class="x">2d</td><td class="x">0m</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001c:</td><td class="x">—</td><td class="x">Platform</td><td class="acts">⋯</td><td class="cfg"></td></tr>
+            <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type bug">B</span> <a href="#">WEB-131</a> <span class="sum">Export fails for reports over 10 MB</span></span></td><td><span class="who"><span class="av">LP</span>Lucía Paz</span></td><td><span class="who"><span class="av">AR</span>Ana Rojas</span></td><td><span style="color:#e5493a">⌃</span> High</td><td><span class="lozenge done">Done</span></td><td>Done</td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Dec 08, 2026</td><td class="x"></td><td class="x">2.3</td><td class="x">Reports</td><td class="x">Lucía Paz</td><td class="x">CSV export stops at 10 MB…</td><td class="x">Chrome 141, macOS</td><td class="x">2.4.1</td><td class="x">1</td><td class="x">export, p1</td><td class="x">Today 8:02</td><td class="x">1d</td><td class="x">—</td><td class="x">100%</td><td class="x">Web</td><td class="x">0m</td><td class="x">Dec 04, 2026</td><td class="x">Internal</td><td class="x">Done</td><td class="x">Dec 04, 2026</td><td class="x">—</td><td class="x">1d</td><td class="x">9</td><td class="x">6</td><td class="x">100%</td><td class="x">1d</td><td class="x">100%</td><td class="x">0m</td><td class="x">1d</td><td class="x">—</td><td class="x">1 PR merged</td><td class="x">Impediment</td><td class="x">—</td><td class="x">0|i0001a:</td><td class="x">Nov 28, 2026</td><td class="x">Web core</td><td class="acts">⋯</td><td class="cfg"></td></tr>
+            <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type bug">B</span> <a href="#">WEB-128</a> <span class="sum">Audit log misses bulk edits</span></span></td><td><span class="who"><span class="av">TV</span>Tomás Vidal</span></td><td><span class="who"><span class="av">LP</span>Lucía Paz</span></td><td><span style="color:#e5493a">⌃</span> High</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>—</td><td class="x"></td><td class="x">—</td><td class="x">Admin</td><td class="x">Ana Rojas</td><td class="x">Bulk edits skip the audit…</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">audit</td><td class="x">Dec 01</td><td class="x">4h</td><td class="x">WEB-90</td><td class="x">10%</td><td class="x">Web</td><td class="x">3h</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Oct 20, 2026</td><td class="x">—</td><td class="x">1h</td><td class="x">0</td><td class="x">2</td><td class="x">25%</td><td class="x">4h</td><td class="x">10%</td><td class="x">3h</td><td class="x">1h</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001d:</td><td class="x">—</td><td class="x">Platform</td><td class="acts">⋯</td><td class="cfg"></td></tr>
           </table></div>
-          <div class="foot">4 issues <a href="#">⟳ Refresh</a></div>
         </div>
       </div>
-      <p class="recreation">Recreation in the style of Atlassian's issue tables, checked against a screenshot of the Jira issues macro.</p>
+      <p class="recreation">Recreation of Jira Cloud's list view, checked against a free Jira Cloud site: checkbox and Work (type, key, summary) stay pinned while the other columns scroll under them; Work shrinks with the window and cuts the summary short.</p>
       <ul class="notes">
-        <li><b>Columns, tested in a free Jira Cloud site:</b> the list view starts with 12 (checkbox, Work, Assignee, Reporter, Priority, Status, Resolution, Created, Updated, Due date, ⋯ and a Configure columns button). Configure columns offers 46 fields on a brand-new site (39 system fields, 7 custom), and real sites add their own custom fields on top. Every header sorts. "All columns" adds the 35 the recreation doesn't show.</li>
-        <li><b>Narrow:</b> squeezes every column; user fields with a minimum width force a sideways scroll instead. Atlassian has open reports of both.</li>
+        <li><b>Columns, tested in a free Jira Cloud site:</b> the list view starts with 12 (checkbox, Work, Assignee, Reporter, Priority, Status, Resolution, Created, Updated, Due date, ⋯ and a Configure columns button). Configure columns offers 46 fields on a brand-new site (39 system fields, 7 custom), and real sites add their own custom fields on top. Every header sorts. Work holds three fields (type, key, summary). "All columns" adds the other 35.</li>
+        <li><b>Narrow:</b> Cloud never drops or squeezes columns: it scrolls, with checkbox and Work pinned (tested down to 296px). The older Data Center issue navigator and the Confluence Jira macro squeeze every column instead, and user fields with a minimum width force a sideways scroll; Atlassian has open reports of both.</li>
         <li><b>Status:</b> already refactored in the post.</li>
         <li class="phone"><b>On a phone:</b> Jira's phone app has its own issue search, a list whose layout isn't documented. In Confluence's phone app the Jira macro is cut to three columns (Key, Summary, Status) with a "View all issues" link, ignoring the page's column setup. <a class="src" href="https://community.atlassian.com/forums/Confluence-articles/Jira-Macro-Support-on-Confluence-Mobile/ba-p/2249235">source</a> Phone browsers are supported; how the issue table renders there isn't documented.</li>
         <li class="phone"><b>Phone browser:</b> <b>Tested at 375px.</b> Atlassian's public Jira (jira.atlassian.com, the self-hosted Data Center edition, not Cloud) shows the desktop site: the page needs 990px, so the phone zooms out, and the 12-column issue table is 1430px wide inside that, so it also scrolls sideways. On Atlassian's public docs (Confluence), an embedded Jira macro (T, Key, Summary, Status, Security Level) squeezes Summary to a few letters per line and clips Status and Security Level off the right edge, with no way to scroll to them. <a class="src" href="https://confluence.atlassian.com/jirasoftware/issues-resolved-in-10-3-28-1904017509.html">page tested</a> <b>Jira Cloud, tested in a free site:</b> in a 296px-wide desktop window the page itself reflows (sidebar collapsed, header buttons folded into ⋯), but both the space's List view and the All work search keep all 12 columns (checkbox, Work, Assignee, Reporter, Priority, Status, Resolution, Created, Updated, Due date, ⋯, configure): an 1840px table scrolling sideways in a 246px box, with Work pinned and the summaries cut to a word or two. With iPhone SE emulation (375px, phone user agent) it's the same: no phone layout, the same 12 columns and 1840px table in a 325px box; the pinned Work column fills the screen and everything else is off to the right.</li>
@@ -1361,13 +1402,19 @@
         const frame = section.querySelector(".frame");
         const bar = section.querySelector(".widths");
         const sizes = [];
-        for (const [label, width] of [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]]) {
+        // Desktop content width: 1440px minus the app's sidebar (about 240px), or all of it for top-nav apps.
+        const app = frame.firstElementChild.className.split(" ")[0];
+        const appW = { term: 1440, sf: 1440, gr: 1440, wd: 1040 }[app] ?? 1200;
+        frame.style.setProperty("--app-w", `${appW}px`);
+        frame.classList.add("full");
+        for (const [label, width] of [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]]) {
           const b = document.createElement("button");
           b.type = "button";
           b.textContent = label;
-          b.setAttribute("aria-pressed", String(width === "34rem"));
+          b.setAttribute("aria-pressed", String(width === ""));
           b.addEventListener("click", () => {
             frame.style.width = width;
+            frame.classList.toggle("full", width === "");
             for (const o of sizes) o.setAttribute("aria-pressed", String(o === b));
           });
           sizes.push(b);
