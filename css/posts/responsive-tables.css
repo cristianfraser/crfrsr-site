@@ -176,6 +176,18 @@
   border-bottom: 1px solid var(--border);
   vertical-align: top;
 }
+.classic .num {
+  text-align: left;
+}
+.plain-nums td:not(:first-child),
+.plain-nums th:not(:first-child) {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.plain-nums tbody th {
+  text-align: left;
+  color: var(--fg);
+  border-bottom: 0;
+}
 .classic a,
 .demo-frame a {
   color: var(--accent);
@@ -188,16 +200,18 @@
   margin: 0;
   padding: 0;
   display: grid;
-  /* key | summary | assignee | updated | priority + status */
-  grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content;
+  /* issue (key over status) | summary | assignee | dates | expand */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content 1.6rem;
   column-gap: 1rem;
 }
 .jira li {
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
-  grid-template-areas: "key summary who updated status";
-  align-items: baseline;
+  grid-template-areas:
+    "issue summary who   dates more"
+    "extra extra   extra extra extra";
+  align-items: start;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
 }
@@ -205,49 +219,111 @@
   color: var(--muted);
   font-weight: 600;
   padding-top: 0;
+  white-space: nowrap;
 }
-.jira .meta {
-  display: contents;
+.jira .issue {
+  grid-area: issue;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
 }
-.jira .key {
-  grid-area: key;
+.jira .key,
+.jira .status {
   white-space: nowrap;
 }
 .jira .summary {
   grid-area: summary;
 }
+.jira .meta {
+  display: contents;
+}
 .jira .who {
   grid-area: who;
   white-space: nowrap;
 }
-.jira .updated {
-  grid-area: updated;
+.jira .dates {
+  grid-area: dates;
+  display: flex;
+  flex-direction: column;
   white-space: nowrap;
 }
-.jira .status {
-  grid-area: status;
-  white-space: nowrap;
-  text-align: right;
+.jira .created {
+  font-size: 0.72rem;
+  color: var(--muted);
+  opacity: 0.8;
 }
-.jira .meta .label,
-.jira .linked {
+/* Alone in its column a name needs no avatar, and the dates need no labels. */
+.jira .avatar,
+.jira .label {
   display: none;
 }
-.jira .head > span {
-  white-space: nowrap;
+.jira .more {
+  grid-area: more;
+  justify-self: end;
+  align-self: start;
+  margin-top: -0.15rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  line-height: 1;
+}
+.jira .more:hover,
+.jira .more:focus-visible {
+  border-color: var(--border);
+  color: var(--fg);
+}
+.jira .more span {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.jira .more[aria-expanded="true"] span {
+  transform: rotate(180deg);
+}
+.jira .extra {
+  grid-area: extra;
+  margin-top: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+/* Label/value pairs: as many per line as fit, no media query needed. */
+.jira .extra dl {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+.jira .extra dt {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.jira .extra dd {
+  margin: 0;
 }
 
+/* Narrow: issue column on the left, summary over assignee · dates on the right. */
 @container demo (max-width: 40rem) {
   .jira {
-    grid-template-columns: minmax(0, 1fr) max-content;
+    grid-template-columns: max-content minmax(0, 1fr) 1.6rem;
+    column-gap: 0.75rem;
   }
   .jira .head {
     display: none;
   }
   .jira li {
     grid-template-areas:
-      "summary status"
-      "meta    meta";
+      "issue summary more"
+      "issue meta    more"
+      "extra extra   extra";
     row-gap: 0.2rem;
   }
   .jira .summary {
@@ -257,20 +333,45 @@
     grid-area: meta;
     display: flex;
     flex-wrap: wrap;
+    align-items: baseline;
     column-gap: 0.75rem;
     font-size: 0.78rem;
     color: var(--muted);
   }
-  .jira .meta .label,
-  .jira .linked {
+  .jira .dates {
+    flex-direction: row;
+    gap: 0.6rem;
+  }
+  .jira .created {
+    font-size: 0.7rem;
+  }
+  /* Sharing a line now: the avatar marks where the person starts. */
+  .jira .avatar,
+  .jira .label {
+    display: inline-grid;
+  }
+  .jira .label {
     display: inline;
   }
 }
+
+/* Very narrow: key and status on one line, then summary, then the rest. */
 @container demo (max-width: 24rem) {
+  .jira {
+    grid-template-columns: minmax(0, 1fr) 1.6rem;
+  }
   .jira li {
     grid-template-areas:
+      "issue   more"
       "summary summary"
-      "meta    status";
+      "meta    meta"
+      "extra   extra";
+  }
+  .jira .issue {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 0.6rem;
   }
 }
 

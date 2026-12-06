@@ -84,41 +84,53 @@ The refactor keeps the rows, decides what each one is about, and orders the rest
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jira">
-      <li class="head" aria-hidden="true"><span>Key</span><span>Summary</span><span>Assignee</span><span>Updated</span><span style="text-align:right">Status</span></li>
+      <li class="head" aria-hidden="true"><span>Issue</span><span>Summary</span><span>Assignee</span><span>Dates</span><span></span></li>
       <li>
+        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-142</span><span class="status"><span class="prio high" title="High priority">⌃</span><span class="lozenge blue">In progress</span></span></span>
         <a class="summary" href="#">Let users move between workspaces</a>
-        <span class="meta"><span class="key"><span class="type story">S</span> WEB-142</span><span class="who"><span class="avatar">AR</span>Ana Rojas</span><span class="updated"><span class="label">updated </span>2d ago</span><span class="linked">↔ 3 linked</span></span>
-        <span class="status"><span class="prio high">⌃</span><span class="lozenge blue">In progress</span></span>
+        <span class="meta"><span class="who"><span class="avatar">AR</span>Ana Rojas</span><span class="dates"><span class="created" title="Created Nov 11, 2026"><span class="label">created </span>Nov 11</span><span class="updated" title="Updated"><span class="label">updated </span>2d ago</span></span></span>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-142" aria-label="More about WEB-142"><span aria-hidden="true">⌄</span></button>
+        <div class="extra" id="x-web-142" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Created</dt><dd>Nov 11, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></dd></div></dl></div>
       </li>
       <li>
+        <span class="issue"><span class="key"><span class="type story" title="Story">S</span> WEB-139</span><span class="status"><span class="prio low" title="Low priority">⌄</span><span class="lozenge green">To do</span></span></span>
         <a class="summary" href="#">Detect unused attachments</a>
-        <span class="meta"><span class="key"><span class="type story">S</span> WEB-139</span><span class="who"><span class="avatar none">?</span>Unassigned</span><span class="updated"><span class="label">updated </span>5d ago</span></span>
-        <span class="status"><span class="prio low">⌄</span><span class="lozenge green">To do</span></span>
+        <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Nov 9, 2026"><span class="label">created </span>Nov 9</span><span class="updated" title="Updated"><span class="label">updated </span>5d ago</span></span></span>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-139" aria-label="More about WEB-139"><span aria-hidden="true">⌄</span></button>
+        <div class="extra" id="x-web-139" hidden><dl><div><dt>Reporter</dt><dd>Tomás Vidal</dd></div><div><dt>Created</dt><dd>Nov 9, 2026</dd></div><div><dt>Type</dt><dd>Story</dd></div><div><dt>Priority</dt><dd>Low</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><a href="#">OPS-5</a></dd></div></dl></div>
       </li>
       <li>
+        <span class="issue"><span class="key"><span class="type bug" title="Bug">B</span> WEB-131</span><span class="status"><span class="prio high" title="High priority">⌃</span><span class="lozenge">In review</span></span></span>
         <a class="summary" href="#">Export fails for reports over 10 MB</a>
-        <span class="meta"><span class="key"><span class="type bug">B</span> WEB-131</span><span class="who"><span class="avatar">LP</span>Lucía Paz</span><span class="updated"><span class="label">updated </span>1d ago</span></span>
-        <span class="status"><span class="prio high">⌃</span><span class="lozenge">In review</span></span>
+        <span class="meta"><span class="who"><span class="avatar">LP</span>Lucía Paz</span><span class="dates"><span class="created" title="Created Oct 28, 2026"><span class="label">created </span>Oct 28</span><span class="updated" title="Updated"><span class="label">updated </span>1d ago</span></span></span>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-131" aria-label="More about WEB-131"><span aria-hidden="true">⌄</span></button>
+        <div class="extra" id="x-web-131" hidden><dl><div><dt>Reporter</dt><dd>Ana Rojas</dd></div><div><dt>Created</dt><dd>Oct 28, 2026</dd></div><div><dt>Type</dt><dd>Bug</dd></div><div><dt>Priority</dt><dd>High</dd></div><div><dt>Resolution</dt><dd>Unresolved</dd></div><div><dt>Linked issues</dt><dd><span class="muted">None</span></dd></div></dl></div>
       </li>
       <li>
+        <span class="issue"><span class="key"><span class="type task" title="Task">T</span> WEB-127</span><span class="status"><span class="prio low" title="Low priority">⌄</span><span class="lozenge">Done</span></span></span>
         <a class="summary" href="#">Hide "last updated by" on public pages</a>
-        <span class="meta"><span class="key"><span class="type task">T</span> WEB-127</span><span class="who"><span class="avatar none">?</span>Unassigned</span><span class="updated"><span class="label">updated </span>17d ago</span></span>
-        <span class="status"><span class="prio low">⌄</span><span class="lozenge">Done</span></span>
+        <span class="meta"><span class="who"><span class="avatar none">?</span><span class="muted">Unassigned</span></span><span class="dates"><span class="created" title="Created Oct 20, 2026"><span class="label">created </span>Oct 20</span><span class="updated" title="Updated"><span class="label">updated </span>17d ago</span></span></span>
+        <button class="more" type="button" aria-expanded="false" aria-controls="x-web-127" aria-label="More about WEB-127"><span aria-hidden="true">⌄</span></button>
+        <div class="extra" id="x-web-127" hidden><dl><div><dt>Reporter</dt><dd>Lucía Paz</dd></div><div><dt>Created</dt><dd>Oct 20, 2026</dd></div><div><dt>Type</dt><dd>Task</dd></div><div><dt>Priority</dt><dd>Low</dd></div><div><dt>Resolution</dt><dd>Done</dd></div><div><dt>Linked issues</dt><dd><span class="muted">None</span></dd></div></dl></div>
       </li>
     </ul>
   </div>
-  <figcaption>Wide: a table. Narrow: summary and status on line 1, key · assignee · updated on line 2. Very narrow: status drops to line 2.</figcaption>
+  <figcaption>Wide: a table, with status under the key and created over updated. Narrow: the issue column stays on the left, the summary takes the rest, and assignee and dates share a line (with an avatar, now that the name isn't alone). Very narrow: key and status on one line, then summary, then the rest. ⌄ opens the fields that didn't make the list.</figcaption>
 </figure>
 
 What went, and why:
 
-- **Created and Reporter** answer questions you ask about one issue, not about a
-  list. They belong on the issue page.
-- **Resolution** repeats Status ("Done" / "Unresolved").
-- **Linked issues** becomes a count ("↔ 3 linked"), shown only when there are any.
+- **Status moves under the key.** Key and status together say which issue and
+  where it is; the summary gets the width it needs.
+- **Created and Updated share one column.** Created is small and faint on top,
+  Updated, relative ("2d ago"), under it: that's the one you scan for.
 - **Type and Priority** were already icons; they attach to the key and the status
   instead of each taking a column.
-- **Dates** become relative ("2d ago"), which is what you scan for in a list anyway.
+- **Avatars appear only when they help.** Alone in an Assignee column a name needs
+  no picture; once it shares a line with the dates, the avatar marks where it starts.
+- **Reporter, Resolution and Linked issues** answer questions about one issue, not
+  about a list. They go behind ⌄, in a panel under the row, so they're one click away
+  without costing every row a column. (Resolution mostly repeats Status anyway.)
 
 ## Examples from nw-tracker
 
@@ -126,10 +138,28 @@ What went, and why:
 
 The card-expenses list started as an eleven-column table: select, origin, statement
 close, purchase date, merchant, amount, installment, category, group, notes, actions.
+Here it is, as it was:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>Before: eleven columns</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <table class="classic">
+      <thead><tr><th></th><th>Origin</th><th>Statement close</th><th>Purchase date</th><th>Merchant</th><th>Amount CLP</th><th>Installment</th><th>Category</th><th>Group</th><th>Notes</th><th>Actions</th></tr></thead>
+      <tbody>
+        <tr><td><input type="checkbox" aria-label="Select" /></td><td>Credit card</td><td>Dec 25, 2026</td><td>Dec 4, 2026</td><td>Corner Café</td><td class="num">$18.400</td><td></td><td>Food</td><td>Variable</td><td>team breakfast</td><td><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select" /></td><td>Credit card</td><td>Dec 25, 2026</td><td>Dec 3, 2026</td><td>Airline tickets (US$412,00)</td><td class="num">$389.600</td><td>2/6</td><td>Travel</td><td>Variable</td><td>holidays</td><td><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select" /></td><td>Debit</td><td></td><td>Dec 2, 2026</td><td>Supermarket</td><td class="num">$64.990</td><td></td><td>Home</td><td>Fixed</td><td></td><td><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></td></tr>
+        <tr><td><input type="checkbox" aria-label="Select" /></td><td>Credit card</td><td>Dec 25, 2026</td><td>Dec 1, 2026</td><td>Music streaming (US$11,99)</td><td class="num">$11.350</td><td></td><td>Subscriptions</td><td>Fixed</td><td></td><td><a href="#">Edit</a> · <a href="#">Split</a> · <a href="#">Delete</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Every field gets a column, so every row pays for fields most rows leave empty: installment, notes, statement close.</figcaption>
+</figure>
+
 Now every row is two lines, at every width:
 
 <figure class="demo">
-  <div class="demo-bar"><strong>Expense lines</strong><span class="demo-widths"></span></div>
+  <div class="demo-bar"><strong>After: expense lines</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="expenses">
       <li><span class="origin"><span class="src card">CC</span></span><span class="date">Dec 4</span><span class="pills"><span class="pill">Food</span></span><span class="vendor">Corner Café<span class="note">team breakfast</span></span><span class="amount num">$18.400</span></li>
@@ -153,10 +183,26 @@ The columns didn't disappear. They merged into the row:
 
 This was a plain four-column table: account, this month, year to date, cumulative.
 It's still a table when there's room. Under 34rem each row puts the account and the
-number that matters most on line 1, and the other two figures, now labelled, on line 2:
+number that matters most on line 1, and the other two figures, now labelled, on line 2.
 
 <figure class="demo">
-  <div class="demo-bar"><strong>P/L per account</strong><span class="demo-widths"></span></div>
+  <div class="demo-bar"><strong>Before: a plain table</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <table class="classic plain-nums">
+      <thead><tr><th>Account</th><th>This month's P/L</th><th>YTD</th><th>Cumulative</th></tr></thead>
+      <tbody>
+        <tr><td>Index fund (global equities)</td><td>+$212.300</td><td>+$1.904.100</td><td>+$4.380.900</td></tr>
+        <tr><td>Pension fund</td><td>−$48.700</td><td>+$736.500</td><td>+$2.115.000</td></tr>
+        <tr><td>Savings account</td><td>+$9.800</td><td>+$101.200</td><td>+$290.400</td></tr>
+        <tr><th>Total</th><th>+$173.400</th><th>+$2.741.800</th><th>+$6.786.300</th></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>Three figures of equal weight, left-aligned, and an account name that wraps into a tall row as soon as the table is squeezed.</figcaption>
+</figure>
+
+<figure class="demo">
+  <div class="demo-bar"><strong>After: P/L per account</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="pl">
       <li class="head" aria-hidden="true"><span>Account</span><span>This month</span><span>YTD</span><span>Cumulative</span></li>
@@ -311,5 +357,14 @@ A few go further:
       });
       bar.append(b);
     }
+  }
+  // ⌄ on a Jira row opens the panel with the fields left out of the list.
+  for (const btn of document.querySelectorAll(".jira .more")) {
+    btn.addEventListener("click", () => {
+      const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const open = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(open));
+      panel.hidden = !open;
+    });
   }
 </script>
