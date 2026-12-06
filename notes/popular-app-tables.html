@@ -759,6 +759,8 @@
          column the app's column picker offers (class="x" cells). */
       section:not(.all) .x { display: none !important; }
       .widths .sep { display: inline-block; width: 0.75rem; }
+      .widths .now { font: 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--accent); align-self: center; }
+      .widths .now:empty { display: none; }
       .widths button { white-space: nowrap; }
 
       /* ---- Group headings ---- */
@@ -1419,6 +1421,22 @@
           sizes.push(b);
           bar.append(b);
         }
+        // Dragging the corner: the buttons follow the width. A width that matches a
+        // preset presses it; any other width presses none and shows the size instead.
+        const now = Object.assign(document.createElement("span"), { className: "now" });
+        bar.append(now);
+        const px = (w) => w.endsWith("rem") ? parseFloat(w) * parseFloat(getComputedStyle(document.documentElement).fontSize) : null;
+        new ResizeObserver(() => {
+          if (frame.style.width.endsWith("px")) frame.classList.remove("full"); // a drag sets px
+          const w = frame.offsetWidth;
+          const fullW = Math.min(appW, innerWidth - 40);
+          const match = (b, i) => i === 0
+            ? frame.classList.contains("full") || Math.abs(w - fullW) <= 1
+            : Math.abs(w - px(["34rem", "22rem"][i - 1])) <= 1;
+          let any = false;
+          sizes.forEach((b, i) => { const m = !any && match(b, i); any ||= m; b.setAttribute("aria-pressed", String(m)); });
+          now.textContent = any ? "" : `${w}px`;
+        }).observe(frame);
         if (section.dataset.all) {
           bar.append(Object.assign(document.createElement("span"), { className: "sep" }));
           const opts = [["Default columns", false], [`All columns: ${section.dataset.all}`, true]];
