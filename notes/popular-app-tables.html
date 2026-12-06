@@ -95,7 +95,7 @@
       /* The demo frame (ours); the app's own look starts inside it. */
       .frame {
         position: relative;
-        width: calc(100% - var(--tug));
+        width: 100%;
         overflow: auto;
         box-sizing: border-box;
         border: 1px solid var(--border);
@@ -126,7 +126,7 @@
         max-width: none;
         margin-left: calc((100% - var(--w)) / 2);
       }
-      /* Phones and touch screens: presets only (the script skips the tug there too). */
+      /* Phones and touch screens: presets only (no bar, so no label either). */
       @media (max-width: 30rem), (hover: none) and (pointer: coarse) {
         html .drag { display: none; }
         .drag-only { display: none; }
@@ -137,7 +137,7 @@
         position: absolute;
         top: 0;
         bottom: 0;
-        left: calc(100% - var(--tug));
+        left: 100%;
         width: 0.85rem;
         display: flex;
         align-items: center;
@@ -170,29 +170,39 @@
         cursor: ew-resize !important;
         user-select: none !important;
       }
-      /* A small tug on the right edge until the reader takes the bar: in 16px and
-         back, twice, then a pause. Only while the bar is on screen (the script). */
-      @property --tug {
-        syntax: "<length>";
-        inherits: true;
-        initial-value: 0px;
+      /* "← drag here" beside the bar, bouncing toward it, until the reader touches
+         that frame's bar or width buttons; paused while the bar is off screen (the
+         script). Beside the bar where there's room; where there isn't, up the bar. */
+      .drag-hint {
+        position: absolute;
+        top: 50%;
+        left: calc(100% + 0.15rem);
+        translate: 0 -50%;
+        display: none;
+        white-space: nowrap;
+        font: 600 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
+        color: var(--accent);
+        pointer-events: none;
+        animation: drag-hint 1.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
       }
-      .stage.tug {
-        animation: tug 5s ease-in-out 0.6s infinite;
+      .stage.hint .drag-hint { display: block; }
+      .stage.paused .drag-hint { animation-play-state: paused; }
+      .drag-hint.vertical {
+        top: auto;
+        bottom: calc(50% + 1.9rem);
+        left: 50%;
+        translate: -50% 0;
+        writing-mode: vertical-rl;
       }
-      .stage.tug.paused {
-        animation-play-state: paused;
-      }
-      @keyframes tug {
-        0%, 26%, 100% { --tug: 0px; }
-        8% { --tug: 16px; }
-        16% { --tug: 0px; }
-        21% { --tug: 6px; }
+      .drag-hint.vertical .arr { text-orientation: upright; }
+      @keyframes drag-hint {
+        0%, 55%, 100% { transform: translateX(0); }
+        20% { transform: translateX(6px); }
+        35% { transform: translateX(-2px); }
+        45% { transform: translateX(2px); }
       }
       @media (prefers-reduced-motion: reduce) {
-        .stage.tug {
-          animation: none;
-        }
+        .drag-hint { animation: none; }
       }
       .frame table {
         border-collapse: collapse;
@@ -1482,8 +1492,7 @@
 
     <script>
       const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
-      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      // Phones and touch screens get the presets only: no bar, so no tug either.
+      // Phones and touch screens get the presets only: no bar, so no "drag here" either.
       const narrow = matchMedia("(max-width: 62.5rem)");
       const touch = matchMedia("(max-width: 30rem), (hover: none) and (pointer: coarse)");
       for (const section of document.querySelectorAll("section")) {
@@ -1505,15 +1514,25 @@
         const fullW = () => Math.min(appW, innerWidth - 2.5 * rem());
         // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
         const shrunk = (from) => { if (stage.offsetWidth < from) frame.dispatchEvent(new Event("shrunk")); };
-        // The tug runs until the reader touches this frame's bar or width buttons,
-        // and only while the bar is on screen.
-        let tug = !calm;
-        const stopTug = () => { tug = false; stage.classList.remove("tug", "paused"); };
+        // "← drag here" stays until the reader touches this frame's bar or width
+        // buttons; it bounces only while the bar is on screen. Beside the bar when
+        // there's room before the window's edge, otherwise up the bar itself.
+        const hint = Object.assign(document.createElement("span"), { className: "drag-hint" });
+        hint.setAttribute("aria-hidden", "true");
+        hint.innerHTML = '<span class="arr">←</span> drag here';
+        drag.append(hint);
+        let hinting = true;
+        const placeHint = () => {
+          if (hinting) hint.classList.toggle("vertical", innerWidth - drag.getBoundingClientRect().right < 6.5 * rem());
+        };
+        const stopTug = () => { hinting = false; stage.classList.remove("hint", "paused"); };
         new IntersectionObserver(([e]) => {
-          if (!tug || touch.matches) return stage.classList.remove("tug", "paused");
-          stage.classList.add("tug");
+          if (!hinting || touch.matches) return stage.classList.remove("hint", "paused");
+          placeHint();
+          stage.classList.add("hint");
           stage.classList.toggle("paused", !e.isIntersecting);
         }).observe(drag);
+        addEventListener("resize", placeHint);
         const set = (width) => {
           stage.style.width = width;
           stage.classList.toggle("full", width === "");
@@ -1585,6 +1604,7 @@
         const now = Object.assign(document.createElement("span"), { className: "now" });
         bar.append(now);
         new ResizeObserver(() => {
+          placeHint();
           const w = stage.offsetWidth;
           const targets = [fullW(), 34 * rem(), 22 * rem()];
           let pressed = stage.classList.contains("full") ? 0 : -1;

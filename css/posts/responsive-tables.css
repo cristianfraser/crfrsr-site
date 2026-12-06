@@ -69,7 +69,7 @@
 .demo-frame {
   container: demo / inline-size;
   position: relative;
-  width: calc(100% - var(--tug));
+  width: 100%;
   /* Tall demos scroll inside, not contained: at either end the scroll carries
      on to the page. */
   max-height: 90vh;
@@ -83,7 +83,7 @@
 }
 /* The drag bar: just outside the frame's right edge, clear of its scrollbar.
    Pointer (mouse or touch) or arrow keys. */
-/* Phones and touch screens: presets only (the script skips the tug there too). */
+/* Phones and touch screens: presets only (no bar, so no label either). */
 @media (max-width: 30rem), (hover: none) and (pointer: coarse) {
   html .demo-drag {
     display: none;
@@ -96,7 +96,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  left: calc(100% - var(--tug));
+  left: 100%;
   width: 0.85rem;
   display: flex;
   align-items: center;
@@ -129,27 +129,46 @@ html.demo-dragging * {
   cursor: ew-resize !important;
   user-select: none !important;
 }
-/* A small tug on the right edge until the reader takes the bar: in 16px and
-   back, twice, then a pause. Only while the bar is on screen (the script). */
-@property --tug {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
+/* "← drag here" beside the bar, bouncing toward it, until the reader touches
+   that demo's bar or width buttons; paused while the bar is off screen (the
+   script). Beside the bar where there's room; where there isn't (a frame at the
+   window's edge), it runs up the bar itself, above the grip. */
+.demo-drag-hint {
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 0.15rem);
+  translate: 0 -50%;
+  display: none;
+  white-space: nowrap;
+  font: 600 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--accent);
+  pointer-events: none;
+  animation: drag-hint 1.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
 }
-.demo-stage.tug {
-  animation: tug 5s ease-in-out 0.6s infinite;
+.demo-stage.hint .demo-drag-hint {
+  display: block;
 }
-.demo-stage.tug.paused {
+.demo-stage.paused .demo-drag-hint {
   animation-play-state: paused;
 }
-@keyframes tug {
-  0%, 26%, 100% { --tug: 0px; }
-  8% { --tug: 16px; }
-  16% { --tug: 0px; }
-  21% { --tug: 6px; }
+.demo-drag-hint.vertical {
+  top: auto;
+  bottom: calc(50% + 1.9rem);
+  left: 50%;
+  translate: -50% 0;
+  writing-mode: vertical-rl;
+}
+.demo-drag-hint.vertical .arr {
+  text-orientation: upright;
+}
+@keyframes drag-hint {
+  0%, 55%, 100% { transform: translateX(0); }
+  20% { transform: translateX(6px); }
+  35% { transform: translateX(-2px); }
+  45% { transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .demo-stage.tug {
+  .demo-drag-hint {
     animation: none;
   }
 }

@@ -87,8 +87,7 @@ for (const ex of document.querySelectorAll(".example")) {
 // starts at Full: the app's own content width in a 1440px window (data-app on the
 // figure: 1200px beside a sidebar, 1440px for top-nav apps, less for a side pane).
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
-const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-// Phones and touch screens get the presets only: no bar, so no tug either.
+// Phones and touch screens get the presets only: no bar, so no "drag here" either.
 const touch = matchMedia("(max-width: 30rem), (hover: none) and (pointer: coarse)");
 for (const demo of document.querySelectorAll(".demo")) {
   const frame = demo.querySelector(".demo-frame");
@@ -122,15 +121,27 @@ for (const demo of document.querySelectorAll(".demo")) {
   const fullW = () => (narrow() ? fitW : Math.min(appW, innerWidth - 2.5 * rem()));
   // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
   const shrunk = (from) => { if (box().offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
-  // The tug runs until the reader touches this demo's bar or buttons, and only
-  // while the bar is on screen.
-  let tug = !calm;
-  const stopTug = () => { tug = false; stage.classList.remove("tug", "paused"); };
+  // "← drag here" stays until the reader touches this demo's bar or buttons; it
+  // bounces only while the bar is on screen. Beside the bar when there's room
+  // before the window's edge, otherwise up the bar itself.
+  const hint = Object.assign(document.createElement("span"), { className: "demo-drag-hint" });
+  hint.setAttribute("aria-hidden", "true");
+  hint.innerHTML = '<span class="arr">←</span> drag here';
+  drag.append(hint);
+  let hinting = true;
+  const placeHint = () => {
+    if (!hinting) return;
+    const room = innerWidth - drag.getBoundingClientRect().right;
+    hint.classList.toggle("vertical", room < 6.5 * rem());
+  };
+  const stopTug = () => { hinting = false; stage.classList.remove("hint", "paused"); };
   new IntersectionObserver(([e]) => {
-    if (!tug || touch.matches) return stage.classList.remove("tug", "paused");
-    stage.classList.add("tug");
+    if (!hinting || touch.matches) return stage.classList.remove("hint", "paused");
+    placeHint();
+    stage.classList.add("hint");
     stage.classList.toggle("paused", !e.isIntersecting);
   }).observe(drag);
+  addEventListener("resize", placeHint);
   const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];
   const set = (width) => {
     atFull = width === "";
@@ -254,6 +265,7 @@ for (const demo of document.querySelectorAll(".demo")) {
   const now = Object.assign(document.createElement("span"), { className: "now" });
   bar.append(now);
   const sync = () => {
+    placeHint();
     const w = box().offsetWidth;
     const phone = narrow() ? page.clientWidth - 2.5 * rem() : 22 * rem();
     const targets = [fullW(), 34 * rem(), phone];
