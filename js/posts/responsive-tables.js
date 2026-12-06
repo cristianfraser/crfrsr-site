@@ -122,7 +122,7 @@ for (const demo of document.querySelectorAll(".demo")) {
   // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
   const shrunk = (from) => { if (box().offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
   // "← drag here" stays until the reader touches this demo's bar or buttons; it
-  // bounces only while the bar is on screen. Beside the bar when there's room
+  // bounces now and then, only while the bar is on screen. Beside the bar when there's room
   // before the window's edge, otherwise up the bar itself.
   const hint = Object.assign(document.createElement("span"), { className: "demo-drag-hint" });
   hint.setAttribute("aria-hidden", "true");
@@ -134,12 +134,26 @@ for (const demo of document.querySelectorAll(".demo")) {
     const room = innerWidth - drag.getBoundingClientRect().right;
     hint.classList.toggle("vertical", room < 6.5 * rem());
   };
-  const stopTug = () => { hinting = false; stage.classList.remove("hint", "paused"); };
+  // One short bounce, then a pause of 12–15s (random, so the demos don't bounce
+  // in step). A bounce that falls due off screen is skipped; the next one comes
+  // a second after the bar is back on screen.
+  let onScreen = false;
+  let timer = 0;
+  const bounce = () => {
+    timer = 0;
+    if (!hinting || !onScreen) return;
+    hint.classList.remove("bounce");
+    void hint.offsetWidth; // restart the animation
+    hint.classList.add("bounce");
+    timer = setTimeout(bounce, 12000 + Math.random() * 3000);
+  };
+  const stopTug = () => { hinting = false; clearTimeout(timer); stage.classList.remove("hint"); };
   new IntersectionObserver(([e]) => {
-    if (!hinting || touch.matches) return stage.classList.remove("hint", "paused");
+    if (!hinting || touch.matches) return stage.classList.remove("hint");
     placeHint();
     stage.classList.add("hint");
-    stage.classList.toggle("paused", !e.isIntersecting);
+    onScreen = e.isIntersecting;
+    if (onScreen && !timer) timer = setTimeout(bounce, 1000);
   }).observe(drag);
   addEventListener("resize", placeHint);
   const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];

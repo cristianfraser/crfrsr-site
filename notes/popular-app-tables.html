@@ -171,7 +171,7 @@
         user-select: none !important;
       }
       /* "← drag here" beside the bar, bouncing toward it, until the reader touches
-         that frame's bar or width buttons; paused while the bar is off screen (the
+         that frame's bar or width buttons; only while the bar is on screen (the
          script). Beside the bar where there's room; where there isn't, up the bar. */
       .drag-hint {
         position: absolute;
@@ -183,10 +183,10 @@
         font: 600 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
         color: var(--accent);
         pointer-events: none;
-        animation: drag-hint 1.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
       }
+      /* One bounce, outward first; the script repeats it every 12–15s. */
+      .drag-hint.bounce { animation: drag-hint 0.9s cubic-bezier(0.28, 0.84, 0.42, 1); }
       .stage.hint .drag-hint { display: block; }
-      .stage.paused .drag-hint { animation-play-state: paused; }
       .drag-hint.vertical {
         top: auto;
         bottom: calc(50% + 1.9rem);
@@ -196,10 +196,10 @@
       }
       .drag-hint.vertical .arr { text-orientation: upright; }
       @keyframes drag-hint {
-        0%, 55%, 100% { transform: translateX(0); }
-        20% { transform: translateX(6px); }
-        35% { transform: translateX(-2px); }
-        45% { transform: translateX(2px); }
+        0%, 100% { transform: translateX(0); }
+        36% { transform: translateX(6px); }
+        64% { transform: translateX(-2px); }
+        82% { transform: translateX(2px); }
       }
       @media (prefers-reduced-motion: reduce) {
         .drag-hint { animation: none; }
@@ -1525,12 +1525,26 @@
         const placeHint = () => {
           if (hinting) hint.classList.toggle("vertical", innerWidth - drag.getBoundingClientRect().right < 6.5 * rem());
         };
-        const stopTug = () => { hinting = false; stage.classList.remove("hint", "paused"); };
+        // One short bounce, then a pause of 12–15s (random, so the frames don't
+        // bounce in step). One due off screen is skipped; the next comes a second
+        // after the bar is back on screen.
+        let onScreen = false;
+        let timer = 0;
+        const bounce = () => {
+          timer = 0;
+          if (!hinting || !onScreen) return;
+          hint.classList.remove("bounce");
+          void hint.offsetWidth; // restart the animation
+          hint.classList.add("bounce");
+          timer = setTimeout(bounce, 12000 + Math.random() * 3000);
+        };
+        const stopTug = () => { hinting = false; clearTimeout(timer); stage.classList.remove("hint"); };
         new IntersectionObserver(([e]) => {
-          if (!hinting || touch.matches) return stage.classList.remove("hint", "paused");
+          if (!hinting || touch.matches) return stage.classList.remove("hint");
           placeHint();
           stage.classList.add("hint");
-          stage.classList.toggle("paused", !e.isIntersecting);
+          onScreen = e.isIntersecting;
+          if (onScreen && !timer) timer = setTimeout(bounce, 1000);
         }).observe(drag);
         addEventListener("resize", placeHint);
         const set = (width) => {

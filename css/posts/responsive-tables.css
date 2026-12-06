@@ -133,7 +133,7 @@ html.demo-dragging * {
   user-select: none !important;
 }
 /* "← drag here" beside the bar, bouncing toward it, until the reader touches
-   that demo's bar or width buttons; paused while the bar is off screen (the
+   that demo's bar or width buttons; only while the bar is on screen (the
    script). Beside the bar where there's room; where there isn't (a frame at the
    window's edge), it runs up the bar itself, above the grip. */
 .demo-drag-hint {
@@ -146,13 +146,13 @@ html.demo-dragging * {
   font: 600 0.72rem ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--accent);
   pointer-events: none;
-  animation: drag-hint 1.6s cubic-bezier(0.28, 0.84, 0.42, 1) infinite;
 }
 .demo-stage.hint .demo-drag-hint {
   display: block;
 }
-.demo-stage.paused .demo-drag-hint {
-  animation-play-state: paused;
+/* One bounce, outward first; the script repeats it every 12–15s. */
+.demo-drag-hint.bounce {
+  animation: drag-hint 0.9s cubic-bezier(0.28, 0.84, 0.42, 1);
 }
 .demo-drag-hint.vertical {
   top: auto;
@@ -165,10 +165,10 @@ html.demo-dragging * {
   text-orientation: upright;
 }
 @keyframes drag-hint {
-  0%, 55%, 100% { transform: translateX(0); }
-  20% { transform: translateX(6px); }
-  35% { transform: translateX(-2px); }
-  45% { transform: translateX(2px); }
+  0%, 100% { transform: translateX(0); }
+  36% { transform: translateX(6px); }
+  64% { transform: translateX(-2px); }
+  82% { transform: translateX(2px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .demo-drag-hint {
