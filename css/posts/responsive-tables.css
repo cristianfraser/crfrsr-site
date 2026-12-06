@@ -1033,8 +1033,9 @@
   letter-spacing: 0;
 }
 
-/* Narrow: no pages. The card takes the width; groups live behind ⋯, one per
-   line, with a full-width rule between them. */
+/* Narrow: no pages. The card takes the width; groups live behind ⋯, which spans
+   the row: two groups side by side, rules between them, and a darker band on
+   every other pair. Hidden groups (unpicked) don't count towards the banding. */
 @container demo (max-width: 40rem) {
   .jall-list {
     grid-template-columns: minmax(0, 1fr);
@@ -1047,24 +1048,51 @@
     border-right: 0;
     padding-right: 0;
   }
+  /* The open row needs no line under it: the panel's edge is the line. */
+  .jall-list > li:has(> .extra:not([hidden])) > .card {
+    box-shadow: none;
+  }
   .jall .extra {
     width: auto;
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 0;
-    padding-bottom: 0;
+    justify-self: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
     overflow: clip; /* rounds the bands' corners; not a scroll box */
   }
   .jall .extra section {
-    margin: 0 -0.75rem;
+    min-width: 0;
     padding: 0 0.75rem 0.5rem;
   }
-  .jall .extra section + section {
+  .jall .extra section:nth-child(n + 3 of :not([hidden])) {
     border-top: 1px solid var(--border);
   }
-  /* Alternating bands too: every other group a shade darker, starting with the
-     first, its name with it. */
-  .jall .extra section:nth-child(odd),
-  .jall .extra section:nth-child(odd) h4 {
+  .jall .extra section:nth-child(even of :not([hidden])) {
+    border-left: 1px solid var(--border);
+  }
+  .jall .extra section:is(:nth-child(4n + 1 of :not([hidden])), :nth-child(4n + 2 of :not([hidden]))),
+  .jall .extra section:is(:nth-child(4n + 1 of :not([hidden])), :nth-child(4n + 2 of :not([hidden]))) h4 {
+    background: color-mix(in srgb, var(--card), var(--fg) 5%);
+  }
+}
+/* Phone: one group per line, a rule between groups, every other one banded. */
+@container demo (max-width: 24rem) {
+  .jall .extra {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jall .extra section:nth-child(n of :not([hidden])) {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    background: none;
+  }
+  .jall .extra section:nth-child(1 of :not([hidden])) {
+    border-top: 0;
+  }
+  .jall .extra section:nth-child(n of :not([hidden])) h4 {
+    background: var(--card);
+  }
+  .jall .extra section:nth-child(odd of :not([hidden])),
+  .jall .extra section:nth-child(odd of :not([hidden])) h4 {
     background: color-mix(in srgb, var(--card), var(--fg) 5%);
   }
 }
