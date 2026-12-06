@@ -491,6 +491,279 @@
   }
 }
 
+/* ---- After: Jira with all 46 fields, grouped ----
+   A pinned card per issue, then one page per group of fields. The list is one
+   scroller, so every row moves together; each page is exactly the width left
+   beside the card (or half of it on wide frames), and scrolling snaps a whole
+   page at a time: a group leaves as the next one arrives, never half of one. */
+.jall {
+  --pin: 17rem;
+  container-type: inline-size; /* 100cqi below = the scroller's own width */
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline-start: var(--pin);
+}
+.jall:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.jall-list {
+  --pages: 1;
+  --page: calc((100cqi - var(--pin)) / var(--pages));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: var(--pin) repeat(7, var(--page));
+}
+@container demo (min-width: 54rem) {
+  .jall-list {
+    --pages: 2;
+  }
+}
+.jall-list > li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  border-bottom: 1px solid var(--border);
+}
+.jall .head {
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.jall .head > * {
+  padding-bottom: 0.4rem;
+}
+.jall .n {
+  font-size: 0.66rem;
+  font-weight: 600;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--muted) 16%, transparent);
+}
+
+/* The pinned card: opaque, so pages slide under it. */
+.jall .card {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: Canvas;
+  border-right: 1px solid var(--border);
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "top     more"
+    "summary summary"
+    "who     who";
+  row-gap: 0.2rem;
+  align-content: start;
+}
+.jall .head .card {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0;
+}
+.jall .top {
+  grid-area: top;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.6rem;
+}
+.jall .key,
+.jall .status,
+.jall .who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  white-space: nowrap;
+}
+.jall .key .type,
+.jall .status .prio,
+.jall .who .avatar {
+  vertical-align: 0;
+  margin: 0;
+}
+.jall .summary {
+  grid-area: summary;
+  font-weight: 550;
+}
+.jall .who {
+  grid-area: who;
+  font-size: 0.78rem;
+  color: var(--muted);
+  flex-wrap: wrap;
+  column-gap: 0.6rem;
+}
+.jall .who .avatar {
+  margin-right: -0.1rem;
+}
+.jall .card .expand {
+  grid-area: more;
+}
+.jall .pager {
+  margin-left: auto;
+  display: flex;
+  gap: 0.25rem;
+}
+.jall .pager button {
+  width: 1.5rem;
+  height: 1.4rem;
+  padding: 0;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 0.35rem;
+  cursor: pointer;
+}
+.jall .pager button:hover:not(:disabled) {
+  color: var(--fg);
+  border-color: var(--muted);
+}
+.jall .pager button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* A group page: line 1 the fields you look for, line 2 the rest, smaller. */
+.jall .pg {
+  min-width: 0;
+  scroll-snap-align: start;
+  padding: 0.5rem 0.9rem;
+  border-left: 1px solid color-mix(in srgb, var(--border) 50%, transparent);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.jall .head .pg {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem;
+  padding-top: 0;
+  padding-bottom: 0.4rem;
+}
+.jall .l1,
+.jall .l2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1rem;
+}
+.jall .l2 {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.jall .f {
+  white-space: nowrap;
+}
+.jall .k {
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+.jall .l2 .k {
+  opacity: 0.8;
+}
+.jall .f.desc {
+  white-space: normal;
+}
+.jall .f.time {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.jall .bar {
+  position: relative;
+  display: inline-block;
+  width: 3.5rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  overflow: hidden;
+  vertical-align: middle;
+  background: color-mix(in srgb, var(--muted) 22%, transparent);
+}
+.jall .bar::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: var(--p);
+  background: var(--accent);
+}
+.jall .l2 .bar {
+  width: 2.5rem;
+  height: 0.3rem;
+}
+.jall .l2 .bar::before {
+  background: var(--muted);
+}
+
+/* ⋯: every group for one issue, held in view whichever page is showing. */
+.jall .extra {
+  grid-area: auto;
+  grid-column: 1 / -1;
+  justify-self: start;
+  position: sticky;
+  left: 0;
+  width: 100cqi;
+  box-sizing: border-box;
+  margin: 0 0 0.6rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 0.8rem 1.25rem;
+}
+.jall .extra[hidden] {
+  display: none;
+}
+.jall .extra h4 {
+  margin: 0 0 0.3rem;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.jall .extra dl {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.15rem 0.75rem;
+}
+.jall .extra dl > div {
+  display: contents;
+}
+.jall .extra dt {
+  font-size: 0.75rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+/* Narrow: no sideways scroll. The card takes the width; groups live behind ⋯. */
+@container demo (max-width: 40rem) {
+  .jall {
+    overflow-x: visible;
+    scroll-snap-type: none;
+  }
+  .jall-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .jall .head,
+  .jall .pg {
+    display: none;
+  }
+  .jall .card {
+    position: static;
+    border-right: 0;
+    padding-right: 0;
+  }
+  .jall .extra {
+    position: static;
+    width: auto;
+  }
+}
+
 /* ---- Before: Greenhouse and Workday, approximating each app's look ---- */
 .demo-frame.gr-look,
 .demo-frame.wd-look {

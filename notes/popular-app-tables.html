@@ -99,10 +99,19 @@
       /* The app's own wrapper grows with what overflows, so its background
          (and Shopify's card) runs under the scrolled part too. fit-content still
          lets cells wrap first; it only widens once they can't. */
+      /* Most of these apps scroll only the table: the page around it (title,
+         toolbar, filters) reflows to the window. So the table gets its own
+         scroll box and the app's chrome stays inside the frame. */
       .frame > div {
+        box-sizing: border-box;
+      }
+      .tscroll {
+        overflow-x: auto;
+      }
+      /* A terminal is one surface: long lines push the whole thing. */
+      .frame > .term {
         width: fit-content;
         min-width: 100%;
-        box-sizing: border-box;
       }
       .frame table {
         border-collapse: collapse;
@@ -441,7 +450,16 @@
         font-weight: 400;
         color: #5f6b7a;
         font-size: 14px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
       }
+      .aws .bar .tools button { margin-left: 0; }
+      /* Cloudscape wraps the header actions and filters under the title; only the table scrolls. */
+      .aws .bar, .aws .search { flex-wrap: wrap; }
+      .aws .field { min-width: 0; flex: 1 1 14rem; overflow: hidden; text-overflow: ellipsis; }
+      .aws .field.sel { flex: 0 0 auto; }
 
       /* ---- Kubernetes: a terminal ---- */
       .term {
@@ -788,6 +806,7 @@
         background: #f0f1f2;
         color: #666;
         white-space: nowrap;
+        flex-wrap: wrap;
       }
       .wd .tabs {
         display: flex;
@@ -874,6 +893,12 @@
         background: #b9a38f;
       }
       .bhr .photo.b { background: #8f9eb9; }
+      /* The real page has a 960px minimum width: in a narrower window (or a
+         phone) the whole page scrolls sideways, not just the table. */
+      .frame:has(> .bhr) { container-type: inline-size; }
+      @container (max-width: 60rem) {
+        .frame > .bhr { width: 60rem; }
+      }
       .bhr .photo.c { background: #a3b98f; }
       .bhr a {
         color: #2e6ab3;
@@ -1021,13 +1046,13 @@
       <div class="head"><h2>Jira issues (and the Jira macro in Confluence)<span class="tag">11 of 46 columns · squeezes or scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="jira">
-          <table>
+          <div class="tscroll"><table>
             <tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked Issues</th><th class="x">Affects versions</th><th class="x">Components</th><th class="x">Creator</th><th class="x">Description</th><th class="x">Due date</th><th class="x">Environment</th><th class="x">Fix versions</th><th class="x">Images</th><th class="x">Labels</th><th class="x">Last Viewed</th><th class="x">Original estimate</th><th class="x">Parent</th><th class="x">Progress</th><th class="x">Project</th><th class="x">Remaining Estimate</th><th class="x">Resolved</th><th class="x">Security Level</th><th class="x">Status category</th><th class="x">Status category changed</th><th class="x">Sub-tasks</th><th class="x">Time Spent</th><th class="x">Votes</th><th class="x">Watchers</th><th class="x">Work Ratio</th><th class="x">Σ Original Estimate</th><th class="x">Σ Progress</th><th class="x">Σ Remaining Estimate</th><th class="x">Σ Time Spent</th><th class="x">Agent Sessions</th><th class="x">Development</th><th class="x">Flagged</th><th class="x">Issue color</th><th class="x">Rank</th><th class="x">Start date</th><th class="x">Team</th></tr>
             <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 03, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td style="color:#e5493a">⌃</td><td><span class="lozenge inprogress">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td><td class="x">2.4</td><td class="x">Web</td><td class="x">Tomás Vidal</td><td class="x">Users in several workspaces…</td><td class="x">Dec 12, 2026</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">workspaces</td><td class="x">Today 9:14</td><td class="x">3d</td><td class="x">WEB-100</td><td class="x">40%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">In progress</td><td class="x">Dec 01, 2026</td><td class="x">WEB-143, WEB-144</td><td class="x">1d</td><td class="x">4</td><td class="x">3</td><td class="x">33%</td><td class="x">5d</td><td class="x">30%</td><td class="x">3d 4h</td><td class="x">1d 4h</td><td class="x">—</td><td class="x">2 branches</td><td class="x">—</td><td class="x">purple</td><td class="x">0|i0001b:</td><td class="x">Nov 20, 2026</td><td class="x">Web core</td></tr>
             <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 09, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td style="color:#2684ff">⌄</td><td><span class="lozenge todo">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td><td class="x">—</td><td class="x">Search</td><td class="x">Ana Rojas</td><td class="x">Flag files no page links to…</td><td class="x">—</td><td class="x">—</td><td class="x">2.6</td><td class="x">—</td><td class="x">storage</td><td class="x">Yesterday</td><td class="x">2d</td><td class="x">—</td><td class="x">0%</td><td class="x">Web</td><td class="x">2d</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Nov 09, 2026</td><td class="x">—</td><td class="x">0m</td><td class="x">1</td><td class="x">1</td><td class="x">0%</td><td class="x">2d</td><td class="x">0%</td><td class="x">2d</td><td class="x">0m</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001c:</td><td class="x">—</td><td class="x">Platform</td></tr>
             <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 04, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td style="color:#e5493a">⌃</td><td><span class="lozenge done">Done</span></td><td>Done</td><td></td><td class="x">2.3</td><td class="x">Reports</td><td class="x">Lucía Paz</td><td class="x">CSV export stops at 10 MB…</td><td class="x">Dec 08, 2026</td><td class="x">Chrome 141, macOS</td><td class="x">2.4.1</td><td class="x">1</td><td class="x">export, p1</td><td class="x">Today 8:02</td><td class="x">1d</td><td class="x">—</td><td class="x">100%</td><td class="x">Web</td><td class="x">0m</td><td class="x">Dec 04, 2026</td><td class="x">Internal</td><td class="x">Done</td><td class="x">Dec 04, 2026</td><td class="x">—</td><td class="x">1d</td><td class="x">9</td><td class="x">6</td><td class="x">100%</td><td class="x">1d</td><td class="x">100%</td><td class="x">0m</td><td class="x">1d</td><td class="x">—</td><td class="x">1 PR merged</td><td class="x">Impediment</td><td class="x">—</td><td class="x">0|i0001a:</td><td class="x">Nov 28, 2026</td><td class="x">Web core</td></tr>
             <tr><td><a href="#">WEB-128</a></td><td><a href="#">Audit log misses bulk edits</a></td><td><span class="type bug">B</span></td><td>Oct 20, 2026</td><td>Nov 27, 2026</td><td>Tomás Vidal</td><td>Lucía Paz</td><td style="color:#e5493a">⌃</td><td><span class="lozenge open">Open</span></td><td>Unresolved</td><td></td><td class="x">—</td><td class="x">Admin</td><td class="x">Ana Rojas</td><td class="x">Bulk edits skip the audit…</td><td class="x">—</td><td class="x">—</td><td class="x">2.5</td><td class="x">—</td><td class="x">audit</td><td class="x">Dec 01</td><td class="x">4h</td><td class="x">WEB-90</td><td class="x">10%</td><td class="x">Web</td><td class="x">3h</td><td class="x">—</td><td class="x">—</td><td class="x">To do</td><td class="x">Oct 20, 2026</td><td class="x">—</td><td class="x">1h</td><td class="x">0</td><td class="x">2</td><td class="x">25%</td><td class="x">4h</td><td class="x">10%</td><td class="x">3h</td><td class="x">1h</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">0|i0001d:</td><td class="x">—</td><td class="x">Platform</td></tr>
-          </table>
+          </table></div>
           <div class="foot">4 issues <a href="#">⟳ Refresh</a></div>
         </div>
       </div>
@@ -1045,14 +1070,14 @@
       <div class="head"><h2>Stripe payments<span class="tag">14 of 26 columns · scrolls, a list on phones</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="stripe">
-          <table>
+          <div class="tscroll"><table>
             <tr><th><span class="cb"></span></th><th>Amount</th><th></th><th></th><th>Payment method</th><th>Wallet</th><th>Date</th><th>Description</th><th>Customer name</th><th>Customer email</th><th>Billing name</th><th>Billing email</th><th>ID</th><th class="x">Agent</th><th class="x">Customer ID</th><th class="x">Decline reason</th><th class="x">Dispute amount</th><th class="x">Dispute reason</th><th class="x">Disputed on</th><th class="x">Evidence due by</th><th class="x">Evidence submitted at</th><th class="x">Invoice</th><th class="x">Managed Payments</th><th class="x">Receipt email</th><th class="x">Refunded date</th><th></th></tr>
             <tr><td><span class="cb"></span></td><td class="amt">$120.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 5, 4:12 PM</td><td>Team plan, annual</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td>Jenny Rosen</td><td>jenny.rosen@example.com</td><td class="faint">pi_3QxK8sLk2Yb1A9Zc0fR2nT7e</td><td class="x">—</td><td class="x">cus_RkQ2x9</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">in_1Qx7…</td><td class="x">—</td><td class="x">jenny.rosen@example.com</td><td class="x">—</td><td class="dots">⋯</td></tr>
             <tr><td><span class="cb"></span></td><td class="amt">$42.00</td><td class="cur">USD</td><td><span class="badge ok">Succeeded ✓</span></td><td><span class="card mc"></span>•••• 4444</td><td class="faint">—</td><td class="faint">Dec 5, 10:03 AM</td><td>Pro plan, monthly</td><td>Ana Rojas</td><td>ana@example.com</td><td>Ana Rojas</td><td>billing@northwind.example.com</td><td class="faint">pi_3QxJ2aLk2Yb1A9Zc1hW4pQ9m</td><td class="x">—</td><td class="x">cus_RkP8a1</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="dots">⋯</td></tr>
             <tr><td><span class="cb"></span></td><td class="amt">$9.00</td><td class="cur">USD</td><td><span class="badge fail">Failed ✕</span></td><td><span class="card"></span>•••• 0341</td><td class="faint">—</td><td class="faint">Dec 4, 9:40 PM</td><td>Starter plan</td><td>Tomás Vidal</td><td>tom@example.com</td><td>Tomás Vidal</td><td>tom@example.com</td><td class="faint">pi_3QxH7dLk2Yb1A9Zc0bN8sK1v</td><td class="x">—</td><td class="x">cus_RkN4t7</td><td class="x">Insufficient funds</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">tomas@example.com</td><td class="x">—</td><td class="dots">⋯</td></tr>
             <tr><td><span class="cb"></span></td><td class="amt">$64.00</td><td class="cur">USD</td><td><span class="badge grey">Refunded ↺</span></td><td><span class="card"></span>•••• 4242</td><td class="faint">—</td><td class="faint">Dec 4, 6:05 PM</td><td>Pro plan, 2 seats</td><td>Lucía Paz</td><td>lucia@example.com</td><td>Contoso Ltd</td><td>ap@contoso.example.com</td><td class="faint">pi_3QxG1fLk2Yb1A9Zc2mT6rD3x</td><td class="x">—</td><td class="x">cus_RkL0c3</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">in_1Qw2…</td><td class="x">—</td><td class="x">lucia@example.com</td><td class="x">Dec 4, 3:30 PM</td><td class="dots">⋯</td></tr>
             <tr><td><span class="cb"></span></td><td class="amt">$250.00</td><td class="cur">USD</td><td><span class="badge grey">Incomplete ◷</span></td><td><span class="card"></span>•••• 3155</td><td class="faint">—</td><td class="faint">Dec 3, 11:48 AM</td><td>Enterprise onboarding, 12 seats and setup fee</td><td>Diego Ramírez</td><td>diego@example.com</td><td>Diego Ramírez</td><td>diego@example.com</td><td class="faint">pi_3QxF5gLk2Yb1A9Zc1aV0wE8y</td><td class="x">—</td><td class="x">cus_RkJ6v5</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="x">—</td><td class="dots">⋯</td></tr>
-          </table>
+          </table></div>
           <div class="plist" role="list">
             <div class="pfilter">All ▾</div>
             <div class="prow" role="listitem"><div class="l1"><span class="amt">$120.00</span><span class="cur">USD</span><span class="badge ok">Succeeded ✓</span><span class="dots">⋯</span></div><div class="l2">Jenny Rosen | Team plan, annual</div></div>
@@ -1080,17 +1105,17 @@
         <div class="aws">
           <div class="bar"><span class="t">Instances <span class="n">(2)</span> <a href="#" class="info">Info</a></span><span class="tools"><span class="upd">Last updated less than a minute ago</span><button>⟳</button><button>Connect</button><button>Instance state ▾</button><button>Actions ▾</button><button class="primary">Launch instances</button></span></div>
           <div class="search"><span class="field">⌕ Find Instance by attribute or tag (case-sensitive)</span><span class="field sel">All states ▾</span><span class="pages">‹ <b>1</b> › ⚙</span></div>
-          <table>
+          <div class="tscroll"><table>
             <tr><th><span class="cb"></span></th><th>Name ✎ <span class="sort">▲</span></th><th>Instance ID</th><th>Instance state <span class="sort">▽</span></th><th>Instance type <span class="sort">▽</span></th><th>Status check</th><th>Alarm status</th><th>Availability Zone <span class="sort">▽</span></th><th>Public IPv4 DNS <span class="sort">▽</span></th><th>Public IPv4 ... <span class="sort">▽</span></th><th>Elastic IP</th><th>IPv6 IPs</th><th>Monitoring</th><th>Security group name</th><th>Key name</th><th>Launch time</th><th>Platform details</th><th class="x">Private DNS name</th><th class="x">Private IP address</th><th class="x">Security group IDs</th><th class="x">Owner ID</th><th class="x">Volume ID</th><th class="x">Root device name</th><th class="x">Root device type</th><th class="x">EBS optimized</th><th class="x">Image ID</th><th class="x">Kernel ID</th><th class="x">RAM disk ID</th><th class="x">AMI launch index</th><th class="x">Reservation ID</th><th class="x">VPC ID</th><th class="x">Subnet IDs</th><th class="x">Instance lifecycle</th><th class="x">Architecture</th><th class="x">Virtualization type</th><th class="x">Platform</th><th class="x">IAM instance profile ARN</th><th class="x">Tenancy</th><th class="x">Affinity</th><th class="x">Host ID</th><th class="x">Placement group</th><th class="x">Partition number</th><th class="x">Capacity Reservation ID</th><th class="x">State transition reason code</th><th class="x">State transition reason message</th><th class="x">Stop-hibernation behavior</th><th class="x">Outpost ARN</th><th class="x">Product codes</th><th class="x">Availability Zone ID</th><th class="x">IMDSv2</th><th class="x">Usage operation</th><th class="x">Managed</th><th class="x">Operator</th></tr>
             <tr><td><span class="cb"></span></td><td>api-prod-1</td><td><a href="#">i-0a1b2c3d4e5f60718</a></td><td><span class="running">⊘ Running</span> <span class="zoom">⊕⊖</span></td><td>t3.medium</td><td><span class="running">⊘ 2/2 checks passed</span></td><td><a href="#">View alarms</a> +</td><td>us-east-1a</td><td>ec2-54-12-8-20.compute-1.amazonaws.com</td><td>54.12.8.20</td><td>–</td><td>–</td><td>disabled</td><td>web-sg</td><td>deploy</td><td>2026/11/02 09:14 GMT-3</td><td>Linux/UNIX</td><td class="x">ip-172-31-8-20.ec2.internal</td><td class="x">172.31.8.20</td><td class="x">sg-0a12b34c56d78e901</td><td class="x">123456789012</td><td class="x">vol-0123abcd4567ef890</td><td class="x">/dev/xvda</td><td class="x">ebs</td><td class="x">true</td><td class="x">ami-0c02fb55956c7d316</td><td class="x">–</td><td class="x">–</td><td class="x">0</td><td class="x">r-0a1b2c3d4e5f60718</td><td class="x">vpc-0a1b2c3d</td><td class="x">subnet-0a1b2c3d</td><td class="x">normal</td><td class="x">x86_64</td><td class="x">hvm</td><td class="x">–</td><td class="x">arn:aws:iam::123456789012:instance-profile/api-role</td><td class="x">default</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">disabled</td><td class="x">–</td><td class="x">–</td><td class="x">use1-az4</td><td class="x">required</td><td class="x">RunInstances</td><td class="x">false</td><td class="x">–</td></tr>
             <tr><td><span class="cb"></span></td><td>worker-2</td><td><a href="#">i-09f8e7d6c5b4a3921</a></td><td><span class="stopped">⊖ Stopped</span> <span class="zoom">⊕⊖</span></td><td>c6g.large</td><td>–</td><td><span class="alarm">⊗ 1/1 in alarm</span></td><td>us-east-1b</td><td>–</td><td>–</td><td>–</td><td>–</td><td>enabled</td><td>worker-sg</td><td>deploy</td><td>2026/10/18 16:40 GMT-3</td><td>Linux/UNIX</td><td class="x">ip-172-31-22-41.ec2.internal</td><td class="x">172.31.22.41</td><td class="x">sg-0f98e76d54c32b109</td><td class="x">123456789012</td><td class="x">vol-0987fedc6543ba210</td><td class="x">/dev/xvda</td><td class="x">ebs</td><td class="x">true</td><td class="x">ami-0a1b2c3d4e5f67890</td><td class="x">–</td><td class="x">–</td><td class="x">0</td><td class="x">r-0f9e8d7c6b5a49382</td><td class="x">vpc-0a1b2c3d</td><td class="x">subnet-0e5f6a7b</td><td class="x">spot</td><td class="x">arm64</td><td class="x">hvm</td><td class="x">–</td><td class="x">–</td><td class="x">default</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">–</td><td class="x">Client.UserInitiatedShutdown</td><td class="x">Client.UserInitiatedShutdown: User initiated shutdown</td><td class="x">disabled</td><td class="x">–</td><td class="x">–</td><td class="x">use1-az6</td><td class="x">optional</td><td class="x">RunInstances</td><td class="x">false</td><td class="x">–</td></tr>
-          </table>
+          </table></div>
         </div>
       </div>
       <p class="recreation">Recreation in the style of the AWS console, checked against a screenshot of the EC2 Instances page.</p>
       <ul class="notes">
         <li><b>Columns:</b> the Preferences (gear) panel shows and hides attribute columns, and re:Post threads say the choice sometimes resets between logins. <a class="src" href="https://repost.aws/questions/QUIF1y2yz3SnqvSCMQ1cNB2w/ec2-table-column-selection-resets-between-logins">source</a> The 16 defaults come from console header rows pasted into two student repos (2023). <a class="src" href="https://github.com/noahbenz/m346/blob/main/KN03/challenges/b.md">source</a> AWS doesn't publish the full list; "All columns" uses the 52 in a third-party console clone, <a class="src" href="https://github.com/clumsy/rusticity/blob/main/rusticity-term/src/ec2/mod.rs">source</a> of which AWS's docs confirm only IMDSv2, Public IPv4 DNS, Platform details and Usage operation. Not checked in a real account. Sorting: the header arrows suggest yes; not confirmed.</li>
-        <li><b>Narrow:</b> horizontal scroll; a settings gear hides columns, wraps lines or pins the first column. Even the toolbar runs off the edge.</li>
+        <li><b>Narrow:</b> the table scrolls sideways in its own box while the header buttons and filter wrap above it (Cloudscape's table); Preferences can also wrap lines or pin the first column.</li>
         <li><b>Refactor idea:</b> name with a state dot / <code>t3.medium · us-east-1a · i-0a1b… · 54.12.8.20</code> / status checks and age on the right; alarm badge only when in alarm.</li>
         <li class="phone"><b>On a phone:</b> AWS's docs say a phone needs the Console Mobile App, not the browser. <a class="src" href="https://docs.aws.amazon.com/awsconsolehelpdocs/latest/gsg/console-device.html">source</a> The app lists instances with filter and search. Its other lists (Resource Explorer) are stacked rows: bold name, then labelled service · type · region under it. EC2 likely the same; not confirmed.</li>
         <li class="phone"><b>Phone browser:</b> Not confirmed. The docs say phones must use the app, yet since October 2024 the app itself opens unsupported services in an in-app browser showing the web console, <a class="src" href="https://aws.amazon.com/about-aws/whats-new/2024/10/aws-seamless-link-experience-console-mobile-app">source</a> so the web console does end up on phones. Nothing on how the instances table looks there.</li>
@@ -1128,12 +1153,12 @@
             <div class="top"><span class="title"><span class="crumb">Opportunities</span>All Opportunities ▾ <span class="pin">📌</span></span><span class="btns"><button>New</button><button>Printable View</button><button>Assign Label</button></span></div>
             <div class="top"><span class="meta">31 items • Sorted by Opportunity Name • Updated a few seconds ago</span><span class="btns"><span class="search">⌕ Search this list...</span><button>⚙ ▾</button><button>▦ ▾</button><button>⟳</button><button>✎</button><button>⏷</button></span></div>
           </div>
-          <table>
+          <div class="tscroll"><table>
             <tr><th class="no"></th><th class="no"><span class="cb"></span></th><th>Opportunity Name ↑</th><th>Account Name</th><th class="right">Amount</th><th>Close Date</th><th>Stage</th><th>Opportunity Owner Alias</th><th class="x">Account Site</th><th class="x">Closed</th><th class="x">Created By Alias</th><th class="x">Created Date</th><th class="x">Current Generator(s)</th><th class="x">Delivery/Installation Status</th><th class="x">Expected Revenue</th><th class="x">Fiscal Period</th><th class="x">Fiscal Quarter</th><th class="x">Fiscal Year</th><th class="x">Forecast Category</th><th class="x">Last Activity</th><th class="x">Last Modified By Alias</th><th class="x">Last Modified Date</th><th class="x">Last Stage Change Date</th><th class="x">Last Sync Time</th><th class="x">Lead Source</th><th class="x">Main Competitor(s)</th><th class="x">Next Step</th><th class="x">Order Number</th><th class="x">Owner First Name</th><th class="x">Owner Full Name</th><th class="x">Owner Last Name</th><th class="x">Private</th><th class="x">Probability (%)</th><th class="x">Push Count</th><th class="x">Quantity</th><th class="x">Tracking Number</th><th class="x">Type</th><th class="x">Won</th><th class="no"></th></tr>
             <tr><td class="rn">1</td><td><span class="cb"></span></td><td><a href="#">Burlington Textiles Weaving Plant Generator</a></td><td><a href="#">Burlington Textiles Corp of America</a></td><td class="right">$235,000.00</td><td>14/11/2026</td><td>Closed Won</td><td><a href="#">CFras</a></td><td class="x">—</td><td class="x">✓</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">John Deere</td><td class="x">Completed</td><td class="x">$235,000.00</td><td class="x">Q4-2026</td><td class="x">4</td><td class="x">2026</td><td class="x">Closed</td><td class="x">—</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">—</td><td class="x">—</td><td class="x">Web</td><td class="x">John Deere</td><td class="x">—</td><td class="x">8167654</td><td class="x">Cristian</td><td class="x">Cristian Fraser</td><td class="x">Fraser</td><td class="x"></td><td class="x">100%</td><td class="x">0</td><td class="x">—</td><td class="x">TN-7712</td><td class="x">New Customer</td><td class="x">✓</td><td><span class="menu">▾</span></td></tr>
             <tr><td class="rn">2</td><td><span class="cb"></span></td><td><a href="#">Dickenson Mobile Generators</a></td><td><a href="#">Dickenson plc</a></td><td class="right">$15,000.00</td><td>14/11/2026</td><td>Qualification</td><td><a href="#">CFras</a></td><td class="x">—</td><td class="x"></td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x"></td><td class="x">Yet to begin</td><td class="x">$1,500.00</td><td class="x">Q4-2026</td><td class="x">4</td><td class="x">2026</td><td class="x">Pipeline</td><td class="x">—</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">—</td><td class="x">—</td><td class="x">Partner</td><td class="x">Caterpillar</td><td class="x">—</td><td class="x"></td><td class="x">Cristian</td><td class="x">Cristian Fraser</td><td class="x">Fraser</td><td class="x"></td><td class="x">10%</td><td class="x">0</td><td class="x">—</td><td class="x">—</td><td class="x">Existing Customer - Upgrade</td><td class="x"></td><td><span class="menu">▾</span></td></tr>
             <tr><td class="rn">3</td><td><span class="cb"></span></td><td><a href="#">Express Logistics Portable Truck Generators</a></td><td><a href="#">Express Logistics and Transport</a></td><td class="right">$80,000.00</td><td>14/11/2026</td><td>Value Proposition</td><td><a href="#">CFras</a></td><td class="x">—</td><td class="x"></td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">Hawkpower</td><td class="x">In progress</td><td class="x">$40,000.00</td><td class="x">Q4-2026</td><td class="x">4</td><td class="x">2026</td><td class="x">Pipeline</td><td class="x">—</td><td class="x">CFras</td><td class="x">14/11/2026</td><td class="x">—</td><td class="x">—</td><td class="x">Phone Inquiry</td><td class="x">—</td><td class="x">Send proposal</td><td class="x"></td><td class="x">Cristian</td><td class="x">Cristian Fraser</td><td class="x">Fraser</td><td class="x"></td><td class="x">50%</td><td class="x">0</td><td class="x">—</td><td class="x">—</td><td class="x">New Customer</td><td class="x"></td><td><span class="menu">▾</span></td></tr>
-          </table>
+          </table></div>
         </div>
       </div>
       <p class="recreation">Recreation in the style of Salesforce Lightning list views, checked against All Opportunities in a Trailhead Playground (its sample data): the table always fits the window, so values truncate with "…" when wide and wrap mid-word when narrow.</p>
@@ -1152,12 +1177,12 @@
         <div class="shopify">
           <div class="card">
             <div class="tabs"><span><b>All</b> Unfulfilled Unpaid Open Archived +</span><span>⌕ ☰ &nbsp;▥ &nbsp;⇅</span></div>
-            <table>
+            <div class="tscroll"><table>
               <tr><th><span class="cb"></span></th><th>Order</th><th>Date</th><th>Customer</th><th>Fulfill by</th><th>Channel</th><th class="right">Total</th><th>Payment status</th><th>Fulfillment status</th><th>Items</th><th>Delivery status</th><th>Delivery method</th><th>Tags</th><th class="x">Destination</th><th class="x">Return status</th><th class="x">PO number</th><th class="x">Label status</th></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1042</td><td>Dec 4 at 10:12 am</td><td>Ana Rojas</td><td></td><td>Online Store</td><td class="right">$86.00</td><td><span class="b fill">Paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>3 items</td><td></td><td>Standard</td><td></td><td class="x">Santiago, CL</td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1041</td><td>Dec 3 at 6:40 pm</td><td>Tomás Vidal</td><td></td><td>Online Store</td><td class="right">$124.50</td><td><span class="b orange">Partially paid</span></td><td><span class="b yellow">Unfulfilled</span></td><td>2 items</td><td></td><td>Shipping</td><td></td><td class="x">Valparaíso, CL</td><td class="x"></td><td class="x">PO-2210</td><td class="x"></td></tr>
               <tr><td><span class="cb"></span></td><td class="order">#1040</td><td>Dec 3 at 9:05 am</td><td>Lucía Paz</td><td></td><td>Point of Sale</td><td class="right">$24.50</td><td><span class="b fill">Paid</span></td><td><span class="b fill">Fulfilled</span></td><td>1 item</td><td></td><td>Pickup</td><td>vip</td><td class="x">Concepción, CL</td><td class="x"></td><td class="x"></td><td class="x"></td></tr>
-            </table>
+            </table></div>
             <div class="olist" role="list">
               <div role="listitem"><span class="cb"></span><span class="when">Dec 4 at 10:12 am</span><b>#1042</b><span class="total">$86.00</span><span class="badges"><span class="b fill">Paid</span><span class="b yellow">Unfulfilled</span></span><span>Ana Rojas • 3 items</span><span>Online Store</span><span>Standard</span></div>
               <div role="listitem"><span class="cb"></span><span class="when">Dec 3 at 6:40 pm</span><b>#1041</b><span class="total">$124.50</span><span class="badges"><span class="b orange">Partially paid</span><span class="b yellow">Unfulfilled</span></span><span>Tomás Vidal • 2 items</span><span>Online Store</span><span>Shipping</span></div>
@@ -1189,12 +1214,12 @@
       <div class="frame">
         <div class="gr">
           <div class="count">17 Jobs</div>
-          <table>
+          <div class="tscroll"><table>
             <tr><th><span class="cb"></span></th><th>Job</th><th>Req ID</th><th>Department</th><th>Office</th><th>Candidates</th><th>New</th><th>Days Open</th></tr>
             <tr><td><span class="cb"></span></td><td class="job">Staff Frontend Engineer<span class="tmpl">Template job</span></td><td>14</td><td class="trunc">Engineering and Platf…</td><td class="trunc">Distributed - Latin Am…</td><td>9</td><td>2</td><td>18</td></tr>
             <tr><td><span class="cb"></span></td><td class="job">Senior Product Designer</td><td>5</td><td class="trunc">Design</td><td class="trunc">Santiago, Buenos Aires…</td><td>6</td><td>0</td><td>48</td></tr>
             <tr><td><span class="cb"></span></td><td class="job">Talent Partner</td><td>7</td><td class="trunc">People and Talent</td><td class="trunc">Remote</td><td>7</td><td>1</td><td>48</td></tr>
-          </table>
+          </table></div>
         </div>
       </div>
       <p class="recreation">Recreation of Greenhouse's All Jobs list, checked against a screenshot in Greenhouse's help centre.</p>
@@ -1229,12 +1254,12 @@
       <div class="frame">
         <div class="wd">
           <div class="bar">49 items &nbsp;·&nbsp; All 49 selected <span class="tabs"><b>Overview</b> Experience Contact</span></div>
-          <table>
+          <div class="tscroll"><table>
             <tr><th><span class="cbx">✓</span></th><th>Job<br>Application</th><th>Step / Disposition</th><th>Awaiting<br>Action</th><th>Awaiting Me</th><th>Date Applied</th><th>Resume / CV</th><th>Resume / CV Text</th><th>No<br>Show</th><th>Source</th><th class="x">All Job Titles</th><th class="x">Email</th><th class="x">Jobs Applied to</th><th class="x">Phone</th><th class="x">Skills</th></tr>
             <tr><td><span class="cbx">✓</span></td><td><a href="#">• Marta<br>Soto</a></td><td>Background Check</td><td class="n">1</td><td><span class="btn">Background</span></td><td>11/20/2026</td><td></td><td></td><td></td><td>Referral</td><td class="x">Product Designer</td><td class="x">ana@example.com</td><td class="x">1</td><td class="x">+56 9 5555 0101</td><td class="x">Figma, Prototyping</td></tr>
             <tr><td><span class="cbx">✓</span></td><td><a href="#">• Diego<br>Ramírez<br>(Referral)</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Employee Referral</td><td class="x">Designer; UX Researcher</td><td class="x">tomas@example.com</td><td class="x">2</td><td class="x">+56 9 5555 0102</td><td class="x">Research, Figma</td></tr>
             <tr><td><span class="cbx">✓</span></td><td><a href="#">• Sofía<br>Méndez</a></td><td>Interview</td><td class="n">1</td><td><span class="btn">Schedule</span></td><td>11/22/2026</td><td></td><td></td><td></td><td>Career Site</td><td class="x">Product Designer</td><td class="x">lucia@example.com</td><td class="x">1</td><td class="x">+56 9 5555 0103</td><td class="x">Design systems</td></tr>
-          </table>
+          </table></div>
         </div>
       </div>
       <p class="recreation">Recreation of Workday's candidate grid, checked against a screenshot on Workday's own site.</p>
@@ -1251,15 +1276,15 @@
       <div class="head"><h2>BambooHR people list<span class="tag">6 of 72 columns · wraps, then scrolls</span></h2><span class="widths"></span></div>
       <div class="frame">
         <div class="bhr">
-          <table>
+          <div class="tscroll"><table>
             <tr><th>Employee Photo</th><th>Employee #</th><th>Last Name, First Name</th><th>Job Title</th><th>Location</th><th>Employment Status</th><th class="x">Status</th><th class="x">First Name</th><th class="x">Middle Name</th><th class="x">Last Name</th><th class="x">Preferred Name</th><th class="x">Birth Date</th><th class="x">Gender</th><th class="x">Marital Status</th><th class="x">SIN</th><th class="x">NIN</th><th class="x">Benefit ID Number</th><th class="x">Citizenship Certificate #</th><th class="x">Nationality</th><th class="x">Shirt size</th><th class="x">Address Line 1</th><th class="x">Address Line 2</th><th class="x">City</th><th class="x">State</th><th class="x">Zip Code</th><th class="x">Country</th><th class="x">Work Phone</th><th class="x">Work Ext.</th><th class="x">Mobile Phone</th><th class="x">Home Phone</th><th class="x">Work Email</th><th class="x">Home Email</th><th class="x">LinkedIn URL</th><th class="x">Twitter Feed</th><th class="x">Facebook URL</th><th class="x">Employment Status: Effective Date</th><th class="x">Termination Type</th><th class="x">Termination Reason</th><th class="x">Eligible for Rehire</th><th class="x">Regrettable or Non-Regrettable</th><th class="x">Employment Status: Comment</th><th class="x">Job Information: Effective Date</th><th class="x">Division</th><th class="x">Department</th><th class="x">Teams</th><th class="x">Reports To</th><th class="x">Compensation: Effective Date</th><th class="x">Pay Schedule</th><th class="x">Pay Type</th><th class="x">Pay Rate</th><th class="x">Paid Per</th><th class="x">Overtime Status</th><th class="x">Overtime Rate</th><th class="x">Change Reason</th><th class="x">Compensation: Comment</th><th class="x">Hire Date</th><th class="x">Original Hire Date</th><th class="x">Probationary Period Start Date</th><th class="x">Probationary Period End Date</th><th class="x">Termination Notice Given</th><th class="x">Projected Termination Date</th><th class="x">Termination Code</th><th class="x">ROE SAT Completed</th><th class="x">Accrual Level Start Date</th><th class="x">Age</th><th class="x">First name Last name</th><th class="x">First name Middle initial</th><th class="x">Is Supervisor</th><th class="x">Length of service: Years</th><th class="x">Middle initial</th><th class="x">Name</th><th class="x">Termination Date</th></tr>
             <tr><td><span class="photo"></span></td><td>4</td><td><a href="#">Rojas, Ana</a></td><td>Talent Partner</td><td>Santiago, Chile</td><td>Full-Time</td><td class="x">Active</td><td class="x">Ana</td><td class="x"></td><td class="x">Rojas</td><td class="x"></td><td class="x">05/22/1991</td><td class="x">Female</td><td class="x">Married</td><td class="x"></td><td class="x"></td><td class="x">B-1042</td><td class="x"></td><td class="x">Chilean</td><td class="x">M</td><td class="x">Av. Providencia 1208</td><td class="x">Depto 52</td><td class="x">Santiago</td><td class="x">RM</td><td class="x">7500000</td><td class="x">Chile</td><td class="x">+56 2 2345 6789</td><td class="x">214</td><td class="x">+56 9 8765 4321</td><td class="x"></td><td class="x">ana@crfrsr.com</td><td class="x"></td><td class="x">linkedin.com/in/anarojas</td><td class="x"></td><td class="x"></td><td class="x">03/14/2022</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">03/14/2022</td><td class="x">Operations</td><td class="x">People</td><td class="x">Recruiting</td><td class="x">Tomás Vidal</td><td class="x">01/01/2026</td><td class="x">Monthly</td><td class="x">Salary</td><td class="x">$4,200.00 USD</td><td class="x">Month</td><td class="x">Exempt</td><td class="x"></td><td class="x">Merit increase</td><td class="x"></td><td class="x">03/14/2022</td><td class="x">03/14/2022</td><td class="x">03/14/2022</td><td class="x">06/14/2022</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">03/14/2022</td><td class="x">35</td><td class="x">Ana Rojas</td><td class="x">Ana</td><td class="x">Yes</td><td class="x">4</td><td class="x"></td><td class="x">Ana Rojas</td><td class="x"></td></tr>
             <tr><td><span class="photo b"></span></td><td>11</td><td><a href="#">Paz, Lucía</a></td><td>Recruiting Coordinator</td><td>Remote</td><td>Contractor</td><td class="x">Active</td><td class="x">Lucía</td><td class="x">Inés</td><td class="x">Paz</td><td class="x">Lu</td><td class="x">11/03/1996</td><td class="x">Female</td><td class="x">Single</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">Uruguayan</td><td class="x">S</td><td class="x">Calle 18 de Julio 950</td><td class="x"></td><td class="x">Montevideo</td><td class="x"></td><td class="x">11100</td><td class="x">Uruguay</td><td class="x"></td><td class="x"></td><td class="x">+598 94 123 456</td><td class="x"></td><td class="x">lucia@crfrsr.com</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">08/01/2024</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">08/01/2024</td><td class="x">Operations</td><td class="x">People</td><td class="x">Recruiting</td><td class="x">Ana Rojas</td><td class="x">08/01/2024</td><td class="x">Monthly</td><td class="x">Hourly</td><td class="x">$28.00 USD</td><td class="x">Hour</td><td class="x">Non-exempt</td><td class="x">$42.00 USD</td><td class="x">New hire</td><td class="x"></td><td class="x">08/01/2024</td><td class="x">08/01/2024</td><td class="x">08/01/2024</td><td class="x">11/01/2024</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">08/01/2024</td><td class="x">30</td><td class="x">Lucía Paz</td><td class="x">Lucía I.</td><td class="x">No</td><td class="x">2</td><td class="x">I.</td><td class="x">Lucía Paz</td><td class="x"></td></tr>
             <tr><td><span class="photo c"></span></td><td>2</td><td><a href="#">Vidal, Tomás</a></td><td>Head of People</td><td>Santiago, Chile</td><td>Full-Time</td><td class="x">Active</td><td class="x">Tomás</td><td class="x"></td><td class="x">Vidal</td><td class="x"></td><td class="x">02/17/1984</td><td class="x">Male</td><td class="x">Married</td><td class="x"></td><td class="x"></td><td class="x">B-0871</td><td class="x"></td><td class="x">Chilean</td><td class="x">L</td><td class="x">Av. Apoquindo 3400</td><td class="x">Of. 1101</td><td class="x">Santiago</td><td class="x">RM</td><td class="x">7550000</td><td class="x">Chile</td><td class="x">+56 2 2345 6700</td><td class="x">201</td><td class="x">+56 9 9123 4567</td><td class="x"></td><td class="x">tomas@crfrsr.com</td><td class="x"></td><td class="x">linkedin.com/in/tvidal</td><td class="x"></td><td class="x"></td><td class="x">01/10/2020</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">06/01/2023</td><td class="x">Operations</td><td class="x">People</td><td class="x">Leadership</td><td class="x"></td><td class="x">01/01/2026</td><td class="x">Monthly</td><td class="x">Salary</td><td class="x">$7,900.00 USD</td><td class="x">Month</td><td class="x">Exempt</td><td class="x"></td><td class="x">Merit increase</td><td class="x"></td><td class="x">01/10/2020</td><td class="x">01/10/2020</td><td class="x">01/10/2020</td><td class="x">04/10/2020</td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x"></td><td class="x">01/10/2020</td><td class="x">42</td><td class="x">Tomás Vidal</td><td class="x">Tomás</td><td class="x">Yes</td><td class="x">6</td><td class="x"></td><td class="x">Tomás Vidal</td><td class="x"></td></tr>
-          </table>
+          </table></div>
         </div>
       </div>
-      <p class="recreation">Recreation of BambooHR's People list, checked against a free trial's sample company (December 2026).</p>
+      <p class="recreation">Recreation of BambooHR's People list, checked against a free trial's sample company (December 2026). Below 960px the whole page is what scrolls, so here the frame scrolls rather than just the table.</p>
       <ul class="notes">
         <li><b>Columns:</b> tested in a free trial. The ⋯ menu's "Customize View" (Edit Columns for This Filter) picks fields for each saved filter, for everyone. <a class="src" href="https://bamboohr.com/product-updates/employee-list-filters">source</a> A new account shows 6; the picker offers 66 more in four groups (Personal, Job, Time Off, Calculated), 72 in all. The list depends on the company: the sample one has Canadian fields (SIN, ROE) and a custom "Shirt size", and admins can add their own fields. Sorting: click a header.</li>
         <li><b>In the real one:</b> header and cell text wraps; every row is as tall as the 64px photo. The table sits in a box that scrolls sideways once wrapping isn't enough, per its CSS (overflow-x: auto); not tried with all 72.</li>
@@ -1294,11 +1319,11 @@
       <div class="frame">
         <div class="gusto">
           <div class="title">Regular biweekly payroll <span>Dec 1–15, 2026</span></div>
-          <table>
+          <div class="tscroll"><table>
             <tr><th><span class="cb"></span></th><th>Employee ⌄</th><th>Total pay ⌄</th><th>Rate ⌄</th><th>Regular hrs ⌄</th><th>Overtime hrs ⌄</th><th>Double overtime ⌄</th><th>PTO hrs ⌄</th><th>Sick hrs ⌄</th><th>Other time off ⌄</th><th>Bonus ⌄</th><th>Cash tips ⌄</th><th>Paycheck tips ⌄</th><th>Commission ⌄</th><th>Correction payment ⌄</th><th>Reimbursements ⌄</th><th>Deductions ⌄</th><th>Personal note ⌄</th><th>Payment type ⌄</th><th class="x">Break premium hrs ⌄</th><th class="x">Holiday hrs ⌄</th><th class="x">Service charges ⌄</th><th class="x">Custom earnings ⌄</th><th class="x">Owner's draw ⌄</th><th></th></tr>
             <tr><td><span class="cb"></span></td><td><a href="#">Rojas, Ana</a></td><td>$2,600.00</td><td>$62,400/yr</td><td class="na">N/A</td><td class="na">N/A</td><td class="na">N/A</td><td><span class="in">8.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td>$184.20</td><td></td><td>Direct deposit</td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="na">⋮</td></tr>
             <tr><td><span class="cb"></span></td><td><a href="#">Paz, Lucía</a></td><td>$2,390.00</td><td>$28.00/hr</td><td><span class="in">80.00</span></td><td><span class="in"></span></td><td><span class="in"></span></td><td class="na">N/A</td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in"></span></td><td><span class="in">150.00</span></td><td><span class="in"></span></td><td><span class="in">42.00</span></td><td>$96.10</td><td class="note">Holiday bonus</td><td>Check</td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="x"><span class="in"></span></td><td class="na">⋮</td></tr>
-          </table>
+          </table></div>
         </div>
       </div>
       <p class="recreation">Recreation of Gusto's payroll spreadsheet, checked against an image in Gusto's help centre; the columns are the default set from Gusto's own "Spreadsheet column descriptions".</p>
@@ -1369,15 +1394,28 @@
         nudge.setAttribute("aria-hidden", "true");
         nudge.textContent = "Scroll →";
         frame.append(nudge);
+        // The frame scrolls when the whole app does; .tscroll when only the table does.
+        const scrollers = [frame, ...frame.querySelectorAll(".tscroll")];
         let scrolled = false;
-        const update = () => (nudge.hidden = scrolled || frame.scrollWidth <= frame.clientWidth + 1);
-        frame.addEventListener("scroll", () => {
-          if (frame.scrollLeft > 4) {
-            scrolled = true;
-            update();
-          }
-        }, { passive: true });
-        new ResizeObserver(update).observe(frame);
+        const update = () => {
+          const over = scrollers.find((el) => el.scrollWidth > el.clientWidth + 1);
+          nudge.hidden = scrolled || !over;
+          // Sit on whichever box actually scrolls, so it points at the table, not the toolbar.
+          if (over && over !== frame) {
+            const f = frame.getBoundingClientRect(), r = over.getBoundingClientRect();
+            nudge.style.top = `${r.top - f.top + frame.scrollTop + r.height / 2}px`;
+          } else nudge.style.top = "";
+        };
+        for (const el of scrollers) {
+          el.addEventListener("scroll", () => {
+            if (el.scrollLeft > 4) {
+              scrolled = true;
+              update();
+            }
+          }, { passive: true });
+          new ResizeObserver(update).observe(el);
+        }
+        for (const b of bar.querySelectorAll("button")) b.addEventListener("click", () => requestAnimationFrame(update));
         update();
       }
     </script>
