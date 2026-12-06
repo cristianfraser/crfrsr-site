@@ -877,18 +877,15 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
   gap: 0.3rem 1.25rem;
-  /* Long previews scroll inside, under the row. Not contained: at either end
-     the scroll carries on to the page. */
-  max-height: 90vh;
-  overflow-y: auto;
 }
 .jall .extra[hidden] {
   display: none;
 }
-/* Each group's name sticks to the top of the preview while its fields go by. */
+/* Each group's name sticks under the open row while its fields go by
+   (--row-h is the row's height, set by the script). */
 .jall .extra h4 {
   position: sticky;
-  top: 0;
+  top: var(--row-h, 0);
   z-index: 1;
   background: var(--card);
   padding: 0.6rem 0 0.3rem;
@@ -934,6 +931,7 @@
     grid-template-columns: minmax(0, 1fr);
     row-gap: 0;
     padding-bottom: 0;
+    overflow: clip; /* rounds the bands' corners; not a scroll box */
   }
   .jall .extra section {
     margin: 0 -0.75rem;

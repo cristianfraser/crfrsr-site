@@ -566,6 +566,11 @@ A few go further:
       const open = btn.getAttribute("aria-expanded") !== "true";
       btn.setAttribute("aria-expanded", String(open));
       panel.hidden = !open;
+      // Group names stick just under the open row, so they need its height.
+      if (open && panel.closest(".jall")) {
+        const li = btn.closest("li");
+        li.style.setProperty("--row-h", `${li.querySelector(".card").offsetHeight}px`);
+      }
     });
   }
   // Columns picker: ticking a field shows it on the card or its group's page; a group
@@ -686,7 +691,12 @@ A few go further:
       if (i < at || i >= at + perScreen()) go(i);
     });
     sc.addEventListener("jall-change", () => go(at));
-    new ResizeObserver(() => go(at)).observe(sc);
+    new ResizeObserver(() => {
+      go(at);
+      for (const li of sc.querySelectorAll("li:has(> .extra:not([hidden]))")) {
+        li.style.setProperty("--row-h", `${li.querySelector(".card").offsetHeight}px`);
+      }
+    }).observe(sc);
     go(0);
   }
   // Frames without a scroll box can't use CSS resize; drag the grip instead.
