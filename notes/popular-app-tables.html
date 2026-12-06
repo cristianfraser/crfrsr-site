@@ -95,6 +95,21 @@
         border: 1px solid var(--border);
         border-radius: 0.6rem;
       }
+      /* The app's own wrapper grows with what overflows, so its background
+         (and Shopify's card) runs under the scrolled part too. fit-content still
+         lets cells wrap first; it only widens once they can't. */
+      .frame > div {
+        width: fit-content;
+        min-width: 100%;
+        box-sizing: border-box;
+      }
+      /* GitHub truncates instead of scrolling: keep it at the frame's width. */
+      .frame > .gh {
+        width: auto;
+      }
+      .gh .latest .who {
+        min-width: 0;
+      }
       .frame table {
         border-collapse: collapse;
         width: 100%;

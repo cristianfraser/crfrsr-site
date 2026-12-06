@@ -563,6 +563,9 @@
   gap: 1rem;
   padding: 6px 8px;
   margin: -0.75rem -0.9rem 0;
+  /* The frame scrolls sideways; the bar stays put, like the app's toolbar. */
+  position: sticky;
+  left: -0.9rem;
   background: #f0f1f2;
   color: #666;
 }
