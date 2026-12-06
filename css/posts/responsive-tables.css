@@ -477,9 +477,18 @@
   .jira .sum .flagged:not([hidden]) {
     display: none;
   }
+  /* Out of the flow at the line's end, in room the line always keeps: on or
+     off, the flag moves nothing. */
+  .jira .meta {
+    position: relative;
+    padding-right: 1.25rem;
+  }
   .jira .meta .flagged:not([hidden]) {
     display: inline-flex;
-    margin-left: auto;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
   }
   .jira .meta {
     grid-area: meta;
@@ -662,11 +671,11 @@
 /* ---- After: Jira with all 46 fields, grouped ----
    A card per issue, then one page per group of fields. Nothing scrolls sideways:
    the pages beside the card are clipped, and ‹ › (or a sideways swipe, wheel or
-   arrow key) slides every row a whole page at a time. A group leaves as the next
-   one arrives, never half of one. An open row sticks to the top of the frame
+   arrow key) slides every row along: the buttons and keys a whole page at a time,
+   a wheel or swipe as far as it goes. An open row sticks to the top of the frame
    while you read its fields. */
 .jall {
-  --pin: 17rem;
+  --pin: clamp(20rem, 40cqi, 30rem);
   container-type: inline-size; /* 100cqi below = the list's visible width */
   overflow-x: clip; /* clips without being a scroll box, so sticky sees the frame */
   touch-action: pan-y;
@@ -731,12 +740,14 @@
   border-right: 1px solid var(--border);
   padding: 0.5rem 0.75rem 0.5rem 0;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* The default rows' layout, as the card holds the same fields: key over status,
+     then summary over assignee and updated, then ⋯. The issue column has a set
+     width so summaries line up from row to row. */
+  grid-template-columns: 6.75rem minmax(0, 1fr) auto;
   grid-template-areas:
-    "top     more"
-    "summary summary"
-    "who     who";
-  row-gap: 0.2rem;
+    "top summary more"
+    "top who     more";
+  gap: 0.2rem 0.75rem;
   align-content: start;
 }
 /* An open row sticks to the top of the frame until its preview has gone by. */
@@ -761,9 +772,9 @@
 .jall .top {
   grid-area: top;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.2rem 0.6rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
 }
 .jall .key,
 .jall .status,
@@ -783,12 +794,19 @@
   grid-area: summary;
   font-weight: 550;
 }
+.jall .sum {
+  grid-area: summary;
+}
 .jall .who {
   grid-area: who;
   font-size: 0.78rem;
   color: var(--muted);
   flex-wrap: wrap;
   column-gap: 0.6rem;
+}
+.jall .who .created {
+  font-size: 0.7rem;
+  opacity: 0.8;
 }
 .jall .who .name {
   display: inline-flex;
@@ -797,6 +815,8 @@
 }
 .jall .card .expand {
   grid-area: more;
+  justify-self: end;
+  align-self: start;
 }
 .jall .pager {
   margin-left: auto;
@@ -916,8 +936,17 @@
   height: 0.85rem;
   vertical-align: -0.12rem;
 }
+/* The flag has two spots, so turning it on moves nothing else: wide, right after
+   the summary; narrow, at the end of the assignee line, beside ⋯. */
 .jall .flagged {
+  display: none;
+}
+.jall .sum .flagged:not([hidden]) {
   display: inline-flex;
+  margin-left: 0.4rem;
+  vertical-align: -0.05rem;
+}
+.jall .flagged {
   color: #e2483d;
 }
 .jall .tag {
@@ -1061,16 +1090,37 @@
    the row: two groups side by side, rules between them, and a darker band on
    every other pair. Hidden groups (unpicked) don't count towards the banding. */
 @container demo (max-width: 40rem) {
-  .jall-list {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .jall .head,
   .jall .pg {
     display: none;
   }
-  .jall .card {
+  /* The card takes the default rows' layout: key over status on the left, summary
+     over assignee and updated beside it, ⋯ on the right. The list's columns are
+     shared, so the summaries line up from row to row. */
+  .jall-list,
+  .jall-list.no-pages {
+    grid-template-columns: max-content minmax(0, 1fr) 1.6rem;
+    column-gap: 0.75rem;
+  }
+  .jall-list > li > .card {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     border-right: 0;
     padding-right: 0;
+  }
+  .jall .sum .flagged:not([hidden]) {
+    display: none;
+  }
+  .jall .who {
+    position: relative;
+    padding-right: 1.25rem;
+  }
+  .jall .who .flagged:not([hidden]) {
+    display: inline-flex;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
   }
   /* The open row needs no line under it: the panel's edge is the line. */
   .jall-list > li:has(> .extra:not([hidden])) > .card {
@@ -1105,6 +1155,23 @@
 }
 /* Phone: one group per line, a rule between groups, every other one banded. */
 @container demo (max-width: 24rem) {
+  /* As the default rows on a phone: key and status on one line, then the summary,
+     then assignee and updated. */
+  .jall-list,
+  .jall-list.no-pages {
+    grid-template-columns: minmax(0, 1fr) 1.6rem;
+  }
+  .jall-list > li > .card {
+    grid-template-areas:
+      "top     more"
+      "summary summary"
+      "who     who";
+  }
+  .jall .top {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.2rem 0.6rem;
+  }
   .jall .extra {
     grid-template-columns: minmax(0, 1fr);
   }
