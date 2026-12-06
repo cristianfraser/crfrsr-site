@@ -26,7 +26,7 @@
 .demo-widths button {
   font: inherit;
   font-size: 0.72rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--muted);
   background: none;
   border: 1px solid var(--border);
@@ -38,7 +38,7 @@
 .demo-widths .now {
   align-self: center;
   font-size: 0.72rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   color: var(--accent);
 }
 .demo-widths .now:empty {
@@ -185,13 +185,14 @@ html.demo-dragging * {
 }
 .demo figcaption {
   margin-top: 0.45rem;
-  font-size: 0.78rem;
+  font-size: 0.6875rem;
+  line-height: 1.6;
   color: var(--muted);
 }
 
 /* ---- Shared bits ---- */
 .num {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   text-align: right;
@@ -204,14 +205,6 @@ html.demo-dragging * {
 }
 .neg {
   color: #dc2626;
-}
-@media (prefers-color-scheme: dark) {
-  .pos {
-    color: #4ade80;
-  }
-  .neg {
-    color: #f87171;
-  }
 }
 .lozenge {
   display: inline-block;
@@ -231,14 +224,6 @@ html.demo-dragging * {
 .lozenge.green {
   color: #15803d;
   background: color-mix(in srgb, #22c55e 18%, transparent);
-}
-@media (prefers-color-scheme: dark) {
-  .lozenge.blue {
-    color: #93c5fd;
-  }
-  .lozenge.green {
-    color: #86efac;
-  }
 }
 .type {
   display: inline-grid;
@@ -1513,11 +1498,6 @@ html.demo-dragging * {
   border-radius: 0.2rem;
   padding: 0.05rem 0.3rem;
 }
-@media (prefers-color-scheme: dark) {
-  .cands .badge {
-    color: #93c5fd;
-  }
-}
 .cands .meta {
   display: contents;
 }
@@ -1647,7 +1627,7 @@ html.demo-dragging * {
   grid-area: date;
   font-size: 0.72rem;
   color: var(--muted);
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 .expenses .pills {
   grid-area: pills;
