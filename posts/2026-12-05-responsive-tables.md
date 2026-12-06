@@ -640,6 +640,8 @@ A few go further:
   // figure: 1200px beside a sidebar, 1440px for top-nav apps, less for a side pane).
   const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Phones and touch screens get the presets only: no bar, so no tug either.
+  const touch = matchMedia("(max-width: 30rem), (hover: none) and (pointer: coarse)");
   for (const demo of document.querySelectorAll(".demo")) {
     const frame = demo.querySelector(".demo-frame");
     const bar = demo.querySelector(".demo-widths");
@@ -676,7 +678,7 @@ A few go further:
     let tug = !calm;
     const stopTug = () => { tug = false; stage.classList.remove("tug", "paused"); };
     new IntersectionObserver(([e]) => {
-      if (!tug) return;
+      if (!tug || touch.matches) return stage.classList.remove("tug", "paused");
       stage.classList.add("tug");
       stage.classList.toggle("paused", !e.isIntersecting);
     }).observe(drag);
@@ -711,6 +713,10 @@ A few go further:
       bar.append(b);
       return b;
     });
+    // In a narrow window Full isn't the app's width (see fit), so it says just "Full".
+    const label = () => { buttons[0].textContent = narrowMQ.matches ? "Full" : presets[0][0]; };
+    narrowMQ.addEventListener("change", label);
+    label();
     // Dragging: the right edge follows the pointer and the left edge stays put,
     // until the right edge reaches the window's margin; wider than that grows to
     // the left. Never past the app's width or the window.

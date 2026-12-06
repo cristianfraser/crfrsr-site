@@ -126,6 +126,10 @@
         max-width: none;
         margin-left: calc((100% - var(--w)) / 2);
       }
+      /* Phones and touch screens: presets only (the script skips the tug there too). */
+      @media (max-width: 30rem), (hover: none) and (pointer: coarse) {
+        html .drag { display: none; }
+      }
       /* The drag bar: just outside the frame's right edge, clear of its scrollbar.
          Pointer (mouse or touch) or arrow keys. */
       .drag {
@@ -1478,6 +1482,9 @@
     <script>
       const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
       const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Phones and touch screens get the presets only: no bar, so no tug either.
+      const narrow = matchMedia("(max-width: 62.5rem)");
+      const touch = matchMedia("(max-width: 30rem), (hover: none) and (pointer: coarse)");
       for (const section of document.querySelectorAll("section")) {
         const frame = section.querySelector(".frame");
         const bar = section.querySelector(".widths");
@@ -1502,7 +1509,7 @@
         let tug = !calm;
         const stopTug = () => { tug = false; stage.classList.remove("tug", "paused"); };
         new IntersectionObserver(([e]) => {
-          if (!tug) return;
+          if (!tug || touch.matches) return stage.classList.remove("tug", "paused");
           stage.classList.add("tug");
           stage.classList.toggle("paused", !e.isIntersecting);
         }).observe(drag);
@@ -1525,6 +1532,10 @@
           bar.append(b);
           return b;
         });
+        // In a narrow window Full is the window's width, not the app's: just "Full".
+        const label = () => { sizes[0].textContent = narrow.matches ? "Full" : `Full (${appW})`; };
+        narrow.addEventListener("change", label);
+        label();
         // Dragging: the right edge follows the pointer and the left edge stays put,
         // until the right edge reaches the window's margin; wider than that grows to
         // the left. Never past the app's width or the window.

@@ -83,6 +83,12 @@
 }
 /* The drag bar: just outside the frame's right edge, clear of its scrollbar.
    Pointer (mouse or touch) or arrow keys. */
+/* Phones and touch screens: presets only (the script skips the tug there too). */
+@media (max-width: 30rem), (hover: none) and (pointer: coarse) {
+  html .demo-drag {
+    display: none;
+  }
+}
 .demo-drag {
   position: absolute;
   top: 0;
