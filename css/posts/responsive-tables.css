@@ -342,11 +342,13 @@
   display: grid;
   grid-column: 1 / -1;
   grid-template-columns: subgrid;
+  /* Key beside the summary, status beside created: each line shares a text
+     baseline with its neighbours. */
   grid-template-areas:
-    "issue summary who   updated more"
-    "issue created who   updated more"
-    "extra extra   extra extra   extra";
-  align-items: start;
+    "key    summary who updated more"
+    "status created .   .       more"
+    "extra  extra   extra extra extra";
+  align-items: baseline;
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--border);
 }
@@ -357,25 +359,29 @@
   white-space: nowrap;
 }
 .jira .issue {
-  grid-area: issue;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
+  display: contents;
 }
-/* Badge, avatar and chevron are centred on their text, not nudged with
-   vertical-align (that only lines up at one font size). */
+.jira .key {
+  grid-area: key;
+}
+.jira .status {
+  grid-area: status;
+  justify-self: start;
+}
+/* Text sits on the line's baseline; badge, avatar and chevron are centred on it,
+   not nudged with vertical-align (that only lines up at one font size). */
 .jira .key,
 .jira .status,
 .jira .who {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.3rem;
   white-space: nowrap;
 }
 .jira .key .type,
 .jira .status .prio,
 .jira .who .avatar {
+  align-self: center;
   vertical-align: 0;
   margin: 0;
 }
@@ -498,9 +504,9 @@
   }
   .jira li {
     grid-template-areas:
-      "issue summary more"
-      "issue meta    more"
-      "extra extra   extra";
+      "key    summary more"
+      "status meta    more"
+      "extra  extra   extra";
     row-gap: 0.2rem;
   }
   .jira .summary {
@@ -527,7 +533,7 @@
     grid-area: meta;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     column-gap: 0.75rem;
     font-size: 0.78rem;
     color: var(--muted);
@@ -564,9 +570,10 @@
       "extra   extra";
   }
   .jira .issue {
-    flex-direction: row;
+    grid-area: issue;
+    display: flex;
     flex-wrap: wrap;
-    align-items: center;
+    align-items: baseline;
     column-gap: 0.6rem;
   }
 }
@@ -778,10 +785,11 @@
      width so summaries line up from row to row. */
   grid-template-columns: 6.75rem minmax(0, 1fr) auto;
   grid-template-areas:
-    "top summary more"
-    "top who     more";
+    "key    summary more"
+    "status who     more";
   gap: 0.2rem 0.75rem;
   align-content: start;
+  align-items: baseline;
 }
 /* An open row sticks to the top of the frame until its preview has gone by. */
 .jall-list > li:has(> .extra:not([hidden])) > :is(.card, .pg) {
@@ -803,23 +811,27 @@
   padding-top: 0;
 }
 .jall .top {
-  grid-area: top;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
+  display: contents;
+}
+.jall .card .key {
+  grid-area: key;
+}
+.jall .card .status {
+  grid-area: status;
+  justify-self: start;
 }
 .jall .key,
 .jall .status,
 .jall .who {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.3rem;
   white-space: nowrap;
 }
 .jall .key .type,
 .jall .status .prio,
 .jall .who .avatar {
+  align-self: center;
   vertical-align: 0;
   margin: 0;
 }
@@ -843,7 +855,7 @@
 }
 .jall .who .name {
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 0.3rem;
 }
 .jall .card .expand {
@@ -1211,8 +1223,10 @@
       "who     who";
   }
   .jall .top {
-    flex-direction: row;
-    align-items: center;
+    grid-area: top;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
     gap: 0.2rem 0.6rem;
   }
   .jall .extra {
