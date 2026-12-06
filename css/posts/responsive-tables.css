@@ -236,9 +236,21 @@
   align-items: flex-start;
   gap: 0.2rem;
 }
+/* Badge, avatar and chevron are centred on their text, not nudged with
+   vertical-align (that only lines up at one font size). */
 .jira .key,
-.jira .status {
+.jira .status,
+.jira .who {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
   white-space: nowrap;
+}
+.jira .key .type,
+.jira .status .prio,
+.jira .who .avatar {
+  vertical-align: 0;
+  margin: 0;
 }
 .jira .summary {
   grid-area: summary;
@@ -248,7 +260,6 @@
 }
 .jira .who {
   grid-area: who;
-  white-space: nowrap;
 }
 .jira .dates {
   grid-area: dates;
@@ -341,7 +352,7 @@
     grid-area: meta;
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     column-gap: 0.75rem;
     font-size: 0.78rem;
     color: var(--muted);
@@ -378,7 +389,7 @@
   .jira .issue {
     flex-direction: row;
     flex-wrap: wrap;
-    align-items: baseline;
+    align-items: center;
     column-gap: 0.6rem;
   }
 }
