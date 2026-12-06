@@ -6,6 +6,9 @@
     <title>{% if title %}{{ title }} — {% endif %}Cristian Fraser</title>
     <meta name="description" content="{{ description or 'Cristian Fraser — blog' }}" />
     <link rel="stylesheet" href="/css/site.css" />
+    {%- for href in styles %}
+    <link rel="stylesheet" href="{{ href }}" />
+    {%- endfor %}
     <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Cristian Fraser — Blog" />
   </head>
   <body>

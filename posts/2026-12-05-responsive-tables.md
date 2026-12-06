@@ -1,0 +1,315 @@
+---
+title: "Thoughts on design: responsive tables"
+description: Tables shouldn't scroll sideways, and one column per data point is a habit from paper. A row can carry its own hierarchy.
+date: 2026-12-05
+styles:
+  - /css/posts/responsive-tables.css
+---
+
+Most tables on the web are still drawn as if they were printed: one column per data
+point, a header over each column, every row the same shape. That made sense on paper
+and on a 1280px monitor showing nothing else. It breaks the moment the table lands
+in a phone, a side panel, or a ticket description, and the usual fixes make it worse.
+
+While building [nw-tracker](https://nw-demo.crfrsr.io/?src=blog) I ended up
+rewriting nearly every table in it. These are the rules I came out with.
+
+## 1. Never scroll sideways
+
+A horizontal scrollbar inside a table means that a reader on a narrow screen sees
+the first three columns and has to guess the rest exist. Comparing a value at the far
+right with the name at the far left takes a drag, then a drag back. On a phone the
+scroll box also fights the page's own scrolling, and it clips anything that hangs out
+of a row, like tooltips and menus.
+
+So in nw-tracker the rule is plain: a table wider than its container is a table to
+fix, not one to scroll. The check is just as plain: the page's `scrollWidth` must
+equal its `clientWidth` at every width from 375px up.
+
+## 2. One data point per column is antiquated
+
+The column model treats every field as equal: the issue's summary gets one column,
+and so does the reporter's name. When space runs out it has three moves, all bad:
+
+- **Squeeze.** Every column wraps, rows grow five lines tall, and words break mid-way.
+- **Hide columns.** The data is gone, though you can often still sort by it.
+- **Stack into label/value cards.** Each row becomes a little form: `Created: Nov 11`,
+  `Updated: Jul 11`, … Nothing is lost, but nothing stands out either, and the list
+  gets very long. In nw-tracker, the tax-return page as cards was 11,250px tall on a
+  phone, about five codes per screen. Rebuilt as a row list it's 1,700px.
+
+## 3. A row can have its own hierarchy
+
+A row is not a strip of equal cells. It has a subject (the thing it is about), one
+or two figures that matter, and metadata that's useful but secondary. Email clients
+worked this out decades ago: an inbox row is a sender, a subject with a snippet, a
+date on the right and some label chips. Nobody calls that a table, but it is one,
+and it fits any width.
+
+So the shape I use now:
+
+- **Line 1:** the subject, and the figure that matters, on the right.
+- **Line 2:** the metadata, smaller and muted, joined with `·` or spread out.
+- **Badges** for state (status, category), and only when there's something to say.
+
+While the container is wide, the same rows line up under a header and look like a
+table. When it narrows, each row re-stacks into its hierarchy. Same markup, no
+second "mobile" rendering.
+
+## Example: a Jira issues table
+
+Here's the issues table from Jira, the kind that also gets embedded in a Confluence
+page or a ticket's description. That's a narrow container even on a wide monitor.
+Use the buttons, or drag the frame's corner.
+
+<figure class="demo">
+  <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <table class="classic">
+      <thead><tr><th>Key</th><th>Summary</th><th>T</th><th>Created</th><th>Updated</th><th>Assignee</th><th>Reporter</th><th>P</th><th>Status</th><th>Resolution</th><th>Linked issues</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="type story">S</span></td><td>Nov 11, 2026</td><td>Dec 3, 2026</td><td>Ana Rojas</td><td>Tomás Vidal</td><td><span class="prio high">⌃</span></td><td><span class="lozenge blue">In progress</span></td><td>Unresolved</td><td><a href="#">OPS-4</a>, <a href="#">OPS-6</a>, <a href="#">OPS-7</a></td></tr>
+        <tr><td><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="type story">S</span></td><td>Nov 9, 2026</td><td>Nov 30, 2026</td><td>Unassigned</td><td>Tomás Vidal</td><td><span class="prio low">⌄</span></td><td><span class="lozenge green">To do</span></td><td>Unresolved</td><td><a href="#">OPS-5</a></td></tr>
+        <tr><td><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="type bug">B</span></td><td>Oct 28, 2026</td><td>Dec 4, 2026</td><td>Lucía Paz</td><td>Ana Rojas</td><td><span class="prio high">⌃</span></td><td><span class="lozenge">In review</span></td><td>Unresolved</td><td></td></tr>
+        <tr><td><a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="type task">T</span></td><td>Oct 20, 2026</td><td>Nov 18, 2026</td><td>Unassigned</td><td>Lucía Paz</td><td><span class="prio low">⌄</span></td><td><span class="lozenge">Done</span></td><td>Done</td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <figcaption>At narrow widths it either squeezes every column or scrolls sideways. Atlassian's own tracker has open reports of both.</figcaption>
+</figure>
+
+The refactor keeps the rows, decides what each one is about, and orders the rest:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <ul class="jira">
+      <li class="head" aria-hidden="true"><span>Key</span><span>Summary</span><span>Assignee</span><span>Updated</span><span style="text-align:right">Status</span></li>
+      <li>
+        <a class="summary" href="#">Let users move between workspaces</a>
+        <span class="meta"><span class="key"><span class="type story">S</span> WEB-142</span><span class="who"><span class="avatar">AR</span>Ana Rojas</span><span class="updated"><span class="label">updated </span>2d ago</span><span class="linked">↔ 3 linked</span></span>
+        <span class="status"><span class="prio high">⌃</span><span class="lozenge blue">In progress</span></span>
+      </li>
+      <li>
+        <a class="summary" href="#">Detect unused attachments</a>
+        <span class="meta"><span class="key"><span class="type story">S</span> WEB-139</span><span class="who"><span class="avatar none">?</span>Unassigned</span><span class="updated"><span class="label">updated </span>5d ago</span></span>
+        <span class="status"><span class="prio low">⌄</span><span class="lozenge green">To do</span></span>
+      </li>
+      <li>
+        <a class="summary" href="#">Export fails for reports over 10 MB</a>
+        <span class="meta"><span class="key"><span class="type bug">B</span> WEB-131</span><span class="who"><span class="avatar">LP</span>Lucía Paz</span><span class="updated"><span class="label">updated </span>1d ago</span></span>
+        <span class="status"><span class="prio high">⌃</span><span class="lozenge">In review</span></span>
+      </li>
+      <li>
+        <a class="summary" href="#">Hide "last updated by" on public pages</a>
+        <span class="meta"><span class="key"><span class="type task">T</span> WEB-127</span><span class="who"><span class="avatar none">?</span>Unassigned</span><span class="updated"><span class="label">updated </span>17d ago</span></span>
+        <span class="status"><span class="prio low">⌄</span><span class="lozenge">Done</span></span>
+      </li>
+    </ul>
+  </div>
+  <figcaption>Wide: a table. Narrow: summary and status on line 1, key · assignee · updated on line 2. Very narrow: status drops to line 2.</figcaption>
+</figure>
+
+What went, and why:
+
+- **Created and Reporter** answer questions you ask about one issue, not about a
+  list. They belong on the issue page.
+- **Resolution** repeats Status ("Done" / "Unresolved").
+- **Linked issues** becomes a count ("↔ 3 linked"), shown only when there are any.
+- **Type and Priority** were already icons; they attach to the key and the status
+  instead of each taking a column.
+- **Dates** become relative ("2d ago"), which is what you scan for in a list anyway.
+
+## Examples from nw-tracker
+
+### Expense lines: two lines at every width
+
+The card-expenses list started as an eleven-column table: select, origin, statement
+close, purchase date, merchant, amount, installment, category, group, notes, actions.
+Now every row is two lines, at every width:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>Expense lines</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <ul class="expenses">
+      <li><span class="origin"><span class="src card">CC</span></span><span class="date">Dec 4</span><span class="pills"><span class="pill">Food</span></span><span class="vendor">Corner Café<span class="note">team breakfast</span></span><span class="amount num">$18.400</span></li>
+      <li><span class="origin"><span class="src card">CC</span></span><span class="date">Dec 3</span><span class="pills"><span class="pill">Travel</span></span><span class="vendor">Airline tickets<span class="note">holidays</span></span><span class="amount num"><span class="orig">US$412,00</span>$389.600<sup>2/6</sup></span></li>
+      <li><span class="origin"><span class="src debit">DB</span></span><span class="date">Dec 2</span><span class="pills"><span class="pill">Home</span></span><span class="vendor">Supermarket</span><span class="amount num">$64.990</span></li>
+      <li><span class="origin"><span class="src card">CC</span></span><span class="date">Dec 1</span><span class="pills"><span class="pill">Subscriptions</span></span><span class="vendor">Music streaming</span><span class="amount num"><span class="orig">US$11,99</span>$11.350</span></li>
+    </ul>
+  </div>
+  <figcaption>Origin is an icon in a gutter, category a pill, the note follows the merchant, the installment is a superscript on the amount. Under 26rem the foreign-currency original is dropped.</figcaption>
+</figure>
+
+The columns didn't disappear. They merged into the row:
+
+- origin became an icon, and the selection checkbox appears over it on hover;
+- category and group became pills;
+- installment became `2/6` on the amount;
+- actions and the note editor moved behind a `⋯` that opens a panel under the row;
+- statement close was dropped. It's on the statement, not the line.
+
+### P/L per account: a table while it fits
+
+This was a plain four-column table: account, this month, year to date, cumulative.
+It's still a table when there's room. Under 34rem each row puts the account and the
+number that matters most on line 1, and the other two figures, now labelled, on line 2:
+
+<figure class="demo">
+  <div class="demo-bar"><strong>P/L per account</strong><span class="demo-widths"></span></div>
+  <div class="demo-frame">
+    <ul class="pl">
+      <li class="head" aria-hidden="true"><span>Account</span><span>This month</span><span>YTD</span><span>Cumulative</span></li>
+      <li><span class="name">Index fund (global equities)</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="pos">+$212.300</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$1.904.100</span></span></span><span class="cum num pos">+$4.380.900</span></li>
+      <li><span class="name">Pension fund</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="neg">−$48.700</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$736.500</span></span></span><span class="cum num pos">+$2.115.000</span></li>
+      <li><span class="name">Savings account</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="pos">+$9.800</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$101.200</span></span></span><span class="cum num pos">+$290.400</span></li>
+      <li class="total"><span class="name">Total</span><span class="meta"><span class="month num"><span class="label">Month </span><span class="pos">+$173.400</span></span><span class="ytd num"><span class="label">YTD </span><span class="pos">+$2.741.800</span></span></span><span class="cum num pos">+$6.786.300</span></li>
+    </ul>
+  </div>
+  <figcaption>Wide: aligned columns under a header. Narrow: account and cumulative on line 1; month and YTD, labelled, on line 2.</figcaption>
+</figure>
+
+Other tables in the app went the same way:
+
+- **Monthly performance** had nine columns (month, closing balance, contributions,
+  P/L, % month, P/L YTD, accumulated…). Now it has no column labels at all: flows get
+  arrows, the result gets ▲/▼ coloured by sign, totals are a step smaller. Narrow, each
+  row becomes the period over its figures, closing first, with the result beside it.
+- **Holdings at a glance** went from nine columns to seven by stacking: each period
+  cell is % over P/L over that period's contributions, so the separate "day" and
+  "contributions" columns disappeared. At each breakpoint a lower-priority column
+  drops, and the narrowest version is name and today's value on line 1, month / year /
+  total under it.
+- **Mortgage payments** once had 41 columns, a spreadsheet pasted into a page. Each
+  pair of currency columns became one cell (UF on top, pesos muted underneath), and
+  the diagnostic columns went. Nine were left.
+
+## How it's built
+
+There's no `<table>` in the "after" versions. It's a list, and three CSS features do the work.
+
+**Subgrid** keeps columns aligned down the list while rows fit on one line. The list
+defines the columns, and each row borrows them:
+
+```css
+.pl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
+}
+.pl li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-areas: "name month ytd cum";
+}
+.pl .meta { display: contents; } /* month + ytd sit in their own columns */
+```
+
+**Container queries** decide when to re-stack, based on the width of the list's
+container, not the window's. That's what makes it work in a side panel or an
+embedded macro:
+
+```css
+.frame { container: pl / inline-size; }
+
+@container pl (max-width: 34rem) {
+  .pl { grid-template-columns: minmax(0, 1fr) max-content; }
+  .pl .head { display: none; }
+  .pl li { grid-template-areas: "name cum" "meta meta"; }
+  .pl .meta { grid-area: meta; display: flex; justify-content: space-between; }
+}
+```
+
+**Grid template areas** describe each layout as a picture, so moving a field to
+another line is a one-line change, and the DOM order (what a screen reader reads)
+stays the same.
+
+Some details that took a while to find:
+
+- **Pick breakpoints per list, not per site.** A list with long account names breaks
+  sooner than one with short ones. I measure the narrowest width where the one-line
+  version fits (in both languages), add 10%, and round up to a rem.
+- **Figures:** monospace or `tabular-nums`, right-aligned, `nowrap`. Names may
+  wrap (`overflow-wrap: anywhere`); numbers never do.
+- **Keep labels for line 2.** On one line the header names the columns; once the
+  header is gone, the secondary figures need their own small labels.
+- **Hide what's empty.** A row with no note shouldn't keep a blank line for it
+  (`:empty { display: none }`).
+- **Safari** drops a whole `@container` rule that names several containers
+  (`@container a (…), b (…)`). Use one container per rule.
+
+## Other tables worth refactoring
+
+Once you start looking, the column model is everywhere. Some refactors, as line 1 /
+line 2 / right side:
+
+- **Stripe payments:** customer and description / card brand ••4242 · date /
+  amount, with a status badge. The decline reason only on failed rows, instead of a
+  column that's empty for almost everyone.
+- **AWS EC2 instances**, 15+ columns behind a gear menu: name with a state dot /
+  `t3.medium · us-east-1a · i-0abc… · public IP` / status checks and age.
+- **Kubernetes pods** (`kubectl get pods -o wide`): pod name with the hash suffix
+  muted / node · IP · age / ready `2/2`, with a red badge for `CrashLoopBackOff` and
+  restarts only when there are any.
+- **Spotify's desktop track list** hides Album and Date added as the window shrinks.
+  Line 2 could be `artist · album · added 3d ago` instead. The mobile app already does
+  half of this.
+- **Salesforce opportunities:** name / account · owner · closes Jan 15 / amount,
+  with stage as a badge.
+- **Notion and Airtable table views** scroll sideways in a narrow page. Line 1 the
+  title property, line 2 the next few properties as small `label: value` chips.
+- **GitHub's file browser** hides the last-commit message when narrow. It could be a
+  muted line 2 under the file name.
+
+The counter-examples are just as familiar: Gmail's inbox, GitHub's issue and pull
+request lists, and Linear's issue list are all row lists with a hierarchy, and nobody
+misses the column headers.
+
+## What design systems say
+
+Most design systems still offer the three bad moves. GitHub's
+[Primer](https://primer.style/product/components/data-table/guidelines/) defines a
+table as "each column is a data point about the item", and its narrow-screen
+options are column widths, hiding columns, or horizontal scroll. It does suggest a
+list instead when the data reads better with hierarchy. Carbon and Atlassian's
+dynamic table don't say much about narrow widths.
+
+A few go further:
+
+- Shopify's [Polaris table](https://shopify.dev/docs/api/app-home/polaris-web-components/layout-and-structure/table)
+  renders as a list on narrow screens, and each column says where it goes in the list
+  row: `kicker`, `primary`, `secondary`, `inline`, or `labeled`. That's a per-row
+  hierarchy as an API.
+- GitLab's [Pajamas](https://design.gitlab.com/components/table) keeps horizontal
+  scroll only for data that must be compared across rows, and stacks otherwise,
+  driven by a container query.
+- MUI's DataGrid has a [list view](https://mui.com/x/react-data-grid/list-view/)
+  where you render each row yourself.
+
+## The short version
+
+- A table wider than its container is a bug.
+- Decide what each row is about. That goes first; its key figure goes on the right.
+- Merge, iconify or drop columns before you squeeze them.
+- Let rows be a table while they fit, and a stacked hierarchy when they don't.
+- Break on the container, not the window.
+
+<script>
+  // Width presets for the demo frames (dragging the corner works on desktop too).
+  for (const demo of document.querySelectorAll(".demo")) {
+    const frame = demo.querySelector(".demo-frame");
+    const bar = demo.querySelector(".demo-widths");
+    const presets = [["Full", "100%"], ["Tablet", "34rem"], ["Phone", "22rem"]];
+    for (const [label, width] of presets) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = label;
+      b.setAttribute("aria-pressed", String(width === "100%"));
+      b.addEventListener("click", () => {
+        frame.style.width = width;
+        for (const o of bar.children) o.setAttribute("aria-pressed", String(o === b));
+      });
+      bar.append(b);
+    }
+  }
+</script>

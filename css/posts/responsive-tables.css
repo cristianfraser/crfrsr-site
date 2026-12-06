@@ -1,0 +1,440 @@
+/* Demos for /blog/responsive-tables/. Each demo sits in a frame the reader can
+   resize; everything inside answers to the frame's width (container queries),
+   not the window's. */
+
+.demo {
+  /* Break out of the 44rem text column, up to 60rem, on wide screens. */
+  margin: 1.75rem calc(50% - min(30rem, 50vw - 1.25rem));
+}
+.demo-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.demo-bar strong {
+  color: var(--fg);
+  font-weight: 650;
+}
+.demo-widths {
+  display: flex;
+  gap: 0.3rem;
+}
+.demo-widths button {
+  font: inherit;
+  font-size: 0.72rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  color: var(--muted);
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  cursor: pointer;
+}
+.demo-widths button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.demo-frame {
+  container: demo / inline-size;
+  width: 100%;
+  min-width: 15rem;
+  max-width: 100%;
+  resize: horizontal;
+  overflow: auto;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 0.6rem;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+.demo figcaption {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ---- Shared bits ---- */
+.num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: right;
+}
+.muted {
+  color: var(--muted);
+}
+.pos {
+  color: #16a34a;
+}
+.neg {
+  color: #dc2626;
+}
+@media (prefers-color-scheme: dark) {
+  .pos {
+    color: #4ade80;
+  }
+  .neg {
+    color: #f87171;
+  }
+}
+.lozenge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border-radius: 0.2rem;
+  padding: 0.05rem 0.3rem;
+  background: color-mix(in srgb, var(--muted) 18%, transparent);
+}
+.lozenge.blue {
+  color: #1d4ed8;
+  background: color-mix(in srgb, #3b82f6 18%, transparent);
+}
+.lozenge.green {
+  color: #15803d;
+  background: color-mix(in srgb, #22c55e 18%, transparent);
+}
+@media (prefers-color-scheme: dark) {
+  .lozenge.blue {
+    color: #93c5fd;
+  }
+  .lozenge.green {
+    color: #86efac;
+  }
+}
+.type {
+  display: inline-grid;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.2rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: #fff;
+  vertical-align: -0.15rem;
+}
+.type.story {
+  background: #22a06b;
+}
+.type.bug {
+  background: #e2483d;
+}
+.type.task {
+  background: #388bff;
+}
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 1.2rem;
+  height: 1.2rem;
+  border-radius: 50%;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #fff;
+  background: #6d5dfc;
+  vertical-align: -0.3rem;
+  margin-right: 0.25rem;
+}
+.avatar.none {
+  background: var(--border);
+  color: var(--muted);
+}
+.prio {
+  font-weight: 700;
+  margin-right: 0.3rem;
+}
+.prio.high {
+  color: #e2483d;
+}
+.prio.low {
+  color: #388bff;
+}
+
+/* ---- Before: the classic table ---- */
+.classic {
+  border-collapse: collapse;
+  width: 100%;
+}
+.classic th {
+  text-align: left;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0.35rem 0.6rem 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: bottom;
+}
+.classic td {
+  padding: 0.5rem 0.6rem 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.classic a,
+.demo-frame a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ---- After: Jira issues as a row list ---- */
+.jira {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  /* key | summary | assignee | updated | priority + status */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content;
+  column-gap: 1rem;
+}
+.jira li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-areas: "key summary who updated status";
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.jira .head {
+  color: var(--muted);
+  font-weight: 600;
+  padding-top: 0;
+}
+.jira .meta {
+  display: contents;
+}
+.jira .key {
+  grid-area: key;
+  white-space: nowrap;
+}
+.jira .summary {
+  grid-area: summary;
+}
+.jira .who {
+  grid-area: who;
+  white-space: nowrap;
+}
+.jira .updated {
+  grid-area: updated;
+  white-space: nowrap;
+}
+.jira .status {
+  grid-area: status;
+  white-space: nowrap;
+  text-align: right;
+}
+.jira .meta .label,
+.jira .linked {
+  display: none;
+}
+.jira .head > span {
+  white-space: nowrap;
+}
+
+@container demo (max-width: 40rem) {
+  .jira {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+  .jira .head {
+    display: none;
+  }
+  .jira li {
+    grid-template-areas:
+      "summary status"
+      "meta    meta";
+    row-gap: 0.2rem;
+  }
+  .jira .summary {
+    font-weight: 550;
+  }
+  .jira .meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 0.75rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+  .jira .meta .label,
+  .jira .linked {
+    display: inline;
+  }
+}
+@container demo (max-width: 24rem) {
+  .jira li {
+    grid-template-areas:
+      "summary summary"
+      "meta    status";
+  }
+}
+
+/* ---- nw-tracker: expense lines, two lines at every width ---- */
+.expenses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.expenses li {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr) auto;
+  grid-template-areas:
+    "origin date   pills"
+    "origin vendor amount";
+  column-gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.expenses .origin {
+  grid-area: origin;
+  align-self: center;
+}
+.expenses .date {
+  grid-area: date;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.expenses .pills {
+  grid-area: pills;
+  text-align: right;
+  white-space: nowrap;
+}
+.expenses .pill {
+  font-size: 0.68rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 0 0.4rem;
+  color: var(--muted);
+}
+.expenses .vendor {
+  grid-area: vendor;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.expenses .note {
+  color: var(--muted);
+  font-size: 0.78rem;
+  margin-left: 0.35rem;
+}
+.expenses .amount {
+  grid-area: amount;
+  font-weight: 600;
+}
+.expenses sup {
+  font-size: 0.6rem;
+  color: var(--muted);
+  margin-left: 0.15rem;
+}
+.expenses .src {
+  display: inline-grid;
+  place-items: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 0.3rem;
+  font-size: 0.55rem;
+  font-weight: 700;
+  color: #fff;
+}
+.src.card {
+  background: #475569;
+}
+.src.debit {
+  background: #0f766e;
+}
+.expenses .orig {
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.75rem;
+  margin-right: 0.3rem;
+}
+@container demo (max-width: 26rem) {
+  .expenses .orig {
+    display: none;
+  }
+}
+
+/* ---- nw-tracker: P/L per account ---- */
+.pl {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content max-content max-content;
+  column-gap: 1.25rem;
+}
+.pl li {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  grid-template-areas: "name month ytd cum";
+  align-items: baseline;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.pl .head {
+  color: var(--muted);
+  font-weight: 600;
+  padding-top: 0;
+}
+.pl .head span:not(:first-child) {
+  text-align: right;
+}
+.pl .name {
+  grid-area: name;
+  overflow-wrap: anywhere;
+}
+.pl .meta {
+  display: contents;
+}
+.pl .month {
+  grid-area: month;
+  color: var(--muted);
+}
+.pl .ytd {
+  grid-area: ytd;
+  color: var(--muted);
+}
+.pl .cum {
+  grid-area: cum;
+  font-weight: 600;
+}
+.pl .label {
+  display: none;
+}
+.pl .total {
+  font-weight: 650;
+  border-bottom: 0;
+}
+@container demo (max-width: 34rem) {
+  .pl {
+    grid-template-columns: minmax(0, 1fr) max-content;
+  }
+  .pl .head {
+    display: none;
+  }
+  .pl li {
+    grid-template-areas:
+      "name cum"
+      "meta meta";
+  }
+  .pl .meta {
+    grid-area: meta;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 1rem;
+    font-size: 0.78rem;
+  }
+  .pl .label {
+    display: inline;
+  }
+}

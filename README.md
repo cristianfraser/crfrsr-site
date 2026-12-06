@@ -8,7 +8,8 @@ Built with [Eleventy](https://www.11ty.dev/) into `_site/`.
 
 - `index.html` is the homepage. It is a Nunjucks template and lists the 3 latest posts.
 - `posts/*.md` holds the blog posts, named `YYYY-MM-DD-slug.md`. Each one is served at `/blog/<slug>/`.
-  Front matter: `title`, `description` (shown in the post list), `date`.
+  Front matter: `title`, `description` (shown in the post list), `date`, and optionally
+  `styles`, a list of extra stylesheets for that post (e.g. `/css/posts/<slug>.css`).
 - `blog.njk` is the post list at `/blog/`. The Atom feed is at `/blog/feed.xml`.
 - `_includes/` holds the layouts (`base.njk`, `post.njk`). `css/site.css` holds the shared styles.
 - Markdown is run through Nunjucks too, so a literal `{{` or `{%` in a post must be wrapped in
