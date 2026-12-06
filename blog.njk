@@ -1,0 +1,18 @@
+---
+layout: base.njk
+title: Blog
+permalink: /blog/
+---
+<a class="back" href="/">&larr; Cristian Fraser</a>
+<h1>Blog</h1>
+<p class="tagline">Notes and write-ups. <a class="back" style="margin:0" href="/blog/feed.xml">Feed</a></p>
+
+<ul class="post-list">
+  {%- for post in collections.posts | reverse %}
+  <li>
+    <a href="{{ post.url }}">{{ post.data.title }}</a>
+    <time datetime="{{ post.date | isoDate }}">{{ post.date | readableDate }}</time>
+    {% if post.data.description %}<p class="summary">{{ post.data.description }}</p>{% endif %}
+  </li>
+  {%- endfor %}
+</ul>

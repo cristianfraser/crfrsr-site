@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% if title %}{{ title }} — {% endif %}Cristian Fraser</title>
+    <meta name="description" content="{{ description or 'Cristian Fraser — blog' }}" />
+    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Cristian Fraser — Blog" />
+  </head>
+  <body>
+    {{ content | safe }}
+    <footer>
+      <a href="/">crfrsr.io</a> · <a href="/blog/">Blog</a> · <a href="/blog/feed.xml">Feed</a>
+    </footer>
+  </body>
+</html>

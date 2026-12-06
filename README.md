@@ -1,13 +1,31 @@
 # crfrsr-site
 
-Personal site for [crfrsr.io](https://crfrsr.io) — projects and work history.
+Personal site for [crfrsr.io](https://crfrsr.io): projects, work history and a blog.
 
-A single static page (`index.html`), no build step, no dependencies.
+Built with [Eleventy](https://www.11ty.dev/) into `_site/`.
+
+## Layout
+
+- `index.html` is the homepage. It is a Nunjucks template and lists the 3 latest posts.
+- `posts/*.md` holds the blog posts, named `YYYY-MM-DD-slug.md`. Each one is served at `/blog/<slug>/`.
+  Front matter: `title`, `description` (shown in the post list), `date`.
+- `blog.njk` is the post list at `/blog/`. The Atom feed is at `/blog/feed.xml`.
+- `_includes/` holds the layouts (`base.njk`, `post.njk`). `css/site.css` holds the shared styles.
+- Markdown is run through Nunjucks too, so a literal `{{` or `{%` in a post must be wrapped in
+  `{% raw %}…{% endraw %}`.
+
+## Local
+
+```bash
+npm install
+npm start        # http://localhost:8080, live reload
+npm run build    # writes _site/
+```
 
 ## Hosting
 
-- **Cloudflare Pages**, git-connected to this repo: production branch `main`, no build
-  command, build output directory `/`. Every push to `main` deploys.
+- **Cloudflare Pages**, git-connected to this repo: production branch `main`, build
+  command `npm run build`, build output directory `_site`. Every push to `main` deploys.
 - **Domains:** `crfrsr.io` + `www.crfrsr.io` point at the Pages project
   (Namecheap Advanced DNS: `@`/`www` → the Cloudflare Pages host).
 
