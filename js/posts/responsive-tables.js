@@ -122,18 +122,13 @@ for (const demo of document.querySelectorAll(".demo")) {
   // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
   const shrunk = (from) => { if (box().offsetWidth < from) frame.dispatchEvent(new Event("demo-shrunk")); };
   // "← drag here" stays until the reader touches this demo's bar or buttons; it
-  // bounces now and then, only while the bar is on screen. Beside the bar when there's room
-  // before the window's edge, otherwise up the bar itself.
+  // bounces now and then, only while the bar is on screen. Full leaves room for it (.room)
+  // until a width button is pressed; a drag starts from there.
   const hint = Object.assign(document.createElement("span"), { className: "demo-drag-hint" });
   hint.setAttribute("aria-hidden", "true");
   hint.innerHTML = '<span class="arr">←</span> drag here';
   drag.append(hint);
   let hinting = true;
-  const placeHint = () => {
-    if (!hinting) return;
-    const room = innerWidth - drag.getBoundingClientRect().right;
-    hint.classList.toggle("vertical", room < 6.5 * rem());
-  };
   // One short bounce, then a pause of 12–15s (random, so the demos don't bounce
   // in step). A bounce that falls due off screen is skipped; the next one comes
   // a second after the bar is back on screen.
@@ -150,14 +145,14 @@ for (const demo of document.querySelectorAll(".demo")) {
   const stopTug = () => { hinting = false; clearTimeout(timer); stage.classList.remove("hint"); };
   new IntersectionObserver(([e]) => {
     if (!hinting || touch.matches) return stage.classList.remove("hint");
-    placeHint();
     stage.classList.add("hint");
     onScreen = e.isIntersecting;
     if (onScreen && !timer) timer = setTimeout(bounce, 1000);
   }).observe(drag);
-  addEventListener("resize", placeHint);
   const presets = [[`Full (${appW})`, ""], ["Tablet", "34rem"], ["Phone", "22rem"]];
   const set = (width) => {
+    // Room for "← drag here" beside a desktop Full (not a narrow window's sheet).
+    stage.classList.toggle("room", hinting && width === "" && !narrow() && !touch.matches);
     atFull = width === "";
     if (narrow()) {
       // Phone fits the sheet to the screen: no sideways scroll but the table's.
@@ -279,7 +274,6 @@ for (const demo of document.querySelectorAll(".demo")) {
   const now = Object.assign(document.createElement("span"), { className: "now" });
   bar.append(now);
   const sync = () => {
-    placeHint();
     const w = box().offsetWidth;
     const phone = narrow() ? page.clientWidth - 2.5 * rem() : 22 * rem();
     const targets = [fullW(), 34 * rem(), phone];

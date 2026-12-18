@@ -126,6 +126,14 @@
         max-width: none;
         margin-left: calc((100% - var(--w)) / 2);
       }
+      /* Full while "← drag here" shows: the frame's right edge stays --room clear
+         of the window's (bar, hint and its bounce), the left the usual 1.25rem.
+         Centred when that fits; otherwise narrower, and moved left just enough. */
+      .stage.full.room {
+        --room: 7.5rem;
+        --w: min(var(--app-w, 1200px), calc(100vw - 1.25rem - var(--room)));
+        margin-left: calc((100% - var(--w)) / 2 - max(0px, var(--room) - (100vw - var(--w)) / 2));
+      }
       /* Phones and touch screens: presets only (no bar, so no label either). */
       @media (max-width: 30rem), (hover: none) and (pointer: coarse) {
         html .drag { display: none; }
@@ -172,7 +180,8 @@
       }
       /* "← drag here" beside the bar, bouncing toward it, until the reader touches
          that frame's bar or width buttons; only while the bar is on screen (the
-         script). Beside the bar where there's room; where there isn't, up the bar. */
+         script). While it shows, Full leaves room for it on the right (.room):
+         the frame narrows, or moves left, rather than the hint covering it. */
       .drag-hint {
         position: absolute;
         top: 50%;
@@ -187,14 +196,6 @@
       /* One bounce, outward first; the script repeats it every 12–15s. */
       .drag-hint.bounce { animation: drag-hint 0.9s cubic-bezier(0.28, 0.84, 0.42, 1); }
       .stage.hint .drag-hint { display: block; }
-      .drag-hint.vertical {
-        top: auto;
-        bottom: calc(50% + 1.9rem);
-        left: 50%;
-        translate: -50% 0;
-        writing-mode: vertical-rl;
-      }
-      .drag-hint.vertical .arr { text-orientation: upright; }
       @keyframes drag-hint {
         0%, 100% { transform: translateX(0); }
         36% { transform: translateX(6px); }
@@ -1515,16 +1516,13 @@
         // A narrower width tells the "Scroll →" hint (it waits to see if you scroll).
         const shrunk = (from) => { if (stage.offsetWidth < from) frame.dispatchEvent(new Event("shrunk")); };
         // "← drag here" stays until the reader touches this frame's bar or width
-        // buttons; it bounces only while the bar is on screen. Beside the bar when
-        // there's room before the window's edge, otherwise up the bar itself.
+        // buttons; it bounces only while the bar is on screen. Full leaves room for
+        // it (.room) until a width button is pressed; a drag starts from there.
         const hint = Object.assign(document.createElement("span"), { className: "drag-hint" });
         hint.setAttribute("aria-hidden", "true");
         hint.innerHTML = '<span class="arr">←</span> drag here';
         drag.append(hint);
         let hinting = true;
-        const placeHint = () => {
-          if (hinting) hint.classList.toggle("vertical", innerWidth - drag.getBoundingClientRect().right < 6.5 * rem());
-        };
         // One short bounce, then a pause of 12–15s (random, so the frames don't
         // bounce in step). One due off screen is skipped; the next comes a second
         // after the bar is back on screen.
@@ -1541,13 +1539,12 @@
         const stopTug = () => { hinting = false; clearTimeout(timer); stage.classList.remove("hint"); };
         new IntersectionObserver(([e]) => {
           if (!hinting || touch.matches) return stage.classList.remove("hint");
-          placeHint();
-          stage.classList.add("hint");
+          stage.classList.add("hint", "room");
           onScreen = e.isIntersecting;
           if (onScreen && !timer) timer = setTimeout(bounce, 1000);
         }).observe(drag);
-        addEventListener("resize", placeHint);
         const set = (width) => {
+          stage.classList.toggle("room", hinting && width === "" && !touch.matches);
           stage.style.width = width;
           stage.classList.toggle("full", width === "");
           stage.style.marginLeft = "";
@@ -1618,7 +1615,6 @@
         const now = Object.assign(document.createElement("span"), { className: "now" });
         bar.append(now);
         new ResizeObserver(() => {
-          placeHint();
           const w = stage.offsetWidth;
           const targets = [fullW(), 34 * rem(), 22 * rem()];
           let pressed = stage.classList.contains("full") ? 0 : -1;

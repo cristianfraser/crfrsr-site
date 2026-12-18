@@ -66,6 +66,14 @@
   max-width: none;
   margin-left: calc((100% - var(--w)) / 2);
 }
+/* Full while "← drag here" shows: the frame's right edge stays --room clear of
+   the window's (bar, hint and its bounce), the left the usual 1.25rem. Centred
+   when that fits; otherwise narrower, and moved left just enough. */
+.demo-stage.full.room {
+  --room: 7.5rem;
+  --w: min(var(--app-w, 60rem), calc(100vw - 1.25rem - var(--room)));
+  margin-left: calc((100% - var(--w)) / 2 - max(0px, var(--room) - (100vw - var(--w)) / 2));
+}
 /* The page is set in JetBrains Mono; the demos are apps, so they get the
    system's own UI font, with the generic sans-serif as the last fallback. */
 .demo-frame {
@@ -134,8 +142,8 @@ html.demo-dragging * {
 }
 /* "← drag here" beside the bar, bouncing toward it, until the reader touches
    that demo's bar or width buttons; only while the bar is on screen (the
-   script). Beside the bar where there's room; where there isn't (a frame at the
-   window's edge), it runs up the bar itself, above the grip. */
+   script). While it shows, Full leaves room for it on the right (.room): the
+   frame narrows, or moves left, rather than the hint covering the table. */
 .demo-drag-hint {
   position: absolute;
   top: 50%;
@@ -153,16 +161,6 @@ html.demo-dragging * {
 /* One bounce, outward first; the script repeats it every 12–15s. */
 .demo-drag-hint.bounce {
   animation: drag-hint 0.9s cubic-bezier(0.28, 0.84, 0.42, 1);
-}
-.demo-drag-hint.vertical {
-  top: auto;
-  bottom: calc(50% + 1.9rem);
-  left: 50%;
-  translate: -50% 0;
-  writing-mode: vertical-rl;
-}
-.demo-drag-hint.vertical .arr {
-  text-orientation: upright;
 }
 @keyframes drag-hint {
   0%, 100% { transform: translateX(0); }
