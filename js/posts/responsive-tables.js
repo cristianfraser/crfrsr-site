@@ -321,6 +321,16 @@ for (const frame of document.querySelectorAll(".demo-frame")) {
   }, { passive: true });
   new ResizeObserver(() => { if (!overflows()) nudge.hidden = true; }).observe(frame);
 }
+// Version 1 / Version 2 in a demo's bar: one version of the after at a time
+// (its list and the note above it).
+for (const demo of document.querySelectorAll(".demo:has([data-ver])")) {
+  const buttons = [...demo.querySelectorAll("[data-ver]")];
+  const show = (v) => {
+    buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ver === v)));
+    for (const el of demo.querySelectorAll("[data-version]")) el.hidden = el.dataset.version !== v;
+  };
+  for (const b of buttons) b.addEventListener("click", () => show(b.dataset.ver));
+}
 // ⋯ opens the panel with the fields left out of the list.
 // Row checkboxes with a select-all in the header (Workday's list starts with all selected).
 for (const list of document.querySelectorAll(".cands")) {
@@ -355,6 +365,7 @@ for (const demo of document.querySelectorAll(".demo:has(.cols-pop)")) {
   const pop = demo.querySelector(".cols-pop");
   const frame = demo.querySelector(".demo-frame");
   const btn = demo.querySelector(".cols-btn");
+  // Default / All sit in the bar and again at the top of the picker.
   const presets = [...demo.querySelectorAll("[data-cols]")];
   const fields = [...pop.querySelectorAll("input[value]")];
   const groups = [...pop.querySelectorAll("input[data-group]")];
@@ -370,8 +381,9 @@ for (const demo of document.querySelectorAll(".demo:has(.cols-pop)")) {
     }
     const isDefault = fields.every((f) => f.checked === (f.disabled || defaults.has(f.value)));
     const isAll = fields.every((f) => f.checked);
-    presets[0].setAttribute("aria-pressed", String(isDefault));
-    presets[1].setAttribute("aria-pressed", String(isAll));
+    for (const b of presets) {
+      b.setAttribute("aria-pressed", String(b.dataset.cols === "all" ? isAll : isDefault));
+    }
     const picked = fields.reduce((n, f) => n + (f.checked ? Number(f.dataset.n || 1) : 0), 0);
     pop.querySelector(".cols-count").textContent = `${picked} of 46`;
     if (!sc) return;
@@ -412,13 +424,26 @@ for (const demo of document.querySelectorAll(".demo:has(.cols-pop)")) {
     });
   }
   for (const f of fields) f.addEventListener("change", apply);
-  presets.forEach((b, i) => b.addEventListener("click", () => { set(i === 1); apply(); }));
+  for (const b of presets) b.addEventListener("click", () => { set(b.dataset.cols === "all"); apply(); });
   // The picker sits in the top layer (the frame scrolls), placed under its button.
-  pop.addEventListener("toggle", (e) => {
+  // Pick… or the gear in the app's own bar opens it; the gear's sits under its right edge.
+  let from = btn;
+  for (const b of demo.querySelectorAll(`[popovertarget="${pop.id}"]`)) {
+    b.addEventListener("click", () => { from = b; });
+  }
+  // Placed in the frame before the popup's first paint. "toggle" fires as its own
+  // task after the popup is shown, so a paint can slip in first and show it, for a
+  // frame, where the page flow puts it (the frame's top left). beforetoggle comes
+  // while it's still hidden (no width to measure yet), and a frame callback queued
+  // from there runs once it's shown but before anything is painted.
+  pop.addEventListener("beforetoggle", (e) => {
     if (e.newState !== "open") return;
-    const r = btn.getBoundingClientRect();
-    pop.style.top = `${r.bottom + 6}px`;
-    pop.style.left = `${Math.max(8, Math.min(r.left, innerWidth - pop.offsetWidth - 8))}px`;
+    requestAnimationFrame(() => {
+      const r = from.getBoundingClientRect();
+      const x = from === btn ? r.left : r.right - pop.offsetWidth;
+      pop.style.top = `${r.bottom + 6}px`;
+      pop.style.left = `${Math.max(8, Math.min(x, innerWidth - pop.offsetWidth - 8))}px`;
+    });
   });
   addEventListener("scroll", () => pop.matches(":popover-open") && pop.hidePopover(), { passive: true });
   set(false);
@@ -488,6 +513,27 @@ for (const sc of document.querySelectorAll(".jall")) {
     }
   }).observe(sc);
   go(0);
+}
+// A frame scrolls on its own, so its header row sticks to the frame's top. When
+// the page has scrolled that top under the page's sticky title and tabs, the
+// header (and an open row under it) moves down by that much, so it shows just
+// below the tabs instead of behind them.
+const pageBar = document.querySelector(".examples.tabbed > .ex-tabs");
+if (pageBar) {
+  const frames = [...document.querySelectorAll(".demo-frame:has(li.head)")];
+  const place = () => {
+    const below = pageBar.getBoundingClientRect().bottom;
+    for (const f of frames) {
+      if (!f.offsetParent) continue; // in a hidden tab or version
+      const r = f.getBoundingClientRect();
+      const off = Math.min(Math.max(0, below - r.top - f.clientTop), Math.max(0, f.clientHeight - 2 * 16 * 3));
+      f.style.setProperty("--page-off", `${off}px`);
+    }
+  };
+  addEventListener("scroll", place, { passive: true });
+  addEventListener("resize", place);
+  document.addEventListener("click", () => requestAnimationFrame(place));
+  place();
 }
 // The "after" lists' header rows stick to the top of their frame; an open row
 // sticks just under them, so it needs their height.

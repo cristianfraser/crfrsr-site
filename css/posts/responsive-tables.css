@@ -203,11 +203,16 @@ html.demo-dragging * {
     animation: none;
   }
 }
-.demo figcaption {
+.demo figcaption,
+.demo .demo-note {
   margin-top: 0.45rem;
   font-size: 0.6875rem;
   line-height: 1.6;
   color: var(--muted);
+}
+/* A caption above the frame, between the controls and the demo. */
+.demo .demo-note {
+  margin: -0.2rem 0 0.5rem;
 }
 
 /* ---- Shared bits ---- */
@@ -416,10 +421,35 @@ html.demo-dragging * {
    The shadow fills the frame's top padding above it, so rows don't peek. ---- */
 .demo-frame li.head {
   position: sticky;
-  top: 0;
+  top: var(--page-off, 0px); /* below the page's sticky title and tabs, if the frame's top is under them */
   z-index: 5;
   background: Canvas;
   box-shadow: 0 -0.75rem 0 Canvas, 0 1px 0 var(--border);
+}
+
+/* ---- After: each row's main part (everything but its ⋯ panel) is one box,
+   laid out on the row's own grid (subgrid both ways, so the row's named areas
+   still place its items). An open row's main part sticks under the header row
+   while its panel scrolls by, and leaves with the row's end. ---- */
+.demo-frame li > .main {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-row: 1 / -2; /* every row of the row's grid but the panel's */
+  grid-template-columns: subgrid;
+  grid-template-rows: subgrid;
+  align-items: inherit;
+}
+.demo-frame li:has(> .extra:not([hidden])) > .main {
+  position: sticky;
+  /* The row's top padding stays as a gap under the header (the first shadow
+     fills it); the last two pad the bottom and draw a rule there. */
+  top: calc(var(--page-off, 0px) + var(--head-h, 0px) + 0.5rem);
+  z-index: 3;
+  background: Canvas;
+  box-shadow:
+    0 -0.5rem 0 Canvas,
+    0 0.5rem 0 Canvas,
+    0 calc(0.5rem + 1px) 0 var(--border);
 }
 
 /* ---- After: Jira issues as a row list ---- */
@@ -559,11 +589,10 @@ html.demo-dragging * {
   gap: 0.5rem 1rem;
   margin: 0;
 }
+/* Labels smaller than their values, in sentence case, as in Jira's grouped list. */
 .extra dt {
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   color: var(--muted);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
 }
 .extra dd {
   margin: 0;
@@ -737,6 +766,33 @@ html.demo-dragging * {
   padding-left: 0.9rem;
   margin-bottom: 0.5rem;
   font-weight: 600;
+}
+/* The gear sits at the bar's right end, which is the frame's visible right edge:
+   the bar is as wide as the frame and sticks, so it never scrolls away. */
+.app-bar:has(.cols-gear) {
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.cols-gear {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  color: #44546f;
+  cursor: pointer;
+}
+.cols-gear:hover {
+  background: #091e420f;
+}
+.cols-gear svg {
+  width: 1.15rem;
+  height: 1.15rem;
 }
 .jb {
   width: max-content;
@@ -957,7 +1013,7 @@ html.demo-dragging * {
 /* An open row sticks to the top of the frame until its preview has gone by. */
 .jall-list > li:has(> .extra:not([hidden])) > :is(.card, .pg) {
   position: sticky;
-  top: var(--head-h, 0px); /* just under the sticky header row */
+  top: calc(var(--page-off, 0px) + var(--head-h, 0px)); /* just under the sticky header row */
   background: Canvas;
   box-shadow: 0 1px 0 var(--border);
 }
@@ -1221,6 +1277,10 @@ html.demo-dragging * {
   padding: 0.1rem 0.55rem;
   cursor: pointer;
 }
+.cols-top button[aria-pressed="true"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
 .cols-groups,
 .cols-groups ul {
   list-style: none;
@@ -1274,7 +1334,7 @@ html.demo-dragging * {
    (--row-h is the row's height, set by the script). */
 .jall .extra h4 {
   position: sticky;
-  top: calc(var(--head-h, 0px) + var(--row-h, 0px));
+  top: calc(var(--page-off, 0px) + var(--head-h, 0px) + var(--row-h, 0px));
   z-index: 1;
   background: var(--card);
   padding: 0.6rem 0 0.3rem;
@@ -1590,6 +1650,10 @@ html.demo-dragging * {
   border-radius: 0.2rem;
   padding: 0.05rem 0.3rem;
 }
+.cands .badge.no-show {
+  color: #b91c1c;
+  background: color-mix(in srgb, #ef4444 18%, transparent);
+}
 .cands .meta {
   display: contents;
 }
@@ -1618,7 +1682,7 @@ html.demo-dragging * {
   color: var(--accent);
   background: none;
   border: 1px solid var(--accent);
-  border-radius: 999px;
+  border-radius: 0.2rem; /* the badge's shape */
   padding: 0.1rem 0.7rem;
   cursor: pointer;
   white-space: nowrap;
@@ -1674,6 +1738,59 @@ html.demo-dragging * {
       "pick  name  action more"
       ".     meta  meta   meta"
       "extra extra extra  extra";
+  }
+}
+
+/* Version 2: every field on the row, no ⋯. Line 1 has the main fields in
+   columns; line 2, under them, the rest in small muted text. */
+.cands-v2 {
+  /* checkbox | name (over the rest) | step | applied | CV | action */
+  grid-template-columns: max-content minmax(0, 1fr) max-content max-content max-content max-content;
+}
+.cands-v2 li {
+  grid-template-areas:
+    "pick name step applied cv  action"
+    ".    sub  sub  sub     sub action";
+}
+.cands-v2 .cv {
+  grid-area: cv;
+  white-space: nowrap;
+}
+.cands-v2 .sub {
+  grid-area: sub;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.cands-v2 .sub > * + *::before,
+.cands-v2 .meta > * + *::before {
+  content: "· ";
+}
+.cands-v2 .meta > * + *::before {
+  display: none;
+}
+@container demo (max-width: 40rem) {
+  .cands-v2 {
+    grid-template-columns: max-content minmax(0, 1fr) max-content;
+  }
+  .cands-v2 li {
+    grid-template-areas:
+      "pick name action"
+      ".    meta action"
+      ".    sub  action";
+  }
+  .cands-v2 .meta > * + *::before {
+    display: inline;
+  }
+}
+@container demo (max-width: 24rem) {
+  .cands-v2 li {
+    grid-template-areas:
+      "pick name action"
+      ".    meta meta"
+      ".    sub  sub";
   }
 }
 
@@ -1824,7 +1941,7 @@ html.demo-dragging * {
 .examples-wrap > .ex-title,
 .examples.tabbed > .ex-tabs {
   position: sticky;
-  z-index: 5;
+  z-index: 10; /* above a demo's sticky header row (5) */
   background: Canvas;
   box-shadow: 0 0 0 100vmax Canvas;
   clip-path: inset(0 -100vmax);
@@ -1864,11 +1981,13 @@ html.demo-dragging * {
   }
   .bp-sheet > :not(.demo),
   .bp-sheet .demo-bar,
+  .bp-sheet .demo-note,
   .bp-sheet figcaption {
     max-width: calc(100vw - 2.5rem);
     box-sizing: border-box;
   }
   .bp-sheet .demo-bar,
+  .bp-sheet .demo-note,
   .bp-sheet figcaption {
     position: sticky;
     left: 0; /* from the box's padding edge, so 1.25rem from the screen's */
