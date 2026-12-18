@@ -81,23 +81,24 @@ phone, still serves the column table. Stripe's payments list does exactly that
 that split. The same rows can be the web table too, switching layout on the
 container's width instead of on the device.
 
-The smallest version of the idea: five columns from a Jira issues list, then the same
-four issues as rows. Use the buttons<span class="drag-only">, or drag the frame's right edge</span>.
+The smallest version of the idea: four issues from a Jira issues list with its default
+columns, then the same four issues as rows. Use the buttons<span class="drag-only">, or drag the frame's right edge</span>.
 
 <figure class="demo mini" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
-  <div class="demo-frame jira-look">
-    <table class="classic">
-      <thead><tr><th>Key</th><th>Summary</th><th>Status</th><th>Assignee</th><th>Updated</th></tr></thead>
+  <div class="demo-frame jira-look jb-look">
+    <div class="app-bar">4 issues</div>
+    <table class="classic jb">
+      <thead><tr><th class="pin cbc"><span class="cb"></span></th><th class="pin work">Work</th><th data-f="Assignee">Assignee</th><th data-f="Reporter">Reporter</th><th data-f="P">Priority</th><th data-f="Status">Status</th><th data-f="Resolution">Resolution</th><th data-f="Created">Created</th><th data-f="Updated">Updated</th><th data-f="Due">Due date</th><th class="acts"></th></tr></thead>
       <tbody>
-        <tr><td class="keycell"><span class="type story" title="Story">S</span><a href="#">WEB-142</a></td><td><a href="#">Let users move between workspaces</a></td><td><span class="lozenge blue">In progress</span></td><td>Ana Rojas</td><td>Dec 3, 2026</td></tr>
-        <tr><td class="keycell"><span class="type story" title="Story">S</span><a href="#">WEB-139</a></td><td><a href="#">Detect unused attachments</a></td><td><span class="lozenge">To do</span></td><td>Unassigned</td><td>Nov 30, 2026</td></tr>
-        <tr><td class="keycell"><span class="type bug" title="Bug">B</span><a href="#">WEB-131</a></td><td><a href="#">Export fails for reports over 10 MB</a></td><td><span class="lozenge blue">In review</span></td><td>Lucía Paz</td><td>Dec 4, 2026</td></tr>
-        <tr><td class="keycell"><span class="type task" title="Task">T</span><a href="#">WEB-127</a></td><td><a href="#">Hide "last updated by" on public pages</a></td><td><span class="lozenge green">Done</span></td><td>Unassigned</td><td>Nov 18, 2026</td></tr>
+        <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type story" title="Story">S</span> <a href="#">WEB-142</a> <span class="sum">Let users move between workspaces</span></span></td><td data-f="Assignee"><span class="who"><span class="avatar">AR</span>Ana Rojas</span></td><td data-f="Reporter"><span class="who"><span class="avatar">TV</span>Tomás Vidal</span></td><td data-f="P"><span class="prio high" aria-hidden="true"></span>High</td><td data-f="Status"><span class="lozenge blue">In progress</span></td><td data-f="Resolution">Unresolved</td><td data-f="Created">Nov 11, 2026</td><td data-f="Updated">Dec 3, 2026</td><td data-f="Due">Dec 12, 2026</td><td class="acts">⋯</td></tr>
+        <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type story" title="Story">S</span> <a href="#">WEB-139</a> <span class="sum">Detect unused attachments</span></span></td><td data-f="Assignee"><span class="who"><span class="avatar none">?</span>Unassigned</span></td><td data-f="Reporter"><span class="who"><span class="avatar">TV</span>Tomás Vidal</span></td><td data-f="P"><span class="prio low" aria-hidden="true"></span>Low</td><td data-f="Status"><span class="lozenge ">To do</span></td><td data-f="Resolution">Unresolved</td><td data-f="Created">Nov 9, 2026</td><td data-f="Updated">Nov 30, 2026</td><td data-f="Due">—</td><td class="acts">⋯</td></tr>
+        <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type bug" title="Bug">B</span> <a href="#">WEB-131</a> <span class="sum">Export fails for reports over 10 MB</span></span></td><td data-f="Assignee"><span class="who"><span class="avatar">LP</span>Lucía Paz</span></td><td data-f="Reporter"><span class="who"><span class="avatar">AR</span>Ana Rojas</span></td><td data-f="P"><span class="prio high" aria-hidden="true"></span>High</td><td data-f="Status"><span class="lozenge blue">In review</span></td><td data-f="Resolution">Unresolved</td><td data-f="Created">Oct 28, 2026</td><td data-f="Updated">Dec 4, 2026</td><td data-f="Due">Dec 8, 2026</td><td class="acts">⋯</td></tr>
+        <tr><td class="pin cbc"><span class="cb"></span></td><td class="pin work"><span class="wk"><span class="type task" title="Task">T</span> <a href="#">WEB-127</a> <span class="sum">Hide &quot;last updated by&quot; on public pages</span></span></td><td data-f="Assignee"><span class="who"><span class="avatar none">?</span>Unassigned</span></td><td data-f="Reporter"><span class="who"><span class="avatar">LP</span>Lucía Paz</span></td><td data-f="P"><span class="prio low" aria-hidden="true"></span>Low</td><td data-f="Status"><span class="lozenge green">Done</span></td><td data-f="Resolution">Done</td><td data-f="Created">Oct 20, 2026</td><td data-f="Updated">Nov 18, 2026</td><td data-f="Due">—</td><td class="acts">⋯</td></tr>
       </tbody>
     </table>
   </div>
-  <figcaption>Five columns of equal weight. Narrow, the summary wraps to a word per line, or the table scrolls.</figcaption>
+  <figcaption>Jira's default columns, each at a fixed width, so even four issues make a table wider than the app: it scrolls sideways at any width. Narrow, you see the key and summary and little else.</figcaption>
 </figure>
 
 <figure class="demo mini" data-app="1200">

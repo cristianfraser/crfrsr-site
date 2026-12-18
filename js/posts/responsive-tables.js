@@ -32,6 +32,8 @@ for (const box of document.querySelectorAll(".examples")) {
   };
   box.prepend(list);
   box.classList.add("tabbed");
+  // The afters' header rows stick just under the title and tabs (--ex-bar-h).
+  new ResizeObserver(() => box.style.setProperty("--ex-tabs-h", `${list.offsetHeight}px`)).observe(list);
   // The section's title and the tabs stay on top while you read an example; the
   // intro between them scrolls away. Both stick only inside the examples.
   const title = box.parentElement.querySelector(":scope > h2#examples") ?? [...box.parentElement.children].slice(0, [...box.parentElement.children].indexOf(box)).reverse().find((e) => e.tagName === "H2");
@@ -72,19 +74,14 @@ for (const ex of document.querySelectorAll(".example")) {
     textContent: "On a phone, an unresponsive table costs you one of two things: the whole page scrolls sideways (Full), or the table is squashed into the screen and scrolls on its own (Phone).",
   });
   (sheet.querySelector(":scope > h3") ?? sheet.firstChild).after(note);
-  // The "afters" get a box too, just around the demo, so their buttons can also
-  // go wider than the screen (Full is the app's width there, not the table's).
-  for (const fig of ex.querySelectorAll(":scope > figure.demo")) {
-    const box = Object.assign(document.createElement("div"), { className: "bp" });
-    const inner = Object.assign(document.createElement("div"), { className: "bp-sheet" });
-    fig.before(box);
-    box.append(inner);
-    inner.append(fig);
-  }
+  // The "afters" get no box: one that scrolls sideways would also be the
+  // scroller their sticky header rows stick to, and they'd stop sticking to the
+  // page. They stay within the screen, as on a desktop (Full is the window's width).
 }
 // Width presets, and a drag bar on each frame's right edge. The frame sits in a
 // stage that holds the width; the buttons follow it, dragged or not. Every demo
-// starts at Full: the app's own content width in a 1440px window (data-app on the
+// starts at the viewport's width (Full on a desktop, Phone in a narrow window).
+// Full is the app's own content width in a 1440px window (data-app on the
 // figure: 1200px beside a sidebar, 1440px for top-nav apps, less for a side pane).
 const rem = () => parseFloat(getComputedStyle(document.documentElement).fontSize);
 // Phones and touch screens get the presets only: no bar, so no "drag here" either.
@@ -167,8 +164,11 @@ for (const demo of document.querySelectorAll(".demo")) {
     stage.classList.toggle("full", width === "");
     stage.style.marginLeft = "";
   };
-  narrowMQ.addEventListener("change", () => set(""));
-  set("");
+  // Each demo opens at the viewport's width: Full on a desktop (the app's width,
+  // within the window), Phone in a narrow window (the sheet fits the screen).
+  const start = () => set(narrow() ? "22rem" : "");
+  narrowMQ.addEventListener("change", start);
+  start();
   const buttons = presets.map(([label, width]) => {
     const b = document.createElement("button");
     b.type = "button";
@@ -296,6 +296,23 @@ for (const demo of document.querySelectorAll(".demo")) {
     const table = frame.querySelector("table");
     if (table) new ResizeObserver(() => { if (table.offsetWidth) requestAnimationFrame(refit); }).observe(table);
   }
+}
+// A shadow on the frame's right edge while there's more table to the right
+// (see .more-right): from the first load until it's scrolled to the end.
+for (const frame of document.querySelectorAll(".demo-frame")) {
+  const stage = frame.parentElement;
+  if (!stage?.classList.contains("demo-stage")) continue;
+  const update = () => {
+    const more = frame.scrollWidth - frame.clientWidth - Math.abs(frame.scrollLeft) > 1;
+    stage.classList.toggle("more-right", more);
+    // Keep it inside a vertical scrollbar (the frame's border is 1px a side).
+    stage.style.setProperty("--sb", `${Math.max(0, frame.offsetWidth - frame.clientWidth - 2)}px`);
+  };
+  frame.addEventListener("scroll", update, { passive: true });
+  const ro = new ResizeObserver(update);
+  ro.observe(frame);
+  for (const el of frame.children) ro.observe(el);
+  update();
 }
 // A bouncing "Scroll →" on a "before" table, only once the reader has narrowed it
 // until it overflows and then left it 10s without scrolling. Scrolling hides it.
@@ -514,28 +531,7 @@ for (const sc of document.querySelectorAll(".jall")) {
   }).observe(sc);
   go(0);
 }
-// A frame scrolls on its own, so its header row sticks to the frame's top. When
-// the page has scrolled that top under the page's sticky title and tabs, the
-// header (and an open row under it) moves down by that much, so it shows just
-// below the tabs instead of behind them.
-const pageBar = document.querySelector(".examples.tabbed > .ex-tabs");
-if (pageBar) {
-  const frames = [...document.querySelectorAll(".demo-frame:has(li.head)")];
-  const place = () => {
-    const below = pageBar.getBoundingClientRect().bottom;
-    for (const f of frames) {
-      if (!f.offsetParent) continue; // in a hidden tab or version
-      const r = f.getBoundingClientRect();
-      const off = Math.min(Math.max(0, below - r.top - f.clientTop), Math.max(0, f.clientHeight - 2 * 16 * 3));
-      f.style.setProperty("--page-off", `${off}px`);
-    }
-  };
-  addEventListener("scroll", place, { passive: true });
-  addEventListener("resize", place);
-  document.addEventListener("click", () => requestAnimationFrame(place));
-  place();
-}
-// The "after" lists' header rows stick to the top of their frame; an open row
+// The "after" lists' header rows stick to the page under the tabs; an open row
 // sticks just under them, so it needs their height.
 for (const head of document.querySelectorAll(".demo-frame li.head")) {
   const list = head.parentElement;

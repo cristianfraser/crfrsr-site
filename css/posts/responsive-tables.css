@@ -92,6 +92,31 @@
   font-size: 0.85rem;
   line-height: 1.4;
 }
+/* An "after" doesn't scroll inside: its frame grows to every row, so its header
+   row and an open row stick to the page itself with CSS alone (a sticky box
+   only sees its nearest scroller, so inside a scrolling frame it couldn't keep
+   clear of the page's sticky tabs). Nothing in an after overflows sideways. */
+.demo-frame:has(li.head) {
+  max-height: none;
+  overflow: visible;
+}
+/* More to the right: an inset shadow along the frame's right edge (inside its
+   border, left of a vertical scrollbar), gone once scrolled to the end. It sits
+   on the stage, over the frame, so it stays put while the table scrolls. */
+.demo-stage::after {
+  content: "";
+  position: absolute;
+  inset: 1px calc(1px + var(--sb, 0px)) 1px 1px;
+  border-radius: calc(0.6rem - 1px);
+  box-shadow: inset -16px 0 14px -14px rgb(15 23 42 / 0.35);
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+  z-index: 2;
+}
+.demo-stage.more-right::after {
+  opacity: 1;
+}
 /* The drag bar: just outside the frame's right edge, clear of its scrollbar.
    Pointer (mouse or touch) or arrow keys. */
 /* Phones and touch screens: presets only (no bar, so no label either). */
@@ -417,11 +442,12 @@ html.demo-dragging * {
   margin-right: 0.3rem; /* the after's gap */
 }
 
-/* ---- After: the header row stays at the top of the frame as it scrolls.
-   The shadow fills the frame's top padding above it, so rows don't peek. ---- */
+/* ---- After: the header row sticks to the page, just under the examples'
+   sticky title and tabs (--ex-bar-h), while its rows go by. The shadow fills
+   the frame's top padding above it, so rows don't peek. ---- */
 .demo-frame li.head {
   position: sticky;
-  top: var(--page-off, 0px); /* below the page's sticky title and tabs, if the frame's top is under them */
+  top: var(--ex-bar-h, 0px); /* just below the page's sticky title and tabs */
   z-index: 5;
   background: Canvas;
   box-shadow: 0 -0.75rem 0 Canvas, 0 1px 0 var(--border);
@@ -443,7 +469,7 @@ html.demo-dragging * {
   position: sticky;
   /* The row's top padding stays as a gap under the header (the first shadow
      fills it); the last two pad the bottom and draw a rule there. */
-  top: calc(var(--page-off, 0px) + var(--head-h, 0px) + 0.5rem);
+  top: calc(var(--ex-bar-h, 0px) + var(--head-h, 0px) + 0.5rem);
   z-index: 3;
   background: Canvas;
   box-shadow:
@@ -1013,7 +1039,7 @@ html.demo-dragging * {
 /* An open row sticks to the top of the frame until its preview has gone by. */
 .jall-list > li:has(> .extra:not([hidden])) > :is(.card, .pg) {
   position: sticky;
-  top: calc(var(--page-off, 0px) + var(--head-h, 0px)); /* just under the sticky header row */
+  top: calc(var(--ex-bar-h, 0px) + var(--head-h, 0px)); /* just under the sticky header row */
   background: Canvas;
   box-shadow: 0 1px 0 var(--border);
 }
@@ -1334,7 +1360,7 @@ html.demo-dragging * {
    (--row-h is the row's height, set by the script). */
 .jall .extra h4 {
   position: sticky;
-  top: calc(var(--page-off, 0px) + var(--head-h, 0px) + var(--row-h, 0px));
+  top: calc(var(--ex-bar-h, 0px) + var(--head-h, 0px) + var(--row-h, 0px));
   z-index: 1;
   background: var(--card);
   padding: 0.6rem 0 0.3rem;
@@ -1953,6 +1979,11 @@ html.demo-dragging * {
 }
 .examples-wrap > .ex-title + * {
   margin-top: 0.4rem;
+}
+.examples.tabbed {
+  /* Where the title and tabs end, for what sticks under them (--ex-tabs-h is
+     the tabs' height, set by the script). */
+  --ex-bar-h: calc(var(--ex-title-h, 2.5rem) - 1px + var(--ex-tabs-h, 0px));
 }
 .examples.tabbed > .ex-tabs {
   top: calc(var(--ex-title-h, 2.5rem) - 1px);
