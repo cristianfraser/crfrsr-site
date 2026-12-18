@@ -414,6 +414,16 @@ html.demo-dragging * {
   margin-right: 0.3rem; /* the after's gap */
 }
 
+/* ---- After: the header row stays at the top of the frame as it scrolls.
+   The shadow fills the frame's top padding above it, so rows don't peek. ---- */
+.demo-frame li.head {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: Canvas;
+  box-shadow: 0 -0.75rem 0 Canvas, 0 1px 0 var(--border);
+}
+
 /* ---- After: Jira issues as a row list ---- */
 .jira {
   list-style: none;
@@ -774,6 +784,64 @@ html.demo-dragging * {
 .jb .clip {
   max-width: 14rem;
 }
+/* Phone: Work takes half what it would, so the next columns show beside it. */
+@container demo (max-width: 24rem) {
+  .jb .wk {
+    width: calc((100cqi - 6rem) / 2);
+  }
+}
+/* Resizable columns: a handle on each header's right edge. The first drag
+   fixes every column at its width (table-layout: fixed); cells then clip. */
+.jb th {
+  position: relative;
+}
+@media (max-width: 30rem) {
+  .jb .pin.work {
+    position: relative;
+  }
+}
+.col-rz {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 9px;
+  cursor: col-resize;
+  touch-action: none;
+  z-index: 2;
+}
+.col-rz::after {
+  content: "";
+  position: absolute;
+  top: 25%;
+  bottom: 25%;
+  left: 4px;
+  width: 1px;
+  background: #dfe1e6;
+}
+.col-rz:hover::after,
+.col-rz.on::after {
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  left: 3.5px;
+  background: #0c66e4;
+}
+.jb.fixed {
+  table-layout: fixed;
+}
+.jb.fixed th,
+.jb.fixed td {
+  box-sizing: border-box;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.jb.fixed .wk,
+.jb.fixed .clip {
+  width: auto;
+  max-width: none;
+}
 .jb .sum {
   color: #172b4d;
 }
@@ -891,7 +959,7 @@ html.demo-dragging * {
 /* An open row sticks to the top of the frame until its preview has gone by. */
 .jall-list > li:has(> .extra:not([hidden])) > :is(.card, .pg) {
   position: sticky;
-  top: -0.75rem; /* the frame's top padding: stick at its edge, not inside it */
+  top: var(--head-h, 0px); /* just under the sticky header row */
   background: Canvas;
   box-shadow: 0 1px 0 var(--border);
 }
@@ -1208,7 +1276,7 @@ html.demo-dragging * {
    (--row-h is the row's height, set by the script). */
 .jall .extra h4 {
   position: sticky;
-  top: calc(var(--row-h, 0px) - 0.75rem);
+  top: calc(var(--head-h, 0px) + var(--row-h, 0px));
   z-index: 1;
   background: var(--card);
   padding: 0.6rem 0 0.3rem;

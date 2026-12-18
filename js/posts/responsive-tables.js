@@ -495,3 +495,65 @@ for (const sc of document.querySelectorAll(".jall")) {
   }).observe(sc);
   go(0);
 }
+// The "after" lists' header rows stick to the top of their frame; an open row
+// sticks just under them, so it needs their height.
+for (const head of document.querySelectorAll(".demo-frame li.head")) {
+  const list = head.parentElement;
+  new ResizeObserver(() => list.style.setProperty("--head-h", `${head.offsetHeight}px`)).observe(head);
+}
+// The Jira "before": drag a header's right edge to resize its column, as in Jira.
+// The first drag fixes every column at the width it has (table-layout: fixed),
+// so a column can then be made narrower than its text, which clips. Turning
+// columns on or off lets the table lay out again, keeping the widths dragged.
+for (const table of document.querySelectorAll("table.jb")) {
+  const set = new Map(); // th → width dragged to
+  const visible = () => [...table.tHead.rows[0].cells].filter((th) => !th.hidden);
+  const fix = () => {
+    table.classList.remove("fixed");
+    table.style.width = "";
+    for (const th of visible()) th.style.width = "";
+    const ws = visible().map((th) => set.get(th) ?? th.offsetWidth);
+    visible().forEach((th, i) => (th.style.width = `${ws[i]}px`));
+    table.style.width = `${ws.reduce((a, b) => a + b, 0)}px`;
+    table.classList.add("fixed");
+  };
+  for (const th of table.tHead.rows[0].cells) {
+    if (th.classList.contains("cbc")) continue;
+    const h = document.createElement("span");
+    h.className = "col-rz";
+    h.setAttribute("aria-hidden", "true");
+    th.append(h);
+    h.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      if (!table.classList.contains("fixed")) fix();
+      h.setPointerCapture(e.pointerId);
+      h.classList.add("on");
+      const x0 = e.clientX;
+      const w0 = th.offsetWidth;
+      const t0 = table.offsetWidth;
+      const move = (e) => {
+        const w = Math.max(48, w0 + e.clientX - x0);
+        set.set(th, w);
+        th.style.width = `${w}px`;
+        table.style.width = `${t0 - w0 + w}px`;
+      };
+      const up = () => {
+        h.classList.remove("on");
+        h.removeEventListener("pointermove", move);
+        h.removeEventListener("pointerup", up);
+        h.removeEventListener("pointercancel", up);
+      };
+      h.addEventListener("pointermove", move);
+      h.addEventListener("pointerup", up);
+      h.addEventListener("pointercancel", up);
+    });
+    h.addEventListener("click", (e) => e.stopPropagation());
+  }
+  // Columns turned on or off: lay out again, then fix at the new widths.
+  table.closest(".demo")?.addEventListener("change", () => {
+    if (table.classList.contains("fixed")) requestAnimationFrame(fix);
+  });
+  table.closest(".demo")?.addEventListener("click", (e) => {
+    if (e.target.closest("[data-cols]") && table.classList.contains("fixed")) requestAnimationFrame(fix);
+  });
+}
