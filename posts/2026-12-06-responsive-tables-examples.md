@@ -14,7 +14,7 @@ and give each row its own hierarchy. Here they're applied to real tables.
 
 ## Examples
 
-Three real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs.
+Three real tables, each as it was and as rows with a hierarchy. Jira is the full one, with every column the app lets you turn on; pick another example from the tabs. The last tab lists other tables worth the same refactor.
 
 <div class="examples">
 
@@ -345,10 +345,9 @@ Other tables in nw-tracker went the same way:
 
 </section>
 
-</div>
+<section class="example" id="ex-others" data-tab="Other tables">
 
-
-## Other tables worth refactoring
+### Other tables worth refactoring
 
 Once you start looking, the column model is everywhere. Some refactors, as line 1 /
 line 2 / right side:
@@ -372,3 +371,7 @@ misses the column headers.
 
 For the rules behind these, and how the rows are built (subgrid, container queries,
 grid template areas), see [part one](/blog/responsive-tables/).
+
+</section>
+
+</div>
