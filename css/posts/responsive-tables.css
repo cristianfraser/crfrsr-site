@@ -1462,6 +1462,80 @@ html.demo-dragging * {
     background: color-mix(in srgb, var(--card), var(--fg) 5%);
   }
 }
+/* Version 2: the narrow layout at every width, so wide frames also keep every
+   group behind ⋯ instead of paging them beside the card. (Below 40rem the block
+   above already applies, and the phone rules after it must still win.) */
+@container demo (width > 40rem) {
+  .jall.v2 .pg,
+  .jall.v2 .head .pager {
+    display: none;
+  }
+  /* Keep the header as the list's name and count. */
+  .jall.v2 .head > .card {
+    display: block;
+    border-right: 0;
+  }
+  /* The card takes the default rows' layout: key over status on the left, summary
+     over assignee and updated beside it, ⋯ on the right. The list's columns are
+     shared, so the summaries line up from row to row. */
+  .jall.v2 .jall-list,
+  .jall.v2 .jall-list.no-pages {
+    grid-template-columns: max-content minmax(0, 1fr) 1.6rem;
+    column-gap: 0.75rem;
+  }
+  .jall.v2 .jall-list > li > .card {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    border-right: 0;
+    padding-right: 0;
+    /* The default rows' height: their (empty) ⋯ row adds a row gap below. */
+    padding-bottom: 0.7rem;
+  }
+  .jall.v2 .sum .flagged:not([hidden]) {
+    display: none;
+  }
+  .jall.v2 .who {
+    position: relative;
+    padding-right: 1.25rem;
+  }
+  .jall.v2 .who .flagged:not([hidden]) {
+    display: inline-flex;
+    position: absolute;
+    right: 0;
+    top: 50%;
+    translate: 0 -50%;
+  }
+  /* The open row needs no line under it: the panel's edge is the line. */
+  .jall.v2 .jall-list > li:has(> .extra:not([hidden])) > .card {
+    box-shadow: none;
+  }
+  .jall.v2 .extra {
+    width: auto;
+    justify-self: stretch;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+    padding: 0;
+    overflow: clip; /* rounds the bands' corners; not a scroll box */
+  }
+  .jall.v2 .extra section {
+    min-width: 0;
+    padding: 0 0.75rem 0.5rem;
+  }
+  .jall.v2 .extra section:nth-child(n + 3 of :not([hidden])) {
+    border-top: 1px solid var(--border);
+  }
+  .jall.v2 .extra section:nth-child(even of :not([hidden])) {
+    border-left: 1px solid var(--border);
+  }
+  /* An odd group out takes the whole last row, so its top rule runs across. */
+  .jall.v2 .extra section:nth-child(odd of :not([hidden])):nth-last-child(1 of :not([hidden])) {
+    grid-column: 1 / -1;
+  }
+  .jall.v2 .extra section:is(:nth-child(4n + 1 of :not([hidden])), :nth-child(4n + 2 of :not([hidden]))),
+  .jall.v2 .extra section:is(:nth-child(4n + 1 of :not([hidden])), :nth-child(4n + 2 of :not([hidden]))) h4 {
+    background: color-mix(in srgb, var(--card), var(--fg) 5%);
+  }
+}
 /* Phone: one group per line, a rule between groups, every other one banded. */
 @container demo (max-width: 24rem) {
   /* As the default rows on a phone: key and status on one line, then the summary,

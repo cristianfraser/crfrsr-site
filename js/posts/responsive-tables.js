@@ -339,12 +339,22 @@ for (const frame of document.querySelectorAll(".demo-frame")) {
   new ResizeObserver(() => { if (!overflows()) nudge.hidden = true; }).observe(frame);
 }
 // Version 1 / Version 2 in a demo's bar: one version of the after at a time
-// (its list and the note above it).
+// (its list and the note above it). In Jira's after the versions differ only in
+// the grouped list (Version 2 keeps the narrow layout at every width), so picking
+// one while the designed rows show turns on all columns to bring the list up.
 for (const demo of document.querySelectorAll(".demo:has([data-ver])")) {
   const buttons = [...demo.querySelectorAll("[data-ver]")];
+  const sc = demo.querySelector(".jall");
   const show = (v) => {
     buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.ver === v)));
     for (const el of demo.querySelectorAll("[data-version]")) el.hidden = el.dataset.version !== v;
+    if (!sc) return;
+    sc.classList.toggle("v2", v === "2");
+    if (sc.hidden) demo.querySelector('.demo-bar [data-cols="all"]')?.click();
+    for (const li of sc.querySelectorAll("li:has(> .extra:not([hidden]))")) {
+      li.style.setProperty("--row-h", `${li.querySelector(".card").offsetHeight}px`);
+    }
+    sc.dispatchEvent(new Event("jall-change"));
   };
   for (const b of buttons) b.addEventListener("click", () => show(b.dataset.ver));
 }
