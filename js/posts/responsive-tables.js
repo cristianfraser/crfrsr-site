@@ -532,9 +532,18 @@ for (const sc of document.querySelectorAll(".jall")) {
     const i = [...pg.parentElement.querySelectorAll(".pg:not([hidden])")].indexOf(pg);
     if (i < at - 0.01 || i + 1 > at + perScreen() + 0.01) go(i);
   });
-  sc.addEventListener("jall-change", () => go(at));
+  // Version 1 has no ⋯ on wide frames: a row left open (from a narrow frame or
+  // Version 2) closes when its button goes.
+  const closeHidden = () => {
+    if (!sc.offsetWidth) return; // the list itself isn't showing
+    for (const b of sc.querySelectorAll('.expand[aria-expanded="true"]')) {
+      if (!b.offsetParent) b.click();
+    }
+  };
+  sc.addEventListener("jall-change", () => { go(at); closeHidden(); });
   new ResizeObserver(() => {
     go(at);
+    closeHidden();
     for (const li of sc.querySelectorAll("li:has(> .extra:not([hidden]))")) {
       li.style.setProperty("--row-h", `${li.querySelector(".card").offsetHeight}px`);
     }

@@ -54,7 +54,7 @@ The refactor keeps the rows, decides what each one is about, and orders the rest
 
 <figure class="demo" data-app="1200">
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-cols"><button type="button" data-ver="1" aria-pressed="true">Version 1</button><button type="button" data-ver="2" aria-pressed="false">Version 2</button></span><span class="demo-cols"><button type="button" data-cols="default">Default columns</button><button type="button" data-cols="all">All columns</button><button type="button" class="cols-btn" popovertarget="jall-cols"><svg class="ico" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 3h12M2 8h12M2 13h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="5" cy="3" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="11" cy="8" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/><circle cx="7" cy="13" r="1.6" fill="Canvas" stroke="currentColor" stroke-width="1.3"/></svg> Pick…</button></span><span class="demo-widths"></span></div>
-  <p class="demo-note"><span data-version="1">Columns other than the default: groups page sideways beside the card.</span><span data-version="2" hidden>Columns other than the default: the card is the row, and ⋯ opens every group under it, as on a phone.</span></p>
+  <p class="demo-note"><span data-version="1">Columns other than the default: groups page sideways beside the card, with no ⋯.</span><span data-version="2" hidden>Columns other than the default: the card is the row, and ⋯ opens every group under it, as on a phone.</span></p>
   <div class="demo-frame">
     <div class="app-bar">10 issues<button type="button" class="cols-gear" popovertarget="jall-cols" aria-label="Customize columns" title="Customize columns"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.5 4.14L10.93 1.55A10.5 10.5 0 0 1 13.07 1.55L13.5 4.14A8 8 0 0 1 16.5 5.38L18.63 3.86A10.5 10.5 0 0 1 20.14 5.37L18.62 7.5A8 8 0 0 1 19.86 10.5L22.45 10.93A10.5 10.5 0 0 1 22.45 13.07L19.86 13.5A8 8 0 0 1 18.62 16.5L20.14 18.63A10.5 10.5 0 0 1 18.63 20.14L16.5 18.62A8 8 0 0 1 13.5 19.86L13.07 22.45A10.5 10.5 0 0 1 10.93 22.45L10.5 19.86A8 8 0 0 1 7.5 18.62L5.37 20.14A10.5 10.5 0 0 1 3.86 18.63L5.38 16.5A8 8 0 0 1 4.14 13.5L1.55 13.07A10.5 10.5 0 0 1 1.55 10.93L4.14 10.5A8 8 0 0 1 5.38 7.5L3.86 5.37A10.5 10.5 0 0 1 5.37 3.86L7.5 5.38A8 8 0 0 1 10.5 4.14ZM15.3 12A3.3 3.3 0 1 0 8.7 12A3.3 3.3 0 1 0 15.3 12Z"/></svg></button></div>
     <ul class="jira">
@@ -247,10 +247,11 @@ picked.
 Sideways movement is back, but on a budget, and it still isn't a sideways scroll.
 The card never moves; a page is exactly the width beside it, and ‹ › swaps one
 whole group for the next, so you never line up 46 headers. A sideways wheel or
-swipe slides the groups along under your fingers and leaves them where you stop. An
-open row stays pinned to the top while you read through its groups. Below tablet width the pages go: the
-card is the row, and ⋯ holds the groups. **Version 2** does that at every width:
-no sideways movement at all, and one click on ⋯ for everything about an issue.
+swipe slides the groups along under your fingers and leaves them where you stop.
+The pages are where the groups live, so there's no ⋯. Below tablet width the pages
+go: the card is the row, and ⋯ holds the groups. **Version 2** does that at every
+width: no sideways movement at all, and one click on ⋯ for everything about an
+issue; an open row stays pinned to the top while you read through its groups.
 
 </section>
 

@@ -1462,6 +1462,13 @@ html.demo-dragging * {
     background: color-mix(in srgb, var(--card), var(--fg) 5%);
   }
 }
+/* Version 1: the pages are the only place for the groups, so no ⋯ (and no open
+   rows: the script closes them). Below 40rem the pages go and ⋯ comes back. */
+@container demo (width > 40rem) {
+  .jall:not(.v2) .card .expand {
+    display: none;
+  }
+}
 /* Version 2: the narrow layout at every width, so wide frames also keep every
    group behind ⋯ instead of paging them beside the card. (Below 40rem the block
    above already applies, and the phone rules after it must still win.) */
