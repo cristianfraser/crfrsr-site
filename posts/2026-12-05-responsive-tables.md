@@ -1,6 +1,7 @@
 ---
 title: "Stop drawing tables like they're printed"
 description: Tables shouldn't scroll sideways, and one column per data point is a habit from paper. A row can carry its own hierarchy.
+summary: "Tables without horizontal scroll: a responsive-first design."
 date: 2026-12-05
 styles:
   - /css/posts/responsive-tables.css

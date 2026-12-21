@@ -168,17 +168,49 @@ h2.section-title {
 .rows {
   display: grid;
   gap: 1.1rem;
+  /* Where the rail sits, measured from the text's left edge. On phones
+     the side padding is too thin for a gutter, so the rows indent. */
+  --rail-x: -0.75rem;
+  padding-left: 1rem;
 }
 @media (min-width: 640px) {
   .rows {
     max-width: 50%;
+    --rail-x: -1rem;
+    padding-left: 0;
   }
 }
 .row {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   column-gap: 0.4rem;
+}
+/* Timeline rail in the left gutter: a dot on each name line, and a line
+   from each dot down to the next row's dot. The name line is 0.875rem
+   at line-height 1.5, so its middle sits 0.65625rem from the row's top. */
+.row::before,
+.row:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: var(--rail-x);
+}
+.row::before {
+  top: calc(0.65625rem - 3.5px);
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  border-radius: 50%;
+  background: var(--muted);
+  z-index: 1;
+}
+.row:not(:last-child)::after {
+  top: 0.65625rem;
+  bottom: calc(-1.1rem - 0.65625rem);
+  width: 1px;
+  margin-left: -0.5px;
+  background: var(--border);
 }
 .row .name {
   font-weight: 500;
@@ -223,12 +255,16 @@ footer .icon {
   display: grid;
   gap: 0.6rem;
 }
+/* Title on the left, date on the right of its first line. A long title
+   wraps in its own column instead of pushing the date onto a new line. */
 .post-list li {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  justify-content: space-between;
   column-gap: 1rem;
+}
+.post-list time {
+  white-space: nowrap;
 }
 .post-list a {
   color: var(--accent);
@@ -246,7 +282,7 @@ footer .icon {
   color: var(--muted);
 }
 .post-list .summary {
-  flex-basis: 100%;
+  grid-column: 1 / -1;
   margin: 0.15rem 0 0;
   color: var(--muted);
 }
