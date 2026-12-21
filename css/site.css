@@ -103,6 +103,10 @@ a.card:hover {
 .card .shot:has(img.loaded)::before {
   animation: none;
 }
+/* The picture element only carries the sources: the img inside lays out as before. */
+.card .shot picture {
+  display: contents;
+}
 .card .shot img {
   position: relative;
   display: block;

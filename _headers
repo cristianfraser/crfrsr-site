@@ -1,0 +1,4 @@
+# Cloudflare Pages response headers.
+# Project card images are named by their content (eleventy.config.js, projectShot): cache them for good.
+/img/projects/*
+  Cache-Control: public, max-age=31536000, immutable
