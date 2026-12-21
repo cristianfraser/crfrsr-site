@@ -1,5 +1,5 @@
 ---
-title: "Thoughts on design: responsive tables"
+title: "Stop drawing tables like they're printed"
 description: Tables shouldn't scroll sideways, and one column per data point is a habit from paper. A row can carry its own hierarchy.
 date: 2026-12-05
 styles:

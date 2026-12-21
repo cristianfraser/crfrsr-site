@@ -1,5 +1,5 @@
 ---
-title: "Thoughts on design: responsive tables, the examples"
+title: "Stop drawing tables like they're printed: the examples (Jira, Workday, Stripe)"
 description: Jira's issues list, Workday's candidate grid and nw-tracker's expense lines, each as a table and as rows with a hierarchy, at every width.
 date: 2026-12-06
 styles:
@@ -8,7 +8,7 @@ scripts:
   - /js/posts/responsive-tables.js
 ---
 
-Part two of [Thoughts on design: responsive tables](/blog/responsive-tables/). That
+Part two of [Stop drawing tables like they're printed](/blog/responsive-tables/). That
 post sets out the rules: never scroll sideways, drop the one-column-per-field habit,
 and give each row its own hierarchy. Here they're applied to real tables.
 
