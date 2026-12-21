@@ -1,5 +1,5 @@
 ---
-title: "Stop drawing tables like they're printed: the examples (Jira, Workday, Stripe)"
+title: "Stop drawing tables like they're printed: the examples (Jira, Workday, nw-tracker)"
 description: Jira's issues list, Workday's candidate grid and nw-tracker's expense lines, each as a table and as rows with a hierarchy, at every width.
 summary: "Redesigning real-world tables: an experiment."
 date: 2026-12-06
