@@ -85,7 +85,7 @@ container's width instead of on the device.
 The smallest version of the idea: four issues from a Jira issues list with its default
 columns, then the same four issues as rows. Use the buttons<span class="drag-only">, or drag the frame's right edge</span>.
 
-<figure class="demo mini" data-app="1200">
+<figure class="demo mini" data-track-section="issues-before" data-app="1200">
   <div class="demo-bar"><strong>Before: one column per field</strong><span class="demo-widths"></span></div>
   <div class="demo-frame jira-look jb-look">
     <div class="app-bar">4 issues</div>
@@ -102,7 +102,7 @@ columns, then the same four issues as rows. Use the buttons<span class="drag-onl
   <figcaption>Jira's default columns, each at a fixed width, so even four issues make a table wider than the app: it scrolls sideways at any width. Narrow, you see the key and summary and little else.</figcaption>
 </figure>
 
-<figure class="demo mini" data-app="1200">
+<figure class="demo mini" data-track-section="issues-after" data-app="1200">
   <div class="demo-bar"><strong>After: rows with a hierarchy</strong><span class="demo-widths"></span></div>
   <div class="demo-frame">
     <ul class="jira">

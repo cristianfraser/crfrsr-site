@@ -10,6 +10,7 @@ for (const box of document.querySelectorAll(".examples")) {
   const tabs = panels.map((panel, i) => {
     const t = document.createElement("button");
     t.type = "button";
+    t.dataset.track = `tab:${panel.id}`;
     t.id = `${panel.id}-tab`;
     t.textContent = panel.dataset.tab;
     t.setAttribute("role", "tab");
@@ -94,6 +95,7 @@ for (const demo of document.querySelectorAll(".demo")) {
   stage.style.setProperty("--app-w", `${appW}px`);
   frame.before(stage);
   const drag = Object.assign(document.createElement("div"), { className: "demo-drag", tabIndex: 0 });
+  drag.dataset.track = "width:drag";
   drag.setAttribute("role", "separator");
   drag.setAttribute("aria-orientation", "vertical");
   drag.setAttribute("aria-label", "Frame width: drag, or use the arrow keys");
@@ -173,6 +175,7 @@ for (const demo of document.querySelectorAll(".demo")) {
     const b = document.createElement("button");
     b.type = "button";
     b.textContent = label;
+    b.dataset.track = `width:${label.split(" ")[0].toLowerCase()}`;
     b.addEventListener("click", () => {
       stopTug();
       const from = box().offsetWidth;

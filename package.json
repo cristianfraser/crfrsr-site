@@ -5,12 +5,16 @@
   "type": "module",
   "scripts": {
     "build": "eleventy",
-    "start": "eleventy --serve"
+    "start": "eleventy --serve",
+    "preview": "eleventy && wrangler d1 migrations apply crfrsr-site-visits --local && wrangler pages dev --port 8788",
+    "test": "node --test tracker/*.test.js",
+    "visits": "node scripts/visits.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8",
     "@11ty/eleventy-fetch": "^6.0.1",
     "@11ty/eleventy-img": "^7.1.1",
-    "@11ty/eleventy-plugin-rss": "^2.0.4"
+    "@11ty/eleventy-plugin-rss": "^2.0.4",
+    "wrangler": "^4.177.0"
   }
 }

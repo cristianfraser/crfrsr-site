@@ -1,0 +1,14 @@
+// The Cloudflare Pages project's settings; while this file exists the dashboard can't edit them.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "crfrsr-site",
+  "pages_build_output_dir": "./_site",
+  "compatibility_date": "2026-07-09",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "crfrsr-site-visits",
+      "database_id": "cd0cdcc1-16e9-473d-bdc4-f03c37c22b2f"
+    }
+  ]
+}

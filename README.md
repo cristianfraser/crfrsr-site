@@ -25,6 +25,29 @@ npm start        # http://localhost:8080, live reload
 npm run build    # writes _site/
 ```
 
+`npm start` serves the pages only. To run the visit log too:
+
+```bash
+npm run preview             # http://localhost:8788, with a local database
+npm run visits -- --local   # its report
+npm test
+```
+
+## Visit log
+
+Anonymous page views and clicks, stored in Cloudflare D1. `/privacy/` says what is recorded; keep it true.
+
+- `js/track.js` runs on every page and posts to `/api/events` (`functions/api/`, logic in `tracker/`).
+  It records on crfrsr.io, www and localhost only: preview deployments store nothing.
+- Name what a visitor can click with `data-track="…"` and a part of a page with
+  `data-track-section="…"`. Links name themselves. Text and labels are never sent.
+- `npm run visits` prints the report from the live database (`npx wrangler login` once).
+- Open <https://crfrsr.io/api/owner> once in each of your own browsers, and again after about a
+  year: their visits are reported apart.
+- `migrations/` holds the tables: `npx wrangler d1 migrations apply crfrsr-site-visits --remote`,
+  before pushing code that needs them.
+- `wrangler.jsonc` holds the Pages project's settings, in place of the dashboard's.
+
 ## Hosting
 
 - **Cloudflare Pages**, git-connected to this repo: production branch `main`, build
