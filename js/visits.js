@@ -7,7 +7,7 @@
 //
 // data-path on the script tag replaces the address (the 404 page: any address can be typed there).
 (() => {
-  const ENDPOINT = "/api/events";
+  const ENDPOINT = "/api/visits";
   const MAX_BATCH = 20;
   const FLUSH_MS = 5000;
   const NAME = /^[\w.:/#-]{1,80}$/;

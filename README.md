@@ -37,7 +37,7 @@ npm test
 
 Anonymous page views and clicks, stored in Cloudflare D1. `/privacy/` says what is recorded; keep it true.
 
-- `js/track.js` runs on every page and posts to `/api/events` (`functions/api/`, logic in `tracker/`).
+- `js/visits.js` runs on every page and posts to `/api/visits` (`functions/api/`, logic in `tracker/`).
   It records on crfrsr.io, www and localhost only: preview deployments store nothing.
 - Name what a visitor can click with `data-track="…"` and a part of a page with
   `data-track-section="…"`. Links name themselves. Text and labels are never sent.

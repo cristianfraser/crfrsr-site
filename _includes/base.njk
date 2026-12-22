@@ -13,7 +13,7 @@
     {%- for src in scripts %}
     <script src="{{ src }}" defer></script>
     {%- endfor %}
-    <script src="/js/track.js"{% if page.url == "/404.html" %} data-path="/404"{% endif %} defer></script>
+    <script src="/js/visits.js"{% if page.url == "/404.html" %} data-path="/404"{% endif %} defer></script>
     <link rel="alternate" type="application/atom+xml" href="/blog/feed.xml" title="Cristian Fraser — Blog" />
   </head>
   <body>

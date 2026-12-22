@@ -27,7 +27,7 @@ const VIEW = { kind: "view", path: "/" };
 const CLICK = { kind: "click", path: "/", section: "projects", control: "out:nw-demo.crfrsr.io" };
 
 function post(db, body, { origin = "https://crfrsr.io", now = NOW, ...headers } = {}) {
-  const request = new Request(`${origin}/api/events`, {
+  const request = new Request(`${origin}/api/visits`, {
     method: "POST",
     headers: { Origin: origin, "User-Agent": CHROME, "CF-Connecting-IP": "203.0.113.7", "CF-IPCountry": "CL", ...headers },
     body: typeof body === "string" ? body : JSON.stringify(body),

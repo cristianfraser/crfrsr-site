@@ -1,4 +1,4 @@
-// Anonymous visit log of crfrsr.io, on the model of nw-tracker's demo. What js/track.js sends is
+// Anonymous visit log of crfrsr.io, on the model of nw-tracker's demo. What js/visits.js sends is
 // stored in D1 (migrations/) without cookies for visitors and without the IP address:
 //
 // - A visitor id is hmac(daily key, ip|user-agent), and the daily key comes from a stored salt and
@@ -49,7 +49,7 @@ function isEvent(e) {
   return e.kind === "click" && optionalName(e.section) && optionalName(e.control) && (e.section ?? e.control) != null;
 }
 
-/** The parsed body, or null when it isn't what js/track.js sends. */
+/** The parsed body, or null when it isn't what js/visits.js sends. */
 export function parseBody(text) {
   let body;
   try {
