@@ -11,6 +11,8 @@ Built with [Eleventy](https://www.11ty.dev/) into `_site/`.
   Front matter: `title`, `description` (shown in the post list), `date`, and optionally
   `styles`, a list of extra stylesheets for that post (e.g. `/css/posts/<slug>.css`).
 - `blog.njk` is the post list at `/blog/`. The Atom feed is at `/blog/feed.xml`.
+- `404.njk` is the page for unknown addresses. Without a `404.html` in the build, Cloudflare Pages
+  answers them with the homepage and status 200.
 - `_includes/` holds the layouts (`base.njk`, `post.njk`). `css/site.css` holds the shared styles.
 - Markdown is run through Nunjucks too, so a literal `{{` or `{%` in a post must be wrapped in
   `{% raw %}…{% endraw %}`.
